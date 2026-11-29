@@ -153,6 +153,19 @@ Some fights are races decided by a fraction of a second: does the enemy carry fi
 
 ---
 
+## Part 4: Finding your best positions
+
+Because the event equations are fast and see positions, they can judge hundreds of arrangements in a few seconds. The position finder (`src/optimize.js`):
+
+1. Scores your current board: the average margin of 3 event-equation runs with slightly different timings, so a single lucky race can't fool it.
+2. Tries every single change: each unit moved to each free hex of your half, and each pair of units swapped.
+3. Keeps the first change that raises the score, and starts again from the new board.
+4. Stops when nothing helps or after 4 seconds (about 100–350 arrangements).
+
+On six random fights it raised the win chance by **13 points on average**, and the simulator, playing each fight 200 times, confirmed the gain (also **13 points**). On one board the event equations went from 46% to 99%, and the simulator from **28% to 100%**. Run it yourself: `node scripts/try-optimize.mjs`.
+
+---
+
 ## How good is it?
 
 ### Against the simulator (400 random, realistic board pairs)
@@ -231,6 +244,6 @@ Run it yourself: `node bench/realworld.mjs metatft 30` and `node bench/realworld
 2. **Model the set mechanics** listed above. They're why some Set 18 comps are underrated.
 3. **Record real fights** (both boards, positions, result) to measure accuracy against the actual game. For example, let users submit a board and the real result after a game, which Riot allows as post-game analysis.
 4. **Measure the unpublished timings** (walking speed, attack wind-up, cast times) in the live game.
-5. **Position finder:** use the quick equation to try hundreds of placements, then check the best few with the event equations.
+5. **Smarter position finder:** the current one (below) only moves your units; it could also predict where the opponent is likely to stand.
 
 **Riot's rules:** keep this an out-of-game planner and post-game review tool. Riot's TFT policy forbids apps that make suggestions from the live game state during a match. See `reports/TFT fight predictor research.md`.

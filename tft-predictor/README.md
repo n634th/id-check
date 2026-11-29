@@ -5,6 +5,7 @@ Predicts who wins a Teamfight Tactics fight between two boards (units, star leve
 - **Event equations**: the main predictor. It averages the dice rolls and jumps through the fight from one event to the next (reaching a target, a full mana bar, a death). On 200 held-out test boards it picks the same favourite as 200 simulated fights **96%** of the time (98% on clear-cut fights), and its win chances are well calibrated. One answer takes ~10 ms (65 ms for the 7-run version).
 - **Quick equation**: team damage per second against team effective HP, in one formula. It takes under 1 ms and agrees 80% of the time.
 - **Simulator**: plays the fight every 0.05 s with real dice rolls. It's the reference the equations are tested against.
+- **Position finder**: tries hundreds of arrangements of your units with the event equations and keeps the best. On test fights it added 13 points of win chance on average, and the simulator confirmed it.
 
 **How the equations work, in plain language, with a worked example:** [`docs/EQUATIONS.md`](docs/EQUATIONS.md)
 **Research behind it** (TFT combat rules, existing tools, data sources, Riot's rules, combat math): [`../reports/TFT fight predictor research.md`](../reports/TFT%20fight%20predictor%20research.md)
@@ -55,6 +56,7 @@ simulateMany(set, me, them, 500).winA; // 1.00: simulator, 500 replays
 | `src/abilities18.js` | Every Set 18 champion's spell, translated from its tooltip numbers into effect steps |
 | `src/sim.js` | The tick-by-tick fight simulator (the reference) |
 | `src/model.js` | The equations: unit formulas, the quick equation and the event equations |
+| `src/optimize.js` | The position finder (and `optimize-worker.js` to run it in a browser) |
 | `src/boards.js` | Random realistic boards and automatic positioning, for testing |
 | `data/set18.json` | Set 18 units, items and traits, built from the files in `data/raw/` by `scripts/build-data.mjs` |
 | `bench/validate.mjs` | Equations vs simulator on random boards |
