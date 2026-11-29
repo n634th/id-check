@@ -19,9 +19,9 @@ function itemStats(item) {
     mr: e.MagicResist || 0,
     crit: (e.CritChance || 0) / 100,
     regen: e.ManaRegen || 0,
-    amp: (e.BonusDamage || 0) + (e.DamageAmp || 0),
+    amp: e.BonusDamage || 0, // Giant Slayer's DamageAmp only counts against Tanks (see ITEM_PASSIVES)
     omnivamp: e.StatOmnivamp || e.StatOmnivamp_NotStatBar || 0,
-    hpPct: e.BonusPercentHP || 0,
+    hpPct: (e.BonusPercentHP || 0) + (e.PercentMaxHP || 0),
   };
   return s;
 }
@@ -30,40 +30,40 @@ function itemStats(item) {
 export const ITEM_PASSIVES = {
   InfinityEdge: { precision: true },
   JeweledGauntlet: { precision: true },
-  ProtectorsVow: { startMana: 20, lowHpShield: { pct: 0.4, shieldPct: 0.2, dur: 60 } },
+  ProtectorsVow: { startMana: 20, lowHpShield: { pct: 0.4, shieldPct: 0.2, dur: 60, mana: 15 } },
   SpiritVisage: { missingHealPerSec: 0.02, missingHealCap: 250 },
   ThiefsGloves: { extraStats: { adPct: 0.15, ap: 15, asPct: 0.1, hp: 150, armor: 10, mr: 10 } }, // two random items, averaged
-  GuinsoosRageblade: { asPerAttack: 0.07 },
+  GuinsoosRageblade: { asPerSecond: 0.07 }, // "Gain 7% stacking Attack Speed every second"
   IonicSpark: { auraShred: 0.3, auraR: 2, castPunish: 1.5 },
   SteraksGage: { lowHpShield: { pct: 0.6, shieldPct: 0.4, dur: 4 } },
-  DragonsClaw: { regenPctEvery: { pct: 0.06, every: 2 } },
+  DragonsClaw: { regenPctEvery: { pct: 0.025, every: 2 } }, // heal 2.5% max Health every 2 s (plus 6% max Health)
   StrikersFlail: { ampOnCrit: { amp: 0.05, dur: 5, max: 4 } },
   GargoyleStoneplate: { resistPerTargeter: 10 },
   BrambleVest: { attackDR: 0.05, thorns: { amt: 100, every: 2 } },
   SunfireCape: { auraBurn: { pct: 0.01, wound: 0.33, r: 2, every: 2, dur: 10 } },
-  HandOfJustice: { extraStats: { adPct: 0.075, ap: 7.5, omnivamp: 0.06 } }, // half the time doubled stats, half doubled omnivamp
-  EdgeOfNight: { stealthAt: 0.6 },
-  TitansResolve: { titanStacks: { ad: 0.02, ap: 2, max: 25, ampAtMax: 0.1 } },
+  HandOfJustice: { hoj: { adPct: 0.15, ap: 15, omnivamp: 0.12 } }, // above 50% Health: AD and AP doubled; below: omnivamp doubled
+  EdgeOfNight: { stealthAt: 0.6, stealthHealMissing: 0.2 },
+  TitansResolve: { titanStacks: { ad: 0.02, ap: 2, max: 25, ampAtMax: 0.1, ccImmuneAtMax: true } },
   KrakensFury: { adPerAttack: { pct: 0.035, max: 15, asAtMax: 0.15 } },
   Bloodthirster: { lowHpShield: { pct: 0.4, shieldPct: 0.25, dur: 5 } },
   ArchangelsStaff: { apEvery: { ap: 20, every: 5 } },
   SpearOfShojin: { manaPerAttackBonus: 5 },
   Evenshroud: { auraSunder: 0.3, auraR: 2, startResists: { val: 15, dur: 15 } },
-  NashorsTooth: { manaPerAttackBonus: 2, manaOnCrit: 4 },
+  NashorsTooth: { manaPerAttackBonus: 2, manaOnCrit: 2 }, // 2 mana per attack, 4 if it crits
   Morellonomicon: { burnOnDamage: { pct: 0.01, wound: 0.33, dur: 10 } },
   RedBuff: { burnOnDamage: { pct: 0.01, wound: 0.33, dur: 5 }, rangeBonus: 1 },
   Crownguard: { startShieldPct: { pct: 0.25, dur: 8, apAfter: 25 } },
-  AdaptiveHelm: { adaptive: { frontResist: 30, backAdAp: 10 } },
-  BlueBuff: { extraStats: { amp: 0.05 } },
-  LastWhisper: { sunderOnPhys: { pct: 0.3, dur: 3 } },
+  AdaptiveHelm: { manaMult: 1.15, helm: { frontResist: 30, backAdAp: 0.1 } }, // Tanks/Fighters: +30 resists; others: +10% AD and AP
+  BlueBuff: { adApMult: 1.1 }, // 10% more Attack Damage and Ability Power from all sources
+  LastWhisper: { sunderOnDamage: { pct: 0.3, dur: 3 } }, // attacks and Abilities
   SteadfastHeart: { steadfast: { above: 0.15, below: 0.05 } },
-  Quicksilver: { ccImmuneFor: 18, asRampPerSec: 0.03 },
+  Quicksilver: { ccImmuneFor: 18, asPerSecond: 0.03 },
   VoidStaff: { shredOnDamage: { pct: 0.3, dur: 5 } },
   HextechGunblade: {},
   WarmogsArmor: {},
   Deathblade: {},
   RabadonsDeathcap: {},
-  GiantSlayer: {},
+  GiantSlayer: { vsTankAmp: 0.15 }, // "15% additional Damage Amp against Tanks"
 };
 
 export const normalizeItemId = (id) => id.replace(/^DA_/, '').replace(/^TFT\d*_Item_/, '');
@@ -207,6 +207,16 @@ function makeUnit(set, team, idx, spec, def, traits) {
     else flags[k] = v;
   }
 
+  if (flags.helm) {
+    if (def.role === 'tank' || def.role === 'fighter') {
+      mods.armor += flags.helm.frontResist;
+      mods.mr += flags.helm.frontResist;
+    } else {
+      mods.adPct += flags.helm.backAdAp;
+      mods.ap += flags.helm.backAdAp * 100;
+    }
+  }
+  const manaMult = flags.manaMult || 1;
   const ability = abilityFor(def.id);
   const baseHp = st.hp * hpMult;
   const maxHp = (baseHp + mods.hp) * (1 + mods.hpPct);
@@ -245,11 +255,12 @@ function makeUnit(set, team, idx, spec, def, traits) {
     amp: mods.amp,
     dr: 1 - drSources.reduce((p, x) => p * (1 - x), 1),
     omnivamp: mods.omnivamp + (role === 'fighter' ? 0.1 : 0) + (ability.omnivamp || 0),
-    regen: mods.regen + (role === 'caster' ? 2 : 0),
+    regen: (mods.regen + (role === 'caster' ? 2 : 0)) * manaMult,
+    manaMult,
     range: st.range + (flags.rangeBonus || 0),
     maxMana: st.mana,
     startMana: (st.startMana || 0) + (flags.startMana || 0),
-    manaPerAttack: (ability.manaPerAttack ?? ROLE_MANA_PER_ATTACK[role] ?? 10) + (flags.manaPerAttackBonus || 0),
+    manaPerAttack: ((ability.manaPerAttack ?? ROLE_MANA_PER_ATTACK[role] ?? 10) + (flags.manaPerAttackBonus || 0)) * manaMult,
     manaPerSecond: ability.manaPerSecond || 0,
     tankMana: role === 'tank',
     priority: ROLE_TARGET_PRIORITY[role] ?? 2,

@@ -153,3 +153,23 @@ test('components add their stats', () => {
   const vest = buildTeam(set, 0, [{ id: 'DA_18_Leona', star: 1, items: ['Component_ChainVest'], hex: 30 }]).units[0];
   assert.equal(vest.armor - plain.armor, 20);
 });
+
+test("Guinsoo's Rageblade stacks 7% attack speed every second, whether or not the holder attacks", async () => {
+  const { createFight, step } = await import('../src/sim.js');
+  // Rengar starts far from the enemy, so he spends the first seconds walking, not attacking
+  const F = createFight(set,
+    [{ id: 'DA_18_Rengar', star: 1, items: ['GuinsoosRageblade'], hex: placeForTeam(0, 0, 0) }],
+    [{ id: 'DA_18_Leona', star: 3, items: ['WarmogsArmor'], hex: placeForTeam(1, 0, 0) }], 1);
+  while (F.t < 3.01) step(F);
+  close(F.units[0].stackAs, 0.21, 1e-9); // 3 seconds x 7%
+});
+
+test("Giant Slayer's extra damage amp only applies against Tanks", async () => {
+  const F = createFight(set,
+    [{ id: 'DA_18_Xayah', star: 1, items: ['GiantSlayer'], hex: placeForTeam(0, 0, 3) }],
+    [{ id: 'DA_18_Leona', star: 1, items: [], hex: placeForTeam(1, 3, 3) }, { id: 'DA_18_Varus', star: 1, items: [], hex: placeForTeam(1, 0, 3) }], 1);
+  const [x, leona, varus] = F.units;
+  const vsTank = mitigate(F, x, leona, 100, 'true', 'onhit').post;
+  const vsCaster = mitigate(F, x, varus, 100, 'true', 'onhit').post;
+  close(vsTank / vsCaster, 1.15, 1e-9);
+});

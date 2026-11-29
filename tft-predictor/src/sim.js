@@ -68,12 +68,13 @@ function auraFrom(F, u, key) {
   return best;
 }
 
+const hojHigh = (u) => u.flags.hoj && u.hp > u.maxHp * 0.5; // Hand of Justice: doubled AD/AP above 50% Health
 export function effAD(F, u) {
-  let pct = u.ad / u.baseAd - 1 + buffSum(F, u, 'adPct') + u.stackAdPct;
-  return u.baseAd * (1 + pct);
+  let pct = u.ad / u.baseAd - 1 + buffSum(F, u, 'adPct') + u.stackAdPct + (hojHigh(u) ? u.flags.hoj.adPct : 0);
+  return u.baseAd * (1 + pct) * (u.flags.adApMult || 1);
 }
 export function effAP(F, u) {
-  return u.ap + buffSum(F, u, 'ap') + u.stackAp;
+  return (u.ap + buffSum(F, u, 'ap') + u.stackAp + (hojHigh(u) ? u.flags.hoj.ap : 0)) * (u.flags.adApMult || 1);
 }
 export function effAS(F, u) {
   const slow = statusActive(u.slow, F) ? u.slow.pct : 0;
@@ -206,6 +207,7 @@ function ampFor(F, src, tgt, type) {
   if (fl.ravager) amp += tgt.hp < tgt.maxHp * 0.5 ? 2 * fl.ravager : fl.ravager;
   if (fl.lockOnAmp && src.target && F.t - src.lockTargetSince >= 3) amp += fl.lockOnAmp;
   if (fl.magicAmp && type === 'magic') amp += fl.magicAmp;
+  if (fl.vsTankAmp && tgt.role === 'tank') amp += fl.vsTankAmp;
   if (fl.titanStacks && src.stacks.titan >= fl.titanStacks.max) amp += fl.titanStacks.ampAtMax;
   if (fl.ampOnCrit) amp += src.stacks.flail.filter((x) => x > F.t).length * fl.ampOnCrit.amp;
   return 1 + amp;
@@ -268,10 +270,10 @@ export function dealDamage(F, src, tgt, raw, type, kind, hits = 1) {
   tgt.dmgTaken += post;
   // mana from damage taken (Tanks only since Set 15)
   if (tgt.tankMana && kind !== 'burn' && tgt.castLock <= F.t && !isStunned(F, tgt)) {
-    tgt.mana += Math.min(SIM_RULES.tankManaCap * Math.max(1, hits), 0.01 * pre + 0.03 * post);
+    tgt.mana += Math.min(SIM_RULES.tankManaCap * Math.max(1, hits), 0.01 * pre + 0.03 * post) * (tgt.manaMult || 1);
   }
   // healing from damage dealt
-  const vamp = kind === 'burn' ? 0 : src.omnivamp + buffSum(F, src, 'omnivamp');
+  const vamp = kind === 'burn' ? 0 : src.omnivamp + buffSum(F, src, 'omnivamp') + (src.flags.hoj && src.hp <= src.maxHp * 0.5 ? src.flags.hoj.omnivamp : 0);
   if (vamp > 0 && rest > 0 && src.alive) heal(F, src, vamp * rest);
   // Maokai saplings from damage blocked
   if (tgt.ability.blockedSapling && pre > post) {
@@ -288,7 +290,7 @@ export function dealDamage(F, src, tgt, raw, type, kind, hits = 1) {
     const fl = src.flags;
     if (fl.burnOnDamage) applyBurn(F, tgt, fl.burnOnDamage, 'src' + src.uid);
     if (fl.shredOnDamage) tgt.shred = { pct: Math.max(fl.shredOnDamage.pct, statusActive(tgt.shred, F) ? tgt.shred.pct : 0), until: F.t + fl.shredOnDamage.dur };
-    if (fl.sunderOnPhys && type === 'phys') tgt.sunder = { pct: fl.sunderOnPhys.pct, until: F.t + fl.sunderOnPhys.dur };
+    if (fl.sunderOnDamage) tgt.sunder = { pct: fl.sunderOnDamage.pct, until: F.t + fl.sunderOnDamage.dur };
     if (fl.caustic) {
       tgt.shred = { pct: fl.caustic, until: F.t + 4 };
       tgt.sunder = { pct: fl.caustic, until: F.t + 4 };
@@ -327,6 +329,7 @@ function addTitan(u) {
   u.stacks.titan++;
   u.stackAdPct += ts.ad;
   u.stackAp += ts.ap;
+  if (ts.ccImmuneAtMax && u.stacks.titan >= ts.max) u.ccImmuneUntil = 999;
 }
 
 function applyBurn(F, tgt, spec, key) {
@@ -349,6 +352,7 @@ export function checkLowHp(F, u) {
   if (fl.lowHpShield && frac < fl.lowHpShield.pct && !u.lowHpDone.item) {
     u.lowHpDone.item = true;
     addShield(F, u, fl.lowHpShield.shieldPct * u.maxHp, fl.lowHpShield.dur);
+    if (fl.lowHpShield.mana) u.mana += fl.lowHpShield.mana;
   }
   if (fl.vanguard && frac < 0.5 && !u.lowHpDone.vanguard) {
     u.lowHpDone.vanguard = true;
@@ -358,6 +362,13 @@ export function checkLowHp(F, u) {
     u.lowHpDone.stealth = true;
     u.untargetableUntil = F.t + 1;
     u.stunUntil = 0;
+    // Edge of Night: shed negative effects and heal 20% of missing Health
+    u.wound = null;
+    u.sunder = null;
+    u.shred = null;
+    u.slow = null;
+    u.burns = {};
+    if (fl.stealthHealMissing) heal(F, u, fl.stealthHealMissing * (u.maxHp - u.hp));
     for (const o of F.units) if (o.target === u) o.target = null;
     F.targetVersion++;
   }
@@ -881,7 +892,6 @@ export function attack(F, u, tgt) {
   if (extra > 0 && tgt.alive) dealDamage(F, u, tgt, extra, 'phys', 'onhit');
   // item / trait stacking on attack
   const fl = u.flags;
-  if (fl.asPerAttack) u.stackAs += fl.asPerAttack;
   if (fl.adPerAttack && u.stacks.kraken < fl.adPerAttack.max) {
     u.stacks.kraken++;
     u.stackAdPct += fl.adPerAttack.pct;
@@ -916,7 +926,7 @@ export function perSecond(F, u) {
     u.maxHp += 50;
     u.hp += 50;
   }
-  if (fl.asRampPerSec && u.ccImmuneUntil > F.t) u.stackAs += fl.asRampPerSec;
+  if (fl.asPerSecond) u.stackAs += fl.asPerSecond; // Guinsoo's Rageblade, Quicksilver: stacking Attack Speed every second
   if (fl.pixies && Math.round(F.t) % 2 === 0 && u.pixies < 7) {
     u.pixies++;
     u.stackAdPct += fl.pixies;

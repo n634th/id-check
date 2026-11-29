@@ -2,7 +2,7 @@
 
 Predicts who wins a Teamfight Tactics fight between two boards (units, star levels, items and hex positions), using equations that are checked against a fight simulator.
 
-- **Event equations**: the main predictor. It averages the dice rolls and jumps through the fight from one event to the next (reaching a target, a full mana bar, a death). On 200 held-out test boards it picks the same favourite as 200 simulated fights **97%** of the time (98% on clear-cut fights), and its win chances are well calibrated. One answer takes ~10 ms (65 ms for the 7-run version).
+- **Event equations**: the main predictor. It averages the dice rolls and jumps through the fight from one event to the next (reaching a target, a full mana bar, a death). On 200 held-out test boards it picks the same favourite as 200 simulated fights **95.5%** of the time (98% on clear-cut fights), and its win chances are well calibrated. One answer takes ~10 ms (65 ms for the 7-run version).
 - **Quick equation**: team damage per second against team effective HP, in one formula. It takes under 1 ms and agrees 80% of the time.
 - **Simulator**: plays the fight every 0.05 s with real dice rolls. It's the reference the equations are tested against.
 - **Position finder**: tries hundreds of arrangements of your units with the event equations and keeps the best. On test fights it added 13 points of win chance on average, and the simulator confirmed it.
@@ -42,8 +42,8 @@ const them = [
   { id: 'DA_18_Leona', star: 2, items: ['BrambleVest'], hex: placeForTeam(1, 3, 3) },
   { id: 'DA_18_Varus', star: 2, items: ['Deathblade'], hex: placeForTeam(1, 0, 3) },
 ];
-predictEvent(set, me, them).winA;      // 0.93: event equations, 7 runs
-quickScore(set, me, them).winA;        // 0.70: quick equation
+predictEvent(set, me, them).winA;      // 0.91: event equations, 7 runs
+quickScore(set, me, them).winA;        // 0.68: quick equation
 simulateMany(set, me, them, 500).winA; // 1.00: simulator, 500 replays
 ```
 

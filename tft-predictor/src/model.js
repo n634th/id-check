@@ -24,9 +24,9 @@ import { buildTeam, resolveAmount } from './units.js';
 // Logistic calibration constants (fitted in bench/validate.mjs; see docs/EQUATIONS.md).
 // b is 0 for all of them: the methods are symmetric, so swapping the boards turns p into 1 - p.
 export const CALIBRATION = {
-  quick: { k: 3.29, b: 0 },
-  event: { k: 8.55, b: 0 }, // one averaged run
-  ensemble: { k: 11, b: 0 }, // average of 7 runs with jittered timings (predictEvent)
+  quick: { k: 3.36, b: 0 },
+  event: { k: 8.44, b: 0 }, // one averaged run
+  ensemble: { k: 10.50, b: 0 }, // average of 7 runs with jittered timings (predictEvent)
 };
 const logistic = (x) => 1 / (1 + Math.exp(-x));
 
@@ -290,7 +290,6 @@ function attackBundle(F, u, tgt, n, manaExtra = 0) {
   if (extra > 0) hits.push([tgt, extra * n, 'phys', 'onhit', n]);
   // stacking effects
   const fl = u.flags;
-  if (fl.asPerAttack) u.stackAs += fl.asPerAttack * n;
   if (fl.adPerAttack && u.stacks.kraken < fl.adPerAttack.max) {
     const k = Math.min(n, fl.adPerAttack.max - u.stacks.kraken);
     u.stacks.kraken += k;
@@ -302,6 +301,7 @@ function attackBundle(F, u, tgt, n, manaExtra = 0) {
     u.stacks.titan += k;
     u.stackAdPct += fl.titanStacks.ad * k;
     u.stackAp += fl.titanStacks.ap * k;
+    if (fl.titanStacks.ccImmuneAtMax && u.stacks.titan >= fl.titanStacks.max) u.ccImmuneUntil = 999;
   }
   if (fl.asPerAttackStack && u.stacks.rapid < fl.asPerAttackStack.max) {
     const k = Math.min(n, fl.asPerAttackStack.max - u.stacks.rapid);

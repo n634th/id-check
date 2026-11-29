@@ -257,7 +257,7 @@
       <div class="how-card">
         <h3>Event equations</h3>
         <p>The fight is worked out piece by piece. Between events, every unit deals an averaged damage rate, so the time to the next death or spell is a single division. At each event, targets switch, spells fire and shields pop.</p>
-        <span class="stat">≈10 ms · agrees 97% (98% on clear-cut fights)</span>
+        <span class="stat">≈10 ms · agrees 95.5% (98% on clear-cut fights)</span>
       </div>
       <div class="how-card">
         <h3>Simulator</h3>
@@ -274,23 +274,23 @@
       <div class="eq"><span class="name">Time to first spell</span><span><code>(max mana − starting mana) / (attack speed × mana per attack + mana per second)</code>. Tanks get 5 mana per attack, Fighters, Assassins and Marksmen 10, Casters 7 plus 2 per second.</span></div>
       <div class="eq"><span class="name">Effective HP</span><span><code>(HP + shields) × (1 + armor / 100) / (1 − damage reduction)</code></span></div>
       <div class="eq"><span class="name">Time to kill</span><span><code>effective HP / damage per second aimed at it</code>. The event equations use this at every step.</span></div>
-      <div class="eq"><span class="name">Win chance</span><span><code>1 / (1 + e^(−8.55 × margin))</code>, where the margin is the winner's share of HP left. The 8.55 was fitted so the win chances match the simulator.</span></div>
+      <div class="eq"><span class="name">Win chance</span><span><code>1 / (1 + e^(−8.44 × margin))</code>, where the margin is the winner's share of HP left. The 8.44 was fitted so the win chances match the simulator.</span></div>
     </div>
     <div class="table-scroll">
       <table>
         <caption class="eyebrow" style="text-align:left;padding-bottom:6px">Tested on 200 random, realistic board pairs against 200 simulated fights each</caption>
         <thead><tr><th>Method</th><th>Picks the same favourite</th><th>Clear-cut fights</th><th>Brier score</th></tr></thead>
         <tbody>
-          <tr><td>Event equations, 7 runs</td><td class="n">97.0%</td><td class="n">98.4%</td><td class="n">0.046</td></tr>
-          <tr><td>Event equations, 1 run</td><td class="n">95.0%</td><td class="n">96.3%</td><td class="n">0.055</td></tr>
-          <tr><td>Quick equation</td><td class="n">80.5%</td><td class="n">80.3%</td><td class="n">0.150</td></tr>
-          <tr><td>Gold on the board</td><td class="n">78.5%</td><td class="n">77.7%</td><td class="n">0.151</td></tr>
-          <tr><td>Best possible (the dice)</td><td class="n">100%</td><td class="n">100%</td><td class="n">0.029</td></tr>
+          <tr><td>Event equations, 7 runs</td><td class="n">95.5%</td><td class="n">98.4%</td><td class="n">0.057</td></tr>
+          <tr><td>Event equations, 1 run</td><td class="n">95.5%</td><td class="n">96.8%</td><td class="n">0.061</td></tr>
+          <tr><td>Quick equation</td><td class="n">80.5%</td><td class="n">82.2%</td><td class="n">0.144</td></tr>
+          <tr><td>Gold on the board</td><td class="n">77.0%</td><td class="n">80.0%</td><td class="n">0.158</td></tr>
+          <tr><td>Best possible (the dice)</td><td class="n">100%</td><td class="n">100%</td><td class="n">0.037</td></tr>
         </tbody>
       </table>
     </div>
     <div class="caveats">
-      <p><strong>What it can't promise.</strong> Crits and timing ties mean the same two boards don't always produce the same winner. Even knowing the odds perfectly, the favourite wins about 96% of single fights in the test boards.</p>
+      <p><strong>What it can't promise.</strong> Crits and timing ties mean the same two boards don't always produce the same winner. Even knowing the odds perfectly, the favourite wins about 95% of single fights in the test boards.</p>
       <p><strong>What it doesn't know yet.</strong> Elderwood plants, the Sprykin mount, Primal blessings, Riftbeast Alpha Mark buffs, Summoner bonuses and augments aren't modelled. Walking speed (0.45 s per hex) and cast time (0.5 s) are assumptions, because Riot doesn't publish them. When ranking real comps by their placements on MetaTFT, the signal is still weak. Set 19 arrives around 1–2 December 2026 and will need new champion data.</p>
     </div>
   </section>
