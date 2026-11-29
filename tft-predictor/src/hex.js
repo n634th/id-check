@@ -88,6 +88,26 @@ export function firstStepToward(start, goal, range, blocked) {
   return best;
 }
 
+// Walking steps from `start` to every hex, moving only through hexes that aren't blocked
+// (-1 = can't get there). Used to rank targets by how many steps it really takes to reach them.
+export function stepsFrom(start, blocked) {
+  const steps = new Int16Array(N_HEX).fill(-1);
+  const queue = new Int16Array(N_HEX);
+  let head = 0;
+  let tail = 0;
+  steps[start] = 0;
+  queue[tail++] = start;
+  while (head < tail) {
+    const cur = queue[head++];
+    for (const nb of NEIGHBORS[cur]) {
+      if (steps[nb] !== -1 || blocked[nb]) continue;
+      steps[nb] = steps[cur] + 1;
+      queue[tail++] = nb;
+    }
+  }
+  return steps;
+}
+
 // Number of steps a unit needs to walk before `goal` is in range (ignoring other units).
 export const stepsToRange = (from, goal, range) => Math.max(0, DIST[from][goal] - range);
 

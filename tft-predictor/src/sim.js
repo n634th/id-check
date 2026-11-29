@@ -5,7 +5,7 @@
 // formula 100/(100+resist), multiplicative durability, 25% / 140% crits, overtime from 30 s, a 45 s
 // cap that counts as a loss for both sides. Randomness: crits, exact ties in targeting, and a small
 // random offset to each unit's first attack. Run it many times to get a win probability.
-import { DIST, EUCLID, N_HEX, NEIGHBORS, firstStepToward, hexesOnLine, hexesInCone } from './hex.js';
+import { DIST, EUCLID, N_HEX, NEIGHBORS, firstStepToward, hexesOnLine, hexesInCone, stepsFrom } from './hex.js';
 import { buildTeam, resolveAmount } from './units.js';
 
 export const SIM_RULES = {
@@ -496,18 +496,45 @@ function nearestEnemies(F, u, n, from = u.hex, exclude = null) {
     .slice(0, n);
 }
 
+// Hexes a unit can't walk through: enemies, and teammates that are standing still. Teammates that are
+// walking themselves are passable (see walkStep).
+function wallsFor(F, u, patient = true) {
+  const blocked = new Uint8Array(N_HEX);
+  for (let h = 0; h < N_HEX; h++) {
+    const k = F.occ[h];
+    if (k === -1 || k === u.uid) continue;
+    const o = F.units[k];
+    blocked[h] = patient && o.team === u.team && o.walking ? 0 : 1;
+  }
+  return blocked;
+}
+
 export function pickTarget(F, u) {
-  // Closest enemy: fewest steps until in range, then hex distance, then straight-line distance,
-  // then role priority (tanks first), then a random pick.
-  let best = null;
-  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, ties = 0;
+  // Closest enemy: fewest walking steps until it is in range (going around units in the way), then
+  // hex distance, then straight-line distance, then role priority (tanks first), then a random pick.
   const range = effRange(F, u);
   const row = DIST[u.hex];
   const erow = EUCLID[u.hex];
+  // walking steps from here to every hex (only needed when some enemy is out of range)
+  let reach = null;
+  const stepsTo = (o) => {
+    if (row[o.hex] <= range) return 0;
+    if (!reach) reach = stepsFrom(u.hex, wallsFor(F, u));
+    let best = 99;
+    for (let h = 0; h < N_HEX; h++) {
+      if (reach[h] < 0 || reach[h] >= best || DIST[h][o.hex] > range) continue;
+      const k = F.occ[h];
+      if (k !== -1 && k !== u.uid && !(F.units[k].team === u.team && F.units[k].walking)) continue;
+      best = reach[h];
+    }
+    return best === 99 ? 99 + row[o.hex] : best; // unreachable for now: rank after reachable ones
+  };
+  let best = null;
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, ties = 0;
   for (const o of F.units) {
     if (!o.alive || o.team === u.team || o.untargetableUntil > F.t) continue;
     const d = row[o.hex];
-    const k0 = d > range ? d - range : 0;
+    const k0 = stepsTo(o);
     const k2 = erow[o.hex];
     const k3 = o.priority;
     let better = false;
@@ -906,13 +933,7 @@ export function perSecond(F, u) {
 export function walkStep(F, u) {
   const range = effRange(F, u);
   const patient = u.waitStart == null || F.t - u.waitStart < SIM_RULES.waitLimit;
-  const blocked = new Uint8Array(N_HEX);
-  for (let h = 0; h < N_HEX; h++) {
-    const k = F.occ[h];
-    if (k === -1 || k === u.uid) continue;
-    const o = F.units[k];
-    blocked[h] = patient && o.team === u.team && o.walking ? 0 : 1;
-  }
+  const blocked = wallsFor(F, u, patient);
   let nxt = firstStepToward(u.hex, u.target.hex, range, blocked);
   if (nxt >= 0 && nxt !== u.hex && F.occ[nxt] !== -1) {
     if (u.waitStart == null) u.waitStart = F.t;
