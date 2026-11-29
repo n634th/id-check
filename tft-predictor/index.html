@@ -1,0 +1,624 @@
+<meta charset="utf-8">
+<title>Set 18 Fight Odds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: a war-table. The hex board is the hero on the left; the verdict sits beside it; the
+     champion picker and the explanation of the equations follow below. */
+  :root {
+    --bg: #eceee8;
+    --surface: #fbfbf8;
+    --surface-2: #e2e6de;
+    --ink: #1c221e;
+    --muted: #5b655f;
+    --line: #c9cfc6;
+    --hex: #d7ddd3;
+    --hex-you: #d3dcec;
+    --hex-enemy: #ecd6d1;
+    --you: #2259c4;
+    --enemy: #b8402c;
+    --gold: #9a6b00;
+    --good: #1d7a4e;
+    --focus: #2259c4;
+    --c1: #7d838c; --c2: #1e9466; --c3: #2a72d8; --c4: #9441c9; --c5: #c98d0f;
+    --font-display: 'Chakra Petch', 'Rajdhani', 'Arial Narrow', sans-serif;
+    --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111612; --surface: #19201b; --surface-2: #222b25; --ink: #e5ebe6; --muted: #98a39c; --line: #313b34;
+      --hex: #242e27; --hex-you: #1f2a3d; --hex-enemy: #3a2420; --you: #79a3ff; --enemy: #ff8a70; --gold: #e2b34a; --good: #5cc28f; --focus: #79a3ff;
+      --c1: #a3a9b2; --c2: #3cc58c; --c3: #5c9cff; --c4: #c07ef0; --c5: #f0b93a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111612; --surface: #19201b; --surface-2: #222b25; --ink: #e5ebe6; --muted: #98a39c; --line: #313b34;
+    --hex: #242e27; --hex-you: #1f2a3d; --hex-enemy: #3a2420; --you: #79a3ff; --enemy: #ff8a70; --gold: #e2b34a; --good: #5cc28f; --focus: #79a3ff;
+    --c1: #a3a9b2; --c2: #3cc58c; --c3: #5c9cff; --c4: #c07ef0; --c5: #f0b93a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; display: grid; gap: 28px; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 17px; }
+  p { margin: 0; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .hero { display: grid; gap: 10px; max-width: 760px; }
+  .hero p { color: var(--muted); font-size: 16px; max-width: 64ch; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 7px 12px; font-size: 14px; font-weight: 500; }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn[disabled] { opacity: 0.5; cursor: default; }
+
+  .workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+  .board-col { display: grid; gap: 12px; min-width: 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .board-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  svg.board { width: 100%; height: auto; display: block; touch-action: manipulation; }
+  .hexcell { stroke: var(--bg); stroke-width: 2; cursor: pointer; }
+  .hexcell.you { fill: var(--hex-you); }
+  .hexcell.enemy { fill: var(--hex-enemy); }
+  .hexcell:hover { filter: brightness(0.96); }
+  .hexcell.target { stroke: var(--focus); stroke-width: 2.5; }
+  .side-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--muted); }
+  .tok-body { stroke-width: 3; }
+  .tok-text { font-family: var(--font-mono); font-size: 12px; fill: var(--ink); pointer-events: none; }
+  .tok-stars { font-size: 10px; fill: var(--gold); pointer-events: none; }
+  .tok-sel { fill: none; stroke: var(--focus); stroke-width: 3; stroke-dasharray: 4 3; }
+  .hpbar-bg { fill: var(--surface-2); }
+  .status { font-size: 13px; color: var(--muted); min-height: 1.5em; }
+  .traits { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .traits div { min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .chip { font-size: 12px; border-radius: 999px; padding: 2px 8px; background: var(--surface-2); white-space: nowrap; }
+
+  .result-col { display: grid; gap: 14px; min-width: 0; }
+  .verdict { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 6px; border-top: 6px solid var(--line); }
+  .verdict.win { border-top-color: var(--you); }
+  .verdict.lose { border-top-color: var(--enemy); }
+  .verdict.flip { border-top-color: var(--gold); }
+  .verdict .big { font-family: var(--font-display); font-size: clamp(40px, 7vw, 60px); line-height: 1; font-variant-numeric: tabular-nums; }
+  .verdict .call { font-family: var(--font-display); font-size: 22px; }
+  .verdict .note { color: var(--muted); font-size: 13px; }
+  .methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .method { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; gap: 2px; min-width: 0; }
+  .method .pct { font-family: var(--font-mono); font-size: 20px; font-variant-numeric: tabular-nums; }
+  .method .lbl { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .facts div { display: grid; }
+  .facts .v { font-family: var(--font-mono); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .facts .k { font-size: 12px; color: var(--muted); }
+  .bars { display: grid; gap: 5px; }
+  .bar { display: grid; grid-template-columns: 96px minmax(0, 1fr) 52px; gap: 8px; align-items: center; font-size: 13px; }
+  .bar .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .track { height: 10px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 3px; }
+  .bar .num { font-family: var(--font-mono); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .timeline { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: grid; gap: 2px; max-height: 170px; overflow-y: auto; }
+  .timeline .d { color: var(--ink); }
+
+  .editor { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .editor { grid-template-columns: minmax(0, 1fr); } }
+  .picker { display: grid; gap: 10px; min-width: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filters input { flex: 1 1 180px; min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 7px 10px; font: inherit; color: inherit; }
+  .costbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 5px 10px; font-family: var(--font-mono); font-size: 13px; }
+  .costbtn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .champs { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
+  .champ { text-align: left; border: 1px solid var(--line); border-left: 4px solid var(--c1); background: var(--surface); border-radius: 6px; padding: 6px 8px; font-size: 13px; display: grid; }
+  .champ small { color: var(--muted); font-size: 11px; }
+  .champ[aria-pressed="true"] { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .unit-editor { display: grid; gap: 10px; }
+  .unit-editor .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .unit-editor select { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 8px; font: inherit; color: inherit; max-width: 100%; }
+  .starbtn[aria-pressed="true"] { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+  .abil { font-size: 13px; color: var(--muted); max-width: 65ch; }
+  .tag { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); }
+
+  .how { display: grid; gap: 16px; }
+  .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 760px) { .how-grid { grid-template-columns: minmax(0, 1fr); } }
+  .how-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 6px; align-content: start; }
+  .how-card .stat { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+  .eqs { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+  .eq { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px; align-items: baseline; }
+  @media (max-width: 600px) { .eq { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .eq .name { font-weight: 600; }
+  .eq code { font-family: var(--font-mono); font-size: 13px; background: var(--surface-2); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td.n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .caveats { color: var(--muted); font-size: 14px; max-width: 75ch; display: grid; gap: 6px; }
+  footer { color: var(--muted); font-size: 12px; max-width: 80ch; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Set 18 · Enchanted Wilds · patch 18.6 data</span>
+    <h1>Who wins this fight?</h1>
+    <p>Put units on both halves of the board. The event equations work the fight out from one event to the next and give a win chance in a few milliseconds. The simulator then double-checks it by playing the fight 200 times.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="board-col">
+      <div class="toolbar" role="toolbar" aria-label="Board actions">
+        <button class="btn" id="ex-small">Example: 2 v 2</button>
+        <button class="btn" id="ex-late">Example: late game</button>
+        <button class="btn" id="random">Random boards</button>
+        <button class="btn" id="swap">Swap sides</button>
+        <button class="btn" id="clear">Clear</button>
+      </div>
+      <div class="board-wrap"><svg class="board" id="board" role="img" aria-label="Hex board: the enemy half is at the top, your half at the bottom"></svg></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="traits">
+        <div><span class="eyebrow" style="color:var(--enemy)">Enemy traits</span><div class="chips" id="traits-1"></div></div>
+        <div><span class="eyebrow" style="color:var(--you)">Your traits</span><div class="chips" id="traits-0"></div></div>
+      </div>
+    </div>
+
+    <aside class="result-col" aria-live="polite">
+      <div class="verdict" id="verdict">
+        <span class="eyebrow">Event equations · 7 runs</span>
+        <div class="big" id="v-big">–</div>
+        <div class="call" id="v-call">Place units on both sides</div>
+        <div class="note" id="v-note">Pick a champion below, then tap a hex: the bottom half is yours, the top half is the enemy's.</div>
+      </div>
+      <div class="methods">
+        <div class="method"><span class="pct" id="m-quick">–</span><span class="lbl">Quick equation<br>one formula</span></div>
+        <div class="method"><span class="pct" id="m-event">–</span><span class="lbl">Event equations<br><span id="m-event-ms">–</span></span></div>
+        <div class="method"><span class="pct" id="m-sim">–</span><span class="lbl">Simulator<br><span id="m-sim-n">200 fights</span></span></div>
+      </div>
+      <div class="panel">
+        <div class="facts">
+          <div><span class="v" id="f-time">–</span><span class="k">fight length</span></div>
+          <div><span class="v" id="f-you">–</span><span class="k">your units left</span></div>
+          <div><span class="v" id="f-enemy">–</span><span class="k">enemy units left</span></div>
+        </div>
+        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="watch" disabled>Watch the fight</button>
+          <button class="btn" id="stop" hidden>Stop</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Damage dealt (event equations)</h3>
+        <div class="bars" id="bars"><p class="status">No fight yet.</p></div>
+      </div>
+      <div class="panel">
+        <h3>Spells and deaths</h3>
+        <div class="timeline" id="timeline"><span>No fight yet.</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="editor">
+    <div class="picker">
+      <h2>Champions</h2>
+      <div class="filters">
+        <label class="eyebrow" for="search" style="position:absolute;left:-9999px">Search champions</label>
+        <input id="search" type="search" placeholder="Search a champion or trait" autocomplete="off">
+        <button class="costbtn" data-cost="0" aria-pressed="true">All</button>
+        <button class="costbtn" data-cost="1" aria-pressed="false">1</button>
+        <button class="costbtn" data-cost="2" aria-pressed="false">2</button>
+        <button class="costbtn" data-cost="3" aria-pressed="false">3</button>
+        <button class="costbtn" data-cost="4" aria-pressed="false">4</button>
+        <button class="costbtn" data-cost="5" aria-pressed="false">5</button>
+      </div>
+      <div class="champs" id="champs"></div>
+    </div>
+    <div class="panel unit-editor" id="unit-editor">
+      <h2>Selected unit</h2>
+      <p class="status">Tap a unit on the board to change its stars and items, or to move or remove it.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <span class="eyebrow">How the numbers are made</span>
+    <h2>Three ways to answer, checked against each other</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <h3>Quick equation</h3>
+        <p>Each team's damage per second against the other team's armor and magic resist, and each team's effective HP. The team that would wipe the other faster is favoured.</p>
+        <span class="stat">≈0.4 ms · agrees with the simulator 80%</span>
+      </div>
+      <div class="how-card">
+        <h3>Event equations</h3>
+        <p>The fight is worked out piece by piece. Between events, every unit deals an averaged damage rate, so the time to the next death or spell is a single division. At each event, targets switch, spells fire and shields pop.</p>
+        <span class="stat">≈10 ms · agrees 96% (98% on clear-cut fights)</span>
+      </div>
+      <div class="how-card">
+        <h3>Simulator</h3>
+        <p>Plays the fight every 0.05 s with real dice: crits, ties and attack timing. Running it hundreds of times gives the reference win chance that the equations are tested against.</p>
+        <span class="stat">≈4 ms per fight · 200 fights ≈ 0.8 s</span>
+      </div>
+    </div>
+    <div class="eqs">
+      <h3>The equations inside</h3>
+      <div class="eq"><span class="name">Damage after armor</span><span><code>damage × 100 / (100 + armor)</code>. Use magic resist for magic damage. 100 armor halves physical damage.</span></div>
+      <div class="eq"><span class="name">Average crit</span><span><code>1 + crit chance × (crit damage − 1)</code>. The base 25% chance at 140% adds 10%.</span></div>
+      <div class="eq"><span class="name">Attack damage per second</span><span><code>AD × attack speed × crit factor × (1 + damage amp)</code></span></div>
+      <div class="eq"><span class="name">Time to first spell</span><span><code>(max mana − starting mana) / (attack speed × mana per attack + mana per second)</code>. Tanks get 5 mana per attack, Fighters, Assassins and Marksmen 10, Casters 7 plus 2 per second.</span></div>
+      <div class="eq"><span class="name">Effective HP</span><span><code>(HP + shields) × (1 + armor / 100) / (1 − damage reduction)</code></span></div>
+      <div class="eq"><span class="name">Time to kill</span><span><code>effective HP / damage per second aimed at it</code>. The event equations use this at every step.</span></div>
+      <div class="eq"><span class="name">Win chance</span><span><code>1 / (1 + e^(−9.47 × margin))</code>, where the margin is the winner's share of HP left. The 9.47 was fitted so the win chances match the simulator.</span></div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <caption class="eyebrow" style="text-align:left;padding-bottom:6px">Tested on 200 random, realistic board pairs against 200 simulated fights each</caption>
+        <thead><tr><th>Method</th><th>Picks the same favourite</th><th>Clear-cut fights</th><th>Brier score</th></tr></thead>
+        <tbody>
+          <tr><td>Event equations, 7 runs</td><td class="n">96.0%</td><td class="n">97.9%</td><td class="n">0.043</td></tr>
+          <tr><td>Event equations, 1 run</td><td class="n">95.0%</td><td class="n">97.4%</td><td class="n">0.048</td></tr>
+          <tr><td>Quick equation</td><td class="n">80.5%</td><td class="n">80.4%</td><td class="n">0.149</td></tr>
+          <tr><td>Gold on the board</td><td class="n">78.5%</td><td class="n">78.3%</td><td class="n">0.150</td></tr>
+          <tr><td>Best possible (the dice)</td><td class="n">100%</td><td class="n">100%</td><td class="n">0.029</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="caveats">
+      <p><strong>What it can't promise.</strong> Crits and timing ties mean the same two boards don't always produce the same winner. Even knowing the odds perfectly, the favourite wins about 96% of single fights in the test boards.</p>
+      <p><strong>What it doesn't know yet.</strong> Elderwood plants, the Sprykin mount, Primal blessings, Riftbeast Alpha Mark buffs, Summoner bonuses and augments aren't modelled. Walking speed (0.45 s per hex) and cast time (0.5 s) are assumptions, because Riot doesn't publish them. When ranking real comps by their placements on MetaTFT, the signal is still weak. Set 19 arrives around 1–2 December 2026 and will need new champion data.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>A planning and review tool for use outside a live match. Riot's TFT policy doesn't allow apps that make suggestions from the live game during a match.</p>
+    <p>Set 18 Fight Odds isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Game data comes from public Community Dragon mirrors.</p>
+  </footer>
+</main>
+
+<script type="module">
+import { predictEvent, quickScore, eventFight } from './src/model.js';
+import { simulate } from './src/sim.js';
+import { activeTraits } from './src/units.js';
+import { randomBoard } from './src/boards.js';
+import { ABILITIES } from './src/abilities18.js';
+
+const set = await (await fetch('./data/set18.json')).json();
+const $ = (id) => document.getElementById(id);
+const S = 56;
+const R = S / Math.sqrt(3);
+const PAD = 14;
+const LABEL = 18;
+const cx = (h) => PAD + S / 2 + ((h % 7) + 0.5 * (Math.floor(h / 7) & 1)) * S;
+const cy = (h) => PAD + LABEL + R + Math.floor(h / 7) * 0.866 * S;
+const teamOfHex = (h) => (Math.floor(h / 7) >= 4 ? 0 : 1);
+const mirror = (b) => b.map((u) => ({ ...u, hex: (7 - Math.floor(u.hex / 7)) * 7 + (6 - (u.hex % 7)) }));
+const unitName = (id) => set.units[id]?.name ?? id;
+const itemName = (id) => set.items[id]?.name ?? id;
+const COST_VAR = (c) => `var(--c${Math.max(1, Math.min(5, c))})`;
+const COMBAT_ITEMS = Object.values(set.items).filter((i) => !i.component && !i.id.startsWith('Tactician')).sort((a, b) => a.name.localeCompare(b.name));
+
+const PRESETS = {
+  small: [
+    [{ id: 'DA_18_Xayah', star: 2, items: ['InfinityEdge', 'GuinsoosRageblade'], hex: 59 - 7 }, { id: 'DA_18_Shen', star: 2, items: ['WarmogsArmor'], hex: 31 }],
+    [{ id: 'DA_18_Leona', star: 2, items: ['BrambleVest'], hex: 24 }, { id: 'DA_18_Varus', star: 2, items: ['Deathblade'], hex: 3 }],
+  ],
+  late: [
+    [{"id":"DA_18_Hecarim","star":2,"items":[],"hex":31},{"id":"DA_Sentinel18","star":2,"items":[],"hex":30},{"id":"DA_Taric18","star":1,"items":[],"hex":28},{"id":"DA_KogMaw18_AD","star":2,"items":["StrikersFlail"],"hex":52},{"id":"DA_18_Diana","star":2,"items":[],"hex":32},{"id":"DA_18_Morgana","star":2,"items":["JeweledGauntlet","SpearOfShojin","HextechGunblade"],"hex":38},{"id":"DA_18_Sentry","star":2,"items":[],"hex":51},{"id":"DA_Brambleback18","star":2,"items":[],"hex":29},{"id":"DA_18_Alune","star":1,"items":["Morellonomicon","VoidStaff"],"hex":50}],
+    [{"id":"DA_Sentinel18","star":2,"items":[],"hex":24},{"id":"DA_18_Sett","star":2,"items":[],"hex":25},{"id":"DA_Krug18","star":2,"items":[],"hex":27},{"id":"DA_Taric18","star":1,"items":[],"hex":23},{"id":"DA_18_Sentry","star":2,"items":[],"hex":3},{"id":"DA_Karma18","star":2,"items":[],"hex":4},{"id":"DA_18_Ahri","star":2,"items":["JeweledGauntlet","RabadonsDeathcap","Morellonomicon"],"hex":2},{"id":"DA_18_Morgana","star":2,"items":[],"hex":17},{"id":"DA_18_Alune","star":1,"items":["VoidStaff","StrikersFlail"],"hex":1}],
+  ],
+};
+
+let boards = PRESETS.small.map((b) => b.map((u) => ({ ...u, items: [...u.items] })));
+let pick = null;
+let sel = null; // { team, i }
+let costFilter = 0;
+let runToken = 0;
+let replay = null;
+let lastFight = null;
+
+// ---------- board drawing ----------
+function hexPoints(x, y, r) {
+  const pts = [];
+  for (let k = 0; k < 6; k++) {
+    const a = (Math.PI / 180) * (60 * k - 90);
+    pts.push(`${(x + r * Math.cos(a)).toFixed(1)},${(y + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+const W = PAD * 2 + 7.5 * S;
+const H = PAD * 2 + LABEL * 2 + 2 * R + 7 * 0.866 * S;
+const board = $('board');
+board.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+function initials(name) {
+  const clean = name.replace(/[^A-Za-z ]/g, '');
+  const parts = clean.split(' ');
+  return parts.length > 1 ? (parts[0][0] + parts[1].slice(0, 2)).toUpperCase() : clean.slice(0, 3).toUpperCase();
+}
+
+function tokenSvg(u, team, hex, opts = {}) {
+  const x = cx(hex);
+  const y = cy(hex);
+  const def = set.units[u.id] || { cost: 1, name: u.name || '?' };
+  const color = team === 0 ? 'var(--you)' : 'var(--enemy)';
+  const r = S * 0.36;
+  let s = `<g data-hex="${hex}" style="opacity:${opts.dead ? 0.18 : 1}">`;
+  s += `<circle class="tok-body" cx="${x}" cy="${y}" r="${r}" fill="var(--surface)" stroke="${COST_VAR(def.cost || 1)}"></circle>`;
+  s += `<circle cx="${x}" cy="${y}" r="${r - 5}" fill="${color}" opacity="0.16" style="pointer-events:none"></circle>`;
+  s += `<text class="tok-text" x="${x}" y="${y + 4}" text-anchor="middle">${initials(def.name || u.name || '?')}</text>`;
+  if (u.star) s += `<text class="tok-stars" x="${x}" y="${y + r + 9}" text-anchor="middle">${'★'.repeat(u.star)}</text>`;
+  (u.items || []).forEach((it, k) => {
+    s += `<rect x="${x - 13 + k * 9}" y="${y - r - 7}" width="7" height="7" rx="1.5" fill="var(--gold)" style="pointer-events:none"><title>${itemName(it)}</title></rect>`;
+  });
+  if (opts.hp != null) {
+    const w = 38;
+    const f = Math.max(0, Math.min(1, opts.hp / opts.maxHp));
+    s += `<rect class="hpbar-bg" x="${x - w / 2}" y="${y + r + 12}" width="${w}" height="5" rx="2"></rect>`;
+    s += `<rect x="${x - w / 2}" y="${y + r + 12}" width="${w * f}" height="5" rx="2" fill="${color}"></rect>`;
+    if (opts.shield > 0) s += `<rect x="${x - w / 2}" y="${y + r + 18}" width="${Math.min(w, (w * opts.shield) / opts.maxHp)}" height="3" rx="1.5" fill="var(--muted)"></rect>`;
+    if (opts.maxMana && opts.maxMana < 9999) s += `<rect x="${x - w / 2}" y="${y - r - 13}" width="${(w * Math.min(1, opts.mana / opts.maxMana))}" height="3" rx="1.5" fill="var(--c3)"></rect>`;
+  }
+  if (opts.selected) s += `<circle class="tok-sel" cx="${x}" cy="${y}" r="${r + 6}"></circle>`;
+  s += `<title>${def.name || u.name} ${u.star ? u.star + '-star' : ''}${(u.items || []).length ? ' · ' + u.items.map(itemName).join(', ') : ''}</title></g>`;
+  return s;
+}
+
+function drawBoard(frame = null) {
+  let s = '';
+  s += `<text class="side-label" x="${PAD}" y="${PAD + 10}" style="fill:var(--enemy)">Enemy</text>`;
+  s += `<text class="side-label" x="${PAD}" y="${H - PAD}" style="fill:var(--you)">You</text>`;
+  for (let h = 0; h < 56; h++) {
+    const target = (pick || sel) && !frame;
+    s += `<polygon class="hexcell ${teamOfHex(h) === 0 ? 'you' : 'enemy'}${target ? ' target-ok' : ''}" data-hex="${h}" points="${hexPoints(cx(h), cy(h), R - 1)}"></polygon>`;
+  }
+  if (frame) {
+    frame.u.forEach((st, k) => {
+      const info = lastFight.meta[k] || { team: 0, name: 'summon', star: 0, id: '' };
+      s += tokenSvg({ id: info.id, star: info.star, items: info.items, name: info.name }, info.team, st[0], { hp: st[1], maxHp: st[2], dead: !st[3], mana: st[4], maxMana: st[5], shield: st[6] });
+    });
+  } else {
+    boards.forEach((b, team) => b.forEach((u, i) => { s += tokenSvg(u, team, u.hex, { selected: sel && sel.team === team && sel.i === i }); }));
+  }
+  board.innerHTML = s;
+}
+
+// ---------- interaction ----------
+function unitAt(hex) {
+  for (const team of [0, 1]) {
+    const i = boards[team].findIndex((u) => u.hex === hex);
+    if (i >= 0) return { team, i };
+  }
+  return null;
+}
+function setStatus(t) { $('status').textContent = t; }
+
+board.addEventListener('click', (e) => {
+  if (replay) return;
+  const g = e.target.closest('[data-hex]');
+  if (!g) return;
+  const hex = Number(g.dataset.hex);
+  const team = teamOfHex(hex);
+  const occ = unitAt(hex);
+  if (pick) {
+    if (occ) { setStatus('That hex is taken. Pick an empty one.'); return; }
+    if (boards[team].length >= 10) { setStatus('A side can have at most 10 units.'); return; }
+    boards[team].push({ id: pick, star: 2, items: [], hex });
+    sel = { team, i: boards[team].length - 1 };
+    setStatus(`Placed ${unitName(pick)} on ${team === 0 ? 'your' : 'the enemy'} side.`);
+    pick = null;
+    renderChamps();
+    changed();
+    return;
+  }
+  if (occ) {
+    sel = occ;
+    setStatus(`${unitName(boards[occ.team][occ.i].id)} selected. Tap an empty hex on the same side to move it.`);
+    drawBoard();
+    renderEditor();
+    return;
+  }
+  if (sel && team === sel.team) {
+    boards[sel.team][sel.i].hex = hex;
+    setStatus('Moved.');
+    changed();
+    return;
+  }
+  if (sel && team !== sel.team) setStatus('Units can only move within their own half.');
+});
+
+function changed() {
+  drawBoard();
+  renderEditor();
+  renderTraits();
+  scheduleCompute();
+}
+
+$('ex-small').onclick = () => { boards = PRESETS.small.map((b) => b.map((u) => ({ ...u, items: [...u.items] }))); sel = null; setStatus('Loaded the 2 v 2 example from the explainer.'); changed(); };
+$('ex-late').onclick = () => { boards = PRESETS.late.map((b) => b.map((u) => ({ ...u, items: [...u.items] }))); sel = null; setStatus('Loaded two real Set 18 comps (rebuilt from MetaTFT data): Vanguard Morgana against Invoker Ahri.'); changed(); };
+$('random').onclick = () => {
+  const seed = Math.floor(Math.random() * 1e9);
+  const lvl = 6 + Math.floor(Math.random() * 4);
+  boards = [randomBoard(set, 0, seed, lvl).board, randomBoard(set, 1, seed + 1, lvl).board];
+  sel = null;
+  setStatus(`Two random level-${lvl} boards.`);
+  changed();
+};
+$('swap').onclick = () => { boards = [mirror(boards[1]), mirror(boards[0])]; sel = null; setStatus('Swapped sides.'); changed(); };
+$('clear').onclick = () => { boards = [[], []]; sel = null; setStatus('Board cleared.'); changed(); };
+
+// ---------- champion picker ----------
+const champList = Object.values(set.units).sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name));
+function renderChamps() {
+  const q = $('search').value.trim().toLowerCase();
+  const list = champList.filter((u) => (!costFilter || u.cost === costFilter) && (!q || u.name.toLowerCase().includes(q) || u.traits.some((t) => t.toLowerCase().includes(q))));
+  $('champs').innerHTML = list.map((u) => `<button class="champ" data-id="${u.id}" aria-pressed="${pick === u.id}" style="border-left-color:${COST_VAR(u.cost)}">${u.name}<small>${u.cost} · ${u.traits.join(', ')}</small></button>`).join('') || '<p class="status">No champion matches.</p>';
+}
+$('champs').addEventListener('click', (e) => {
+  const b = e.target.closest('.champ');
+  if (!b) return;
+  pick = pick === b.dataset.id ? null : b.dataset.id;
+  sel = null;
+  setStatus(pick ? `Tap a hex to place ${unitName(pick)}: bottom half for you, top half for the enemy.` : '');
+  renderChamps();
+  drawBoard();
+  renderEditor();
+});
+$('search').addEventListener('input', renderChamps);
+document.querySelectorAll('.costbtn').forEach((b) => b.addEventListener('click', () => {
+  costFilter = Number(b.dataset.cost);
+  document.querySelectorAll('.costbtn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  renderChamps();
+}));
+
+// ---------- unit editor ----------
+function renderEditor() {
+  const box = $('unit-editor');
+  if (!sel || !boards[sel.team][sel.i]) {
+    box.innerHTML = '<h2>Selected unit</h2><p class="status">Tap a unit on the board to change its stars and items, or to move or remove it.</p>';
+    return;
+  }
+  const u = boards[sel.team][sel.i];
+  const def = set.units[u.id];
+  const ab = ABILITIES[u.id] || {};
+  const opts = (cur) => '<option value="">No item</option>' + COMBAT_ITEMS.map((it) => `<option value="${it.id}"${it.id === cur ? ' selected' : ''}>${it.name}</option>`).join('');
+  box.innerHTML = `
+    <span class="eyebrow" style="color:${sel.team === 0 ? 'var(--you)' : 'var(--enemy)'}">${sel.team === 0 ? 'Your unit' : 'Enemy unit'}</span>
+    <h2>${def.name}</h2>
+    <p class="status">${def.cost}-cost ${def.role} · ${def.traits.join(', ')}</p>
+    <div class="row" role="group" aria-label="Star level">${[1, 2, 3].map((s) => `<button class="btn starbtn" data-star="${s}" aria-pressed="${u.star === s}">${'★'.repeat(s)}</button>`).join('')}</div>
+    <div class="row">${[0, 1, 2].map((k) => `<select data-slot="${k}" aria-label="Item slot ${k + 1}">${opts(u.items[k])}</select>`).join('')}</div>
+    <p class="abil"><strong>${def.abilityName}:</strong> ${def.abilityText.replace(/\[(\w+)\]/g, '').slice(0, 320)}${def.abilityText.length > 320 ? '…' : ''}</p>
+    <p class="abil"><span class="tag">${ab.fidelity || 'missing'}</span> ${ab.note || (ab.fidelity === 'full' ? 'Modelled as written.' : '')}</p>
+    <div class="row"><button class="btn" id="remove">Remove from board</button></div>`;
+  box.querySelectorAll('.starbtn').forEach((b) => b.addEventListener('click', () => { u.star = Number(b.dataset.star); changed(); }));
+  box.querySelectorAll('select').forEach((sl) => sl.addEventListener('change', () => {
+    const items = [0, 1, 2].map((k) => box.querySelector(`select[data-slot="${k}"]`).value).filter(Boolean);
+    u.items = items;
+    changed();
+  }));
+  $('remove').onclick = () => { boards[sel.team].splice(sel.i, 1); sel = null; setStatus('Removed.'); changed(); };
+}
+
+function renderTraits() {
+  [0, 1].forEach((team) => {
+    const t = activeTraits(boards[team].map((u) => ({ id: u.id, traits: set.units[u.id].traits })));
+    const chips = Object.entries(t).sort((a, b) => b[1].count - a[1].count).map(([n, v]) => `<span class="chip">${n} ${v.count}</span>`);
+    $('traits-' + team).innerHTML = chips.join('') || '<span class="chip" style="opacity:.6">none active</span>';
+  });
+}
+
+// ---------- prediction ----------
+let computeTimer = null;
+function scheduleCompute() {
+  clearTimeout(computeTimer);
+  computeTimer = setTimeout(compute, 120);
+}
+const pct = (p) => `${Math.round(p * 100)}%`;
+
+async function compute() {
+  const token = ++runToken;
+  const [A, B] = boards;
+  if (!A.length || !B.length) {
+    $('v-big').textContent = '–';
+    $('v-call').textContent = 'Place units on both sides';
+    $('v-note').textContent = 'Pick a champion below, then tap a hex: the bottom half is yours, the top half is the enemy\'s.';
+    $('verdict').className = 'verdict';
+    for (const id of ['m-quick', 'm-event', 'm-sim', 'f-time', 'f-you', 'f-enemy']) $(id).textContent = '–';
+    $('watch').disabled = true;
+    return;
+  }
+  const q = quickScore(set, A, B);
+  $('m-quick').textContent = pct(q.winA);
+  const t0 = performance.now();
+  const ev = predictEvent(set, A, B, 7);
+  const ms = performance.now() - t0;
+  const p = ev.winA;
+  $('m-event').textContent = pct(p);
+  $('m-event-ms').textContent = `${ms < 10 ? ms.toFixed(1) : Math.round(ms)} ms`;
+  $('v-big').textContent = pct(p);
+  const v = $('verdict');
+  if (p >= 0.6) { v.className = 'verdict win'; $('v-call').textContent = p >= 0.9 ? 'You win' : 'You are favoured'; }
+  else if (p <= 0.4) { v.className = 'verdict lose'; $('v-call').textContent = p <= 0.1 ? 'You lose' : 'The enemy is favoured'; }
+  else { v.className = 'verdict flip'; $('v-call').textContent = 'Coin flip'; }
+  const spread = Math.max(...ev.margins) - Math.min(...ev.margins);
+  $('v-note').textContent = `Your chance of winning this fight. ${spread > 0.25 ? 'The 7 runs disagree a lot: this fight is a race decided by small timing differences.' : 'The 7 runs agree closely.'}`;
+  const base = ev.base;
+  $('f-time').textContent = `${base.time.toFixed(1)} s`;
+  $('f-you').textContent = `${base.survivors[0]} / ${A.length}`;
+  $('f-enemy').textContent = `${base.survivors[1]} / ${B.length}`;
+  renderBars(base, A, B);
+  renderTimeline(base, A, B);
+  $('watch').disabled = false;
+  // simulator double-check, in small batches so the page stays responsive
+  const runs = 200;
+  let win = 0;
+  let draw = 0;
+  $('m-sim').textContent = '…';
+  for (let i = 0; i < runs; i++) {
+    if (token !== runToken) return;
+    const r = simulate(set, A, B, 7919 * (i + 1));
+    if (r.winner === 0) win++;
+    else if (r.winner === -1) draw++;
+    if (i % 10 === 9) {
+      $('m-sim').textContent = pct((win + 0.5 * draw) / (i + 1));
+      $('m-sim-n').textContent = `${i + 1} of ${runs} fights`;
+      await new Promise((res) => setTimeout(res, 0));
+    }
+  }
+  if (token !== runToken) return;
+  $('m-sim').textContent = pct((win + 0.5 * draw) / runs);
+  $('m-sim-n').textContent = `${runs} fights${draw ? `, ${draw} timeouts` : ''}`;
+}
+
+function renderBars(base, A, B) {
+  const rows = base.units.filter((u) => !u.summon).map((u) => ({ ...u, team: u.team }));
+  const max = Math.max(1, ...rows.map((r) => r.dmgDealt));
+  const block = (team) => rows.filter((r) => r.team === team).sort((a, b) => b.dmgDealt - a.dmgDealt).slice(0, 5)
+    .map((r) => `<div class="bar"><span class="nm">${r.name}</span><span class="track"><span class="fill" style="display:block;width:${(100 * r.dmgDealt) / max}%;background:${team === 0 ? 'var(--you)' : 'var(--enemy)'}"></span></span><span class="num">${Math.round(r.dmgDealt)}</span></div>`).join('');
+  $('bars').innerHTML = `<span class="eyebrow" style="color:var(--you)">You</span>${block(0)}<span class="eyebrow" style="color:var(--enemy)">Enemy</span>${block(1)}`;
+}
+
+function renderTimeline(base, A, B) {
+  const names = base.units.map((u) => `${u.team === 0 ? 'Your' : 'Enemy'} ${u.summon ? 'summon' : u.name}`);
+  // one more run of the event equations with recording switched on, for the list of spells and deaths
+  const r = eventFight(set, A, B, { record: true });
+  $('timeline').innerHTML = r.events.map((e) => `<span class="${e.type === 'death' ? 'd' : ''}">${e.t.toFixed(1)} s · ${names[e.uid] || 'summon'} ${e.type === 'death' ? 'dies' : 'casts'}</span>`).join('') || '<span>No spells cast.</span>';
+}
+
+// ---------- replay ----------
+$('watch').onclick = () => {
+  const [A, B] = boards;
+  const r = simulate(set, A, B, Math.floor(Math.random() * 1e9), { record: true });
+  const all = [...A.map((u) => ({ ...u, team: 0 })), ...B.map((u) => ({ ...u, team: 1 }))];
+  lastFight = { meta: r.units.map((u, k) => (all[k] ? { ...all[k], name: u.name } : { id: '', team: u.team, star: 0, items: [], name: u.name })) };
+  const frames = r.frames;
+  let start = null;
+  $('watch').disabled = true;
+  $('stop').hidden = false;
+  setStatus(`Replaying one simulated fight (${r.winner === 0 ? 'you win' : r.winner === 1 ? 'the enemy wins' : 'timeout'} in ${r.time.toFixed(1)} s).`);
+  const tick = (ts) => {
+    if (!replay) return;
+    if (start == null) start = ts;
+    const t = ((ts - start) / 1000) * 1.5; // 1.5x speed
+    const f = frames.find((fr) => fr.t >= t) || frames[frames.length - 1];
+    drawBoard(f);
+    if (t < frames[frames.length - 1].t + 1) requestAnimationFrame(tick);
+    else stopReplay();
+  };
+  replay = requestAnimationFrame(tick);
+};
+function stopReplay() {
+  replay = null;
+  $('stop').hidden = true;
+  $('watch').disabled = false;
+  drawBoard();
+}
+$('stop').onclick = () => { stopReplay(); setStatus('Replay stopped.'); };
+
+renderChamps();
+changed();
+</script>

@@ -503,8 +503,9 @@ export function eventFight(set, boardA, boardB, opts = {}) {
         perSecond(F, u);
       }
       if (u.shields.length) {
-        for (const s of u.shields) if (s.until <= F.t + 1e-9 && s.onEnd) shieldEndedPublic(F, u, s);
+        const ended = u.shields.filter((s) => s.until <= F.t + 1e-9 && s.onEnd);
         u.shields = u.shields.filter((s) => s.until > F.t + 1e-9 && s.val > 0);
+        for (const s of ended) shieldEndedPublic(F, u, s);
       }
     }
     if (F.scheduled.length) {

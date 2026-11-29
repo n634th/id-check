@@ -948,12 +948,16 @@ export function step(F) {
       if (!u.alive) continue;
     }
     if (u.shields.length) {
+      // drop expired shields first, then run their "when the shield ends" effects (which may add shields)
+      const ended = [];
       let w = 0;
       for (const s of u.shields) {
-        if (s.until <= t && s.onEnd) shieldEnded(F, u, s);
+        if (s.until <= t && s.onEnd) ended.push(s);
         if (s.until > t && s.val > 0) u.shields[w++] = s;
       }
       u.shields.length = w;
+      for (const s of ended) shieldEnded(F, u, s);
+      if (!u.alive) continue;
     }
     if (isStunned(F, u)) continue;
     // mana regeneration (no mana while casting)

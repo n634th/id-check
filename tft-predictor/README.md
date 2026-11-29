@@ -21,7 +21,7 @@ node bench/realworld.mjs metatft 30   # round-robin of 60 real Set 18 comps vs t
 node scripts/worked-example.mjs   # the worked example from docs/EQUATIONS.md
 ```
 
-The browser page in [`app/index.html`](app/index.html) loads the same code: build both boards, see the prediction, and watch the fight. Serve the `tft-predictor` folder with any static server (for example `npx serve .`) and open `/app/`.
+The browser page [`index.html`](index.html) loads the same code: build both boards, see the prediction, and watch the fight. Serve the `tft-predictor` folder with any static server (for example `python3 -m http.server`) and open `index.html`.
 
 ## Using it from code
 
