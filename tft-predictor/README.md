@@ -57,6 +57,7 @@ simulateMany(set, me, them, 500).winA; // 1.00: simulator, 500 replays
 | `src/sim.js` | The tick-by-tick fight simulator (the reference) |
 | `src/model.js` | The equations: unit formulas, the quick equation and the event equations |
 | `src/optimize.js` | The position finder (and `optimize-worker.js` to run it in a browser) |
+| `src/draft-abilities.js` | Automatic spell translator: drafts effect steps from spell text, for new sets |
 | `src/boards.js` | Random realistic boards and automatic positioning, for testing |
 | `data/set18.json` | Set 18 units, items and traits, built from the files in `data/raw/` by `scripts/build-data.mjs` |
 | `bench/validate.mjs` | Equations vs simulator on random boards |

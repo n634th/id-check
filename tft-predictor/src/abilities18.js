@@ -598,6 +598,13 @@ export const ABILITIES = {
   },
 };
 
+// For experiments: replace the hand-written spells with another set (for example the automatic drafts).
+let override = null;
+export function setAbilityOverride(map) {
+  override = map;
+}
+
 export function abilityFor(id) {
+  if (override && override[id]) return override[id];
   return ABILITIES[id] ?? { castTime, steps: [{ t: 'dmg', to: 'target', amt: { ad: [200, 300, 450] }, type: 'phys' }], fidelity: 'missing' };
 }

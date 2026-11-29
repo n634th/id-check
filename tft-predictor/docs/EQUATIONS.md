@@ -166,6 +166,25 @@ On six random fights it raised the win chance by **13 points on average**, and t
 
 ---
 
+## Part 5: The automatic spell translator
+
+Every set brings about 60 new spells. Translating them by hand is the slow part, and it's what made earlier TFT simulators die out. `src/draft-abilities.js` reads the spell text and drafts the effect steps itself. It handles:
+
+- damage, and who it hits (the target, the N nearest, a hex radius, a line, a cone, all enemies)
+- shields and heals (instant or over time)
+- stuns
+- attack-speed buffs and "next N attacks" effects
+- leaps and taunts
+- counts like "9 moonshards" or "bounces 8 times"
+- "every 4th cast"
+- passives like "every third attack"
+
+Anything conditional or unusual it can't read is listed for a person to finish (`node scripts/draft-report.mjs`).
+
+How good are the drafts on their own? With every Set 18 spell replaced by its automatic draft, the event equations pick the simulator's favourite **82%** of the time, against **95%** with the hand-written spells. 22 of 65 spells are read completely. So the translator is a fast first draft that saves most of the typing, not a replacement for checking. Measure it with `node bench/auto-abilities.mjs`.
+
+---
+
 ## How good is it?
 
 ### Against the simulator (400 random, realistic board pairs)
@@ -186,6 +205,8 @@ The Brier score measures how close the win chances are, not just whether the fav
 When the event equations say 90–100%, team A won 98% of the simulated fights. When they say 0–10%, it won 0.5%. So the percentages can be trusted.
 
 Run the check yourself: `node bench/validate.mjs 400 200` (about 90 seconds on 4 cores).
+
+**Per champion.** Every Set 18 champion (2-star, no items) fought the same enemy board alongside a tank. For **60 of 65 champions**, the event equations' damage was within 15% of the simulator's average over 60 fights, and the largest gap was 20%. Fight lengths also match: on random boards the simulator averages 15.9 s and the event equations 15.3 s. Run it: `node bench/per-champion.mjs`.
 
 ### Against real games (stats sites)
 
@@ -240,7 +261,7 @@ Run it yourself: `node bench/realworld.mjs metatft 30` and `node bench/realworld
 
 ## Next steps
 
-1. **Set 19 arrives around December 1–2, 2026.** The rules engine carries over. Champion spells (`src/abilities18.js`), items and traits need translating again, from the Set 19 data.
+1. **Set 19 arrives around December 1–2, 2026.** The rules engine carries over. Champion spells, items and traits need translating again from the Set 19 data. The automatic spell translator (below) drafts the spells; a person then finishes the sentences it marks.
 2. **Model the set mechanics** listed above. They're why some Set 18 comps are underrated.
 3. **Record real fights** (both boards, positions, result) to measure accuracy against the actual game. For example, let users submit a board and the real result after a game, which Riot allows as post-game analysis.
 4. **Measure the unpublished timings** (walking speed, attack wind-up, cast times) in the live game.
