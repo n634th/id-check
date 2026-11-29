@@ -24,9 +24,9 @@ import { buildTeam, resolveAmount } from './units.js';
 // Logistic calibration constants (fitted in bench/validate.mjs; see docs/EQUATIONS.md).
 // b is 0 for all of them: the methods are symmetric, so swapping the boards turns p into 1 - p.
 export const CALIBRATION = {
-  quick: { k: 3.36, b: 0 },
-  event: { k: 9.39, b: 0 }, // one averaged run
-  ensemble: { k: 10.75, b: 0 }, // average of 7 runs with jittered timings (predictEvent)
+  quick: { k: 3.26, b: 0 },
+  event: { k: 8.47, b: 0 }, // one averaged run
+  ensemble: { k: 10.50, b: 0 }, // average of 7 runs with jittered timings (predictEvent)
 };
 const logistic = (x) => 1 / (1 + Math.exp(-x));
 
@@ -380,7 +380,7 @@ export function eventFight(set, boardA, boardB, opts = {}) {
       if (!u.alive) continue;
       u._moving = false;
       u.walking = false;
-      if (isStunned(F, u) || u.castLock > t0) continue;
+      if (t0 < SIM_RULES.startDelay - 1e-9 || isStunned(F, u) || u.castLock > t0) continue;
       if (u.tauntBy && u.tauntUntil > t0 && u.tauntBy.alive) setTarget(F, u, u.tauntBy);
       else if (!u.target || !u.target.alive || !isTargetable(F, u.target)) {
         setTarget(F, u, pickTarget(F, u));
@@ -418,6 +418,7 @@ export function eventFight(set, boardA, boardB, opts = {}) {
     }
     // 2. Find the next event.
     let next = t0 + TUNING.maxPiece;
+    if (t0 < SIM_RULES.startDelay - 1e-9) next = Math.min(next, SIM_RULES.startDelay);
     const incoming = new Map();
     for (const u of attackers) {
       const tgt = u.target;
@@ -491,7 +492,7 @@ export function eventFight(set, boardA, boardB, opts = {}) {
       for (const key in u.burns) if (u.burns[key].until > t0) burnPct += u.burns[key].pct;
       if (burnPct > 0) dealDamage(F, u, u, burnPct * u.maxHp * dt, 'true', 'burn');
       if (!u.alive) continue;
-      if (!isStunned(F, u) && u.castLock <= t0) u.mana += (u.regen + u.manaPerSecond) * dt;
+      if (t0 >= SIM_RULES.startDelay - 1e-9 && !isStunned(F, u) && u.castLock <= t0) u.mana += (u.regen + u.manaPerSecond) * dt;
       if (u._moving) u.moveCd -= dt;
     }
     F.t = t0 + dt;

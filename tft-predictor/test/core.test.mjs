@@ -127,16 +127,20 @@ test('units walk straight behind a teammate who is also walking, instead of goin
     { id: 'DA_18_Rengar', star: 2, items: [], hex: placeForTeam(0, 0, 0) },
     { id: 'DA_18_Ornn', star: 2, items: [], hex: placeForTeam(0, 1, 0) },
   ];
-  const enemy = [{ id: 'DA_18_Leona', star: 2, items: [], hex: placeForTeam(1, 3, 6) }];
+  // the enemy stands far back in the same column, so the straight route up the left edge stays open
+  const enemy = [{ id: 'DA_18_Varus', star: 2, items: [], hex: placeForTeam(1, 0, 6) }];
   const F = createFight(set, mine, enemy, 3);
-  const start = F.units[0].hex;
-  let firstMove = null;
-  while (F.t < 2 && firstMove == null) {
+  // Rengar stays in Ornn's lane (columns 0-1) and at some point waits behind him, instead of going around
+  const { hexOf } = await import('../src/hex.js');
+  let maxCol = 0;
+  let waited = false;
+  while (F.t < 3) {
     step(F);
-    if (F.units[0].hex !== start) firstMove = F.units[0].hex;
+    maxCol = Math.max(maxCol, hexOf(F.units[0].hex).col);
+    if (F.units[0].waitStart != null) waited = true;
   }
-  // the first step is into the hex Ornn just left, straight ahead
-  assert.equal(firstMove, placeForTeam(0, 1, 0));
+  assert.ok(maxCol <= 1, `Rengar went out to column ${maxCol}`);
+  assert.ok(waited, 'Rengar never waited behind Ornn');
 });
 
 test('an emblem gives its holder the trait', () => {

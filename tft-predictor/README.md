@@ -2,7 +2,7 @@
 
 Predicts who wins a Teamfight Tactics fight between two boards (units, star levels, items and hex positions), using equations that are checked against a fight simulator.
 
-- **Event equations**: the main predictor. It averages the dice rolls and jumps through the fight from one event to the next (reaching a target, a full mana bar, a death). On 200 held-out test boards it picks the same favourite as 200 simulated fights **95.5%** of the time (97% on clear-cut fights), and its win chances are well calibrated. One answer takes ~10 ms (65 ms for the 7-run version).
+- **Event equations**: the main predictor. It averages the dice rolls and jumps through the fight from one event to the next (reaching a target, a full mana bar, a death). On 200 held-out test boards it picks the same favourite as 200 simulated fights **94.5%** of the time (97% on clear-cut fights), and its win chances are well calibrated. One answer takes ~10 ms (65 ms for the 7-run version).
 - **Quick equation**: team damage per second against team effective HP, in one formula. It takes under 1 ms and agrees 80% of the time.
 - **Simulator**: plays the fight every 0.05 s with real dice rolls. It's the reference the equations are tested against.
 - **Position finder**: tries hundreds of arrangements of your units with the event equations and keeps the best. On test fights it added 13 points of win chance on average, and the simulator confirmed it.
@@ -42,8 +42,8 @@ const them = [
   { id: 'DA_18_Leona', star: 2, items: ['BrambleVest'], hex: placeForTeam(1, 3, 3) },
   { id: 'DA_18_Varus', star: 2, items: ['Deathblade'], hex: placeForTeam(1, 0, 3) },
 ];
-predictEvent(set, me, them).winA;      // 0.92: event equations, 7 runs
-quickScore(set, me, them).winA;        // 0.68: quick equation
+predictEvent(set, me, them).winA;      // 0.91: event equations, 7 runs
+quickScore(set, me, them).winA;        // 0.67: quick equation
 simulateMany(set, me, them, 500).winA; // 1.00: simulator, 500 replays
 ```
 
@@ -73,7 +73,7 @@ Set 19 goes live around December 1–2, 2026. The rules engine carries over, but
 ## Limits
 
 - Accuracy is measured against the simulator. Against real games, which here means comp placements, the signal is weak. That's mainly because several Set 18 mechanics (Elderwood plants, Sprykin, Primal, Riftbeast buffs, augments) and the real star levels and positions aren't captured. See the "How good is it?" section of `docs/EQUATIONS.md`.
-- A few timings aren't published (walking speed, cast times, attack wind-up), so they're assumptions.
+- A few timings aren't published (walking speed, cast times, attack wind-up). Walking speed and a start-of-combat pause were fitted to one recorded fight; more recorded fights would confirm them.
 - Riot's TFT policy forbids apps that make suggestions from the live game state during a match. This is meant as an out-of-game planner and post-game review tool.
 
 TFT Fight Predictor isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.

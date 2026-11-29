@@ -10,13 +10,15 @@ import { buildTeam, resolveAmount } from './units.js';
 
 export const SIM_RULES = {
   dt: 0.05, // seconds per tick
-  hexMoveTime: 0.45, // seconds to walk one hex (assumption: not published)
+  hexMoveTime: 0.75, // seconds to walk one hex (not published; fitted to a recorded Set 18 fight)
   followWait: 0.1, // a unit stuck behind a walking teammate checks again after this long
   waitLimit: 0.6, // ...and walks around it if it is still stuck after this long
   maxTime: 45,
   overtimeStart: 30,
   ccImmuneAt: 38,
   attackWindup: [0.15, 0.4], // first attack lands after this fraction of an attack interval (random)
+  castTimeScale: 1, // multiplies every spell's cast time
+  startDelay: 0.5, // seconds at the start of combat before units act (fitted to a recorded Set 18 fight)
   tankManaCap: 42.5,
   tankManaPre: 0.01, // Tanks gain 1% of the damage before armor/MR...
   tankManaPost: 0.03, // ...plus 3% of the damage after it as mana (community wiki; not confirmed by Riot)
@@ -844,7 +846,7 @@ export function cast(F, u) {
   u.casts++;
   for (const s of steps) execStep(F, u, s);
   u.castingNow = false;
-  u.castLock = F.t + (ab.castTime ?? 0.5);
+  u.castLock = F.t + (ab.castTime ?? 0.5) * SIM_RULES.castTimeScale;
   if (u.flags.apPerCast) u.stackAp += u.flags.apPerCast;
   // Ionic Spark: enemies holding it nearby punish the cast
   for (const o of F.units) {
@@ -1036,6 +1038,7 @@ export function step(F) {
       if (!u.alive) continue;
     }
     u.walking = false;
+    if (t < SIM_RULES.startDelay) continue;
     if (isStunned(F, u)) continue;
     // mana regeneration (no mana while casting)
     if (u.castLock <= t) u.mana += (u.regen + u.manaPerSecond) * dt;
