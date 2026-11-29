@@ -440,18 +440,19 @@ function changed(fromOptimizer = false) {
   scheduleCompute();
 }
 
-$('ex-small').onclick = () => { boards = PRESETS.small.map((b) => b.map((u) => ({ ...u, items: [...u.items] }))); sel = null; setStatus('Loaded the 2 v 2 example from the explainer.'); changed(); };
-$('ex-late').onclick = () => { boards = PRESETS.late.map((b) => b.map((u) => ({ ...u, items: [...u.items] }))); sel = null; setStatus('Loaded two real Set 18 comps (rebuilt from MetaTFT data): Vanguard Morgana against Invoker Ahri.'); changed(); };
+$('ex-small').onclick = () => { boards = PRESETS.small.map((b) => b.map((u) => ({ ...u, items: [...u.items] }))); sel = null; forgetUndo(); setStatus('Loaded the 2 v 2 example from the explainer.'); changed(); };
+$('ex-late').onclick = () => { boards = PRESETS.late.map((b) => b.map((u) => ({ ...u, items: [...u.items] }))); sel = null; forgetUndo(); setStatus('Loaded two real Set 18 comps (rebuilt from MetaTFT data): Vanguard Morgana against Invoker Ahri.'); changed(); };
 $('random').onclick = () => {
   const seed = Math.floor(Math.random() * 1e9);
   const lvl = 6 + Math.floor(Math.random() * 4);
   boards = [randomBoard(set, 0, seed, lvl).board, randomBoard(set, 1, seed + 1, lvl).board];
   sel = null;
+  forgetUndo();
   setStatus(`Two random level-${lvl} boards.`);
   changed();
 };
-$('swap').onclick = () => { boards = [mirror(boards[1]), mirror(boards[0])]; sel = null; setStatus('Swapped sides.'); changed(); };
-$('clear').onclick = () => { boards = [[], []]; sel = null; setStatus('Board cleared.'); changed(); };
+$('swap').onclick = () => { boards = [mirror(boards[1]), mirror(boards[0])]; sel = null; forgetUndo(); setStatus('Swapped sides.'); changed(); };
+$('clear').onclick = () => { boards = [[], []]; sel = null; forgetUndo(); setStatus('Board cleared.'); changed(); };
 
 // ---------- champion picker ----------
 const champList = Object.values(set.units).sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name));
@@ -594,6 +595,11 @@ function renderTimeline(base, A, B) {
 
 // ---------- position finder ----------
 let undoBoard = null;
+// Loading or clearing a board makes the saved "before" positions meaningless, so the undo button goes away.
+function forgetUndo() {
+  undoBoard = null;
+  $('undo').hidden = true;
+}
 let optWorker = null;
 $('optimize').onclick = () => {
   if (!boards[0].length || !boards[1].length) { setStatus('Put units on both sides first.'); return; }
