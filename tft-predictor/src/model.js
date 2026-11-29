@@ -226,7 +226,9 @@ const summary = (p) => ({
 // Level 2: event equations
 // ---------------------------------------------------------------------------------------------
 const WINDUP_AVG = (SIM_RULES.attackWindup[0] + SIM_RULES.attackWindup[1]) / 2;
-const MAX_PIECE = 0.5; // never treat more than half a second as one piece
+// Longest stretch of fight treated as one piece (seconds). Exported so the speed/accuracy trade-off
+// can be measured (scripts/speed-tune.mjs).
+export const TUNING = { maxPiece: 0.5 };
 const THRESHOLDS = [0.6, 0.5, 0.4]; // HP fractions where items and traits trigger
 
 // All the damage one unit's attacks do over `n` attacks, as a list of hits to apply later.
@@ -417,7 +419,7 @@ export function eventFight(set, boardA, boardB, opts = {}) {
       if (!u.alive || !u.target || !u.target.alive || F.t > t0) attackers.splice(i, 1);
     }
     // 2. Find the next event.
-    let next = t0 + MAX_PIECE;
+    let next = t0 + TUNING.maxPiece;
     const incoming = new Map();
     for (const u of attackers) {
       const tgt = u.target;
