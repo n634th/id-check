@@ -22,7 +22,7 @@ node bench/realworld.mjs metatft 30   # round-robin of 60 real Set 18 comps vs t
 node scripts/worked-example.mjs   # the worked example from docs/EQUATIONS.md
 ```
 
-The browser page [`index.html`](index.html) loads the same code: build both boards, see the prediction, and watch the fight. Serve the `tft-predictor` folder with any static server (for example `python3 -m http.server`) and open `index.html`.
+The browser page [`index.html`](index.html) loads the same code: build both boards, see the prediction, and watch the fight. Boards can be copied and pasted as text codes like `You: Rengar 2* @0,0 [Infinity Edge]; Ornn 2* @1,0` (row 0 is that player's back row, column 0 their left). Serve the `tft-predictor` folder with any static server (for example `python3 -m http.server`) and open `index.html`.
 
 ## Using it from code
 
