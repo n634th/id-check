@@ -208,6 +208,34 @@ Run the check yourself: `node bench/validate.mjs 400 200` (about 90 seconds on 4
 
 **Per champion.** Every Set 18 champion (2-star, no items) fought the same enemy board alongside a tank. For **60 of 65 champions**, the event equations' damage was within 15% of the simulator's average over 60 fights, and the largest gap was 20%. Fight lengths also match: on random boards the simulator averages 15.9 s and the event equations 15.3 s. Run it: `node bench/per-champion.mjs`.
 
+### Against a recorded fight
+
+You sent a real fight with both boards, unit positions, and what happened:
+
+```
+You: LeBlanc 2* @0,0 [Jeweled Gauntlet]; Karma 1* @0,1; Sejuani 1* @3,3; Sejuani 1* @3,2
+Enemy: Varus 2* @0,0; Xayah 1* @0,1; Rengar 1* @1,0 [Guinsoo's Rageblade, Recurve Bow]; Lillia 1* @3,3; Ornn 1* @2,2
+```
+
+That fight exposed three rules the simulator had wrong. Each one is now fixed:
+
+1. Units chose targets by straight-line distance instead of real walking steps, which sent Rengar on long detours.
+2. Guinsoo's Rageblade stacked per attack instead of every second.
+3. Attack range was measured center to center instead of edge to edge, so LeBlanc walked forward when in game she stands still.
+
+| | Your game | Simulator (150 replays) |
+|---|---|---|
+| Winner | enemy | enemy, every time |
+| Last of your units to die | LeBlanc | LeBlanc, every time |
+| LeBlanc's damage | 1,563 | 1,552 |
+| Karma's damage | 526 | 493 |
+| Lillia | dies | dies in most replays |
+| Fight length | 16.5–17 s | 14.7 s |
+
+The fight still ends about 2 seconds early. Walking speed (0.45 s per hex), cast times and attack wind-ups aren't published, and more recorded fights would show which one is off. Rengar's in-fight stacks aren't modelled yet either: his only trait, Rival, gives attack damage only after 30 takedowns, and its exact in-fight effect hasn't been confirmed.
+
+Replay it yourself: `printf "<the code above>" | node scripts/compare-game.mjs`.
+
 ### Against real games (stats sites)
 
 No public data records real TFT fights with both boards, positions and the result. Riot's API only gives final boards and placements. So the real-world check uses the next best thing: comp statistics from real ranked games.
@@ -241,6 +269,7 @@ Run it yourself: `node bench/realworld.mjs metatft 30` and `node bench/realworld
 
 **Modelled:**
 - The 8 × 7 hex board and closest-enemy targeting with tie-breaks.
+- Attack range measured from the edge of one unit to the edge of the other: a unit reaches a hex within its range in hex steps, or whose centre is within its range + 0.72 hex widths. Melee units still need to be adjacent; a range-4 caster in a back corner can hit an enemy 5 steps away without walking.
 - Targets: the enemy it can reach in the fewest walking steps (going around units in the way), then hex distance, straight-line distance and role.
 - Walking: the shortest route, and among equally short routes the one heading most directly at the target. Teammates who are walking themselves don't block: a unit follows right behind them (waiting up to 0.6 s), the way units file forward in the game. Enemies and teammates who are standing still are walked around.
 - Role-based mana (Set 15+), tank mana from damage, mana lock while casting, and Mana Reave.

@@ -54,20 +54,30 @@ export const EUCLID = Array.from({ length: N_HEX }, (_, i) =>
   Array.from({ length: N_HEX }, (_, j) => euclid(hexOf(i), hexOf(j))),
 );
 
+// Attack range. Units are not points: the game measures reach from the edge of one unit to the edge
+// of the other, which adds about 0.72 of a hex (two unit radii of ~65 world units over a 180-unit hex,
+// as in the League engine TFT grew out of). So a unit reaches a hex if it is within `range` hex steps,
+// or its centre is within range + 0.72 hex widths. For melee units (range 1) this changes nothing:
+// the nearest non-adjacent hexes are 1.73 away. A range-4 caster in a back corner, though, can hit an
+// enemy 5 steps away at 4.6 hex widths without walking, which is what happens in game (checked against
+// a recorded fight: LeBlanc and Karma stand still).
+export const RANGE_SLACK = 0.72;
+export const inReach = (a, b, range) => DIST[a][b] <= range || EUCLID[a][b] <= range + RANGE_SLACK;
+
 // Next hex to step to, walking toward `goal` until it is within `range`.
 // `blocked` is a Uint8Array over hex indices (1 = can't walk there). Returns `start` if already in
 // range, or -1 if no route exists.
 // Among the routes that are equally short, it takes the step that heads most directly at the goal,
 // so a unit walks in a straight line when it can instead of drifting sideways.
 export function firstStepToward(start, goal, range, blocked) {
-  if (DIST[start][goal] <= range) return start;
+  if (inReach(start, goal, range)) return start;
   // steps from every hex to the nearest free hex within range of the goal (breadth-first, from the goal side)
   const steps = new Int16Array(N_HEX).fill(-1);
   const queue = new Int16Array(N_HEX);
   let head = 0;
   let tail = 0;
   for (let h = 0; h < N_HEX; h++) {
-    if (DIST[h][goal] <= range && !blocked[h]) {
+    if (inReach(h, goal, range) && !blocked[h]) {
       steps[h] = 0;
       queue[tail++] = h;
     }

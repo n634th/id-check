@@ -173,3 +173,16 @@ test("Giant Slayer's extra damage amp only applies against Tanks", async () => {
   const vsCaster = mitigate(F, x, varus, 100, 'true', 'onhit').post;
   close(vsTank / vsCaster, 1.15, 1e-9);
 });
+
+test('a ranged unit in the back corner can hit an enemy 4.6 hexes away without walking (edge-to-edge range)', async () => {
+  const { createFight, step } = await import('../src/sim.js');
+  const { inReach, hexIndex: hx } = await import('../src/hex.js');
+  // LeBlanc (range 4) in your back-left corner, Lillia 5 hex steps away but 4.58 hex widths centre to centre
+  assert.ok(inReach(hx(7, 0), hx(3, 3), 4));
+  assert.ok(!inReach(hx(7, 0), hx(3, 3), 1) && !inReach(hx(4, 3), hx(2, 3), 1)); // melee still needs to be adjacent
+  const F = createFight(set,
+    [{ id: 'DA_18_LeBlanc', star: 2, items: [], hex: hx(7, 0) }],
+    [{ id: 'DA_18_Lillia', star: 1, items: [], hex: hx(3, 3) }], 1);
+  while (F.t < 1) step(F);
+  assert.equal(F.units[0].hex, hx(7, 0));
+});

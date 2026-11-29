@@ -18,7 +18,7 @@ import {
   createFight, mitigate, effAD, effAP, effAS, effRange, isStunned, isTargetable, pickTarget, setTarget,
   cast, perSecond, heal, dealDamage, execStep, enemiesWithin, buffSum, SIM_RULES, shieldEndedPublic, mulberry32, walkStep,
 } from './sim.js';
-import { DIST, hexesOnLine } from './hex.js';
+import { DIST, hexesOnLine, inReach } from './hex.js';
 import { buildTeam, resolveAmount } from './units.js';
 
 // Logistic calibration constants (fitted in bench/validate.mjs; see docs/EQUATIONS.md).
@@ -388,7 +388,7 @@ export function eventFight(set, boardA, boardB, opts = {}) {
       }
       const tgt = u.target;
       if (!tgt) continue;
-      const inRange = DIST[u.hex][tgt.hex] <= effRange(F, u);
+      const inRange = inReach(u.hex, tgt.hex, effRange(F, u));
       if (inRange && !u.ability.passiveOnly && u.mana >= u.maxMana + u.reave) {
         cast(F, u);
         continue;

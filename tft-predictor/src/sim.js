@@ -5,7 +5,7 @@
 // formula 100/(100+resist), multiplicative durability, 25% / 140% crits, overtime from 30 s, a 45 s
 // cap that counts as a loss for both sides. Randomness: crits, exact ties in targeting, and a small
 // random offset to each unit's first attack. Run it many times to get a win probability.
-import { DIST, EUCLID, N_HEX, NEIGHBORS, firstStepToward, hexesOnLine, hexesInCone, stepsFrom } from './hex.js';
+import { DIST, EUCLID, N_HEX, NEIGHBORS, firstStepToward, hexesOnLine, hexesInCone, stepsFrom, inReach } from './hex.js';
 import { buildTeam, resolveAmount } from './units.js';
 
 export const SIM_RULES = {
@@ -18,6 +18,8 @@ export const SIM_RULES = {
   ccImmuneAt: 38,
   attackWindup: [0.15, 0.4], // first attack lands after this fraction of an attack interval (random)
   tankManaCap: 42.5,
+  tankManaPre: 0.01, // Tanks gain 1% of the damage before armor/MR...
+  tankManaPost: 0.03, // ...plus 3% of the damage after it as mana (community wiki; not confirmed by Riot)
 };
 
 export function mulberry32(seed) {
@@ -249,6 +251,7 @@ export function dealDamage(F, src, tgt, raw, type, kind, hits = 1) {
   if (!tgt.alive || raw <= 0) return 0;
   if (tgt.invulnUntil && tgt.invulnUntil > F.t) return 0;
   const { pre, post, crit } = mitigate(F, src, tgt, raw, type, kind);
+  if (F.onDamage) F.onDamage(src, tgt, post, kind, crit);
   // shields absorb first
   let rest = post;
   if (tgt.shields.length) {
@@ -270,7 +273,7 @@ export function dealDamage(F, src, tgt, raw, type, kind, hits = 1) {
   tgt.dmgTaken += post;
   // mana from damage taken (Tanks only since Set 15)
   if (tgt.tankMana && kind !== 'burn' && tgt.castLock <= F.t && !isStunned(F, tgt)) {
-    tgt.mana += Math.min(SIM_RULES.tankManaCap * Math.max(1, hits), 0.01 * pre + 0.03 * post) * (tgt.manaMult || 1);
+    tgt.mana += Math.min(SIM_RULES.tankManaCap * Math.max(1, hits), SIM_RULES.tankManaPre * pre + SIM_RULES.tankManaPost * post) * (tgt.manaMult || 1);
   }
   // healing from damage dealt
   const vamp = kind === 'burn' ? 0 : src.omnivamp + buffSum(F, src, 'omnivamp') + (src.flags.hoj && src.hp <= src.maxHp * 0.5 ? src.flags.hoj.omnivamp : 0);
@@ -529,11 +532,11 @@ export function pickTarget(F, u) {
   // walking steps from here to every hex (only needed when some enemy is out of range)
   let reach = null;
   const stepsTo = (o) => {
-    if (row[o.hex] <= range) return 0;
+    if (inReach(u.hex, o.hex, range)) return 0;
     if (!reach) reach = stepsFrom(u.hex, wallsFor(F, u));
     let best = 99;
     for (let h = 0; h < N_HEX; h++) {
-      if (reach[h] < 0 || reach[h] >= best || DIST[h][o.hex] > range) continue;
+      if (reach[h] < 0 || reach[h] >= best || !inReach(h, o.hex, range)) continue;
       const k = F.occ[h];
       if (k !== -1 && k !== u.uid && !(F.units[k].team === u.team && F.units[k].walking)) continue;
       best = reach[h];
@@ -1035,7 +1038,7 @@ export function step(F) {
     else if (!u.target || !u.target.alive || !isTargetable(F, u.target)) setTarget(F, u, pickTarget(F, u));
     const tgt = u.target;
     if (!tgt) continue;
-    const inRange = DIST[u.hex][tgt.hex] <= effRange(F, u);
+    const inRange = inReach(u.hex, tgt.hex, effRange(F, u));
     // casting
     if (!u.ability.passiveOnly && u.mana >= u.maxMana + u.reave && inRange) {
       cast(F, u);
