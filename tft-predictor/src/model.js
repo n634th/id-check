@@ -22,10 +22,11 @@ import { DIST, N_HEX, firstStepToward, hexesOnLine } from './hex.js';
 import { buildTeam, resolveAmount } from './units.js';
 
 // Logistic calibration constants (fitted in bench/validate.mjs; see docs/EQUATIONS.md).
+// b is 0 for all of them: the methods are symmetric, so swapping the boards turns p into 1 - p.
 export const CALIBRATION = {
-  quick: { k: 3.34, b: -0.36 },
-  event: { k: 9.0, b: -0.18 }, // one averaged run
-  ensemble: { k: 10.5, b: -0.2 }, // average of 7 runs with jittered timings (predictEvent)
+  quick: { k: 3.23, b: 0 },
+  event: { k: 9.47, b: 0 }, // one averaged run
+  ensemble: { k: 10.75, b: 0 }, // average of 7 runs with jittered timings (predictEvent)
 };
 const logistic = (x) => 1 / (1 + Math.exp(-x));
 
@@ -363,9 +364,17 @@ export function eventFight(set, boardA, boardB, opts = {}) {
   while (F.t < SIM_RULES.maxTime && alive(0) && alive(1)) {
     pieces++;
     const t0 = F.t;
-    // 1. Decide what every unit is doing right now.
+    // 1. Decide what every unit is doing right now. Units act in alternating team order, and the team
+    // that goes first switches every piece, so neither side gets to cast first by default.
     const attackers = [];
-    for (const u of F.units) {
+    const ta = F.units.filter((u) => u.alive && u.team === pieces % 2);
+    const tb = F.units.filter((u) => u.alive && u.team !== pieces % 2);
+    const order = [];
+    for (let i = 0; i < Math.max(ta.length, tb.length); i++) {
+      if (ta[i]) order.push(ta[i]);
+      if (tb[i]) order.push(tb[i]);
+    }
+    for (const u of order) {
       if (!u.alive) continue;
       u._moving = false;
       if (isStunned(F, u) || u.castLock > t0) continue;

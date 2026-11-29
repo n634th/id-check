@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "build-data": "node scripts/build-data.mjs",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.mjs",
     "validate": "node bench/validate.mjs",
     "realworld": "node bench/realworld.mjs"
   },

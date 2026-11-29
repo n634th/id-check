@@ -114,10 +114,11 @@ function sigmoid(x) {
   return 1 / (1 + Math.exp(-x));
 }
 
-// Fit p = sigmoid(k*x + b) to soft labels by maximum likelihood (Newton's method).
+// Fit p = sigmoid(k*x) to soft labels by maximum likelihood (Newton's method). b stays 0 because every
+// method is symmetric: swapping the two boards must turn p into 1 - p.
 function fitLogistic(xs, ys) {
   let k = 1;
-  let b = 0;
+  const b = 0;
   for (let it = 0; it < 100; it++) {
     let gk = 0, gb = 0, hkk = 0, hkb = 0, hbb = 0;
     for (let i = 0; i < xs.length; i++) {
@@ -132,12 +133,9 @@ function fitLogistic(xs, ys) {
     }
     hkk += 1e-6;
     hbb += 1e-6;
-    const det = hkk * hbb - hkb * hkb;
-    const dk = (hbb * gk - hkb * gb) / det;
-    const db = (hkk * gb - hkb * gk) / det;
+    const dk = gk / hkk;
     k += dk;
-    b += db;
-    if (Math.abs(dk) + Math.abs(db) < 1e-9) break;
+    if (Math.abs(dk) < 1e-9) break;
   }
   return { k: +k.toFixed(4), b: +b.toFixed(4) };
 }
@@ -153,7 +151,7 @@ function fitEnsemble(marginSets, ys) {
     return l;
   };
   let best = { k: 8, b: 0, l: Infinity };
-  for (let k = 1; k <= 40; k += 0.5) for (let b = -1; b <= 1; b += 0.1) {
+  for (let k = 1; k <= 40; k += 0.25) for (const b of [0]) {
     const l = loss(k, b);
     if (l < best.l) best = { k, b, l };
   }
