@@ -223,7 +223,13 @@ export function mitigate(F, src, tgt, raw, type, kind) {
   let crit = false;
   if (kind === 'attack' || (kind === 'ability' && src.precision)) {
     if (F.expected) dmg *= 1 + src.critChance * (src.critMult - 1);
-    else if (F.rand() < src.critChance) {
+    else if (kind === 'ability' && src.castingNow) {
+      // one crit roll per spell cast: every enemy the cast hits crits, or none does
+      if (src.castCrit) {
+        dmg *= src.critMult;
+        crit = true;
+      }
+    } else if (F.rand() < src.critChance) {
       dmg *= src.critMult;
       crit = true;
     }
@@ -826,6 +832,7 @@ export function setTarget(F, u, t) {
 export function cast(F, u) {
   const ab = u.ability;
   u.castingNow = true;
+  u.castCrit = u.precision && !F.expected && F.rand() < u.critChance;
   if (F.record) F.events.push({ t: F.t, type: 'cast', uid: u.uid });
   let steps = ab.steps || [];
   if (ab.firstCast && u.casts === 0) steps = ab.firstCast.concat(u.id === 'DA_18_ElderDragon' ? ab.steps : []);

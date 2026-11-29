@@ -33,7 +33,11 @@ for (let seed = 1; seed <= 100; seed++) {
     step(F);
     if (me.casts > last) { last = me.casts; casts.push(`${F.t.toFixed(1)}s: ${hits.join(', ')}`); }
   }
-  const key = casts.map((c) => c.replace(/^[\d.]+s: /, '').replace(/ \(crit\)/g, '')).join('  |  ');
-  (patterns[key] ||= []).push(casts.join('  |  '));
+  const key = casts.map((c) => c.replace(/^[\d.]+s: /, '')).join('  |  ');
+  const lil = F.units.find((u) => u.name === 'Lillia');
+  (patterns[key] ||= []).push({ text: casts.join('  |  '), end: F.t, lilliaDead: !lil.alive });
 }
-for (const [k, v] of Object.entries(patterns).sort((a, b) => b[1].length - a[1].length).slice(0, 5)) console.log(`${v.length}% of fights: ${v[0]}`);
+for (const [k, v] of Object.entries(patterns).sort((a, b) => b[1].length - a[1].length).slice(0, 8)) {
+  const avgEnd = v.reduce((s, x) => s + x.end, 0) / v.length;
+  console.log(`${v.length}% of fights (fight ends ${avgEnd.toFixed(1)} s): ${v[0].text}`);
+}

@@ -186,3 +186,29 @@ test('a ranged unit in the back corner can hit an enemy 4.6 hexes away without w
   while (F.t < 1) step(F);
   assert.equal(F.units[0].hex, hx(7, 0));
 });
+
+test('a spell cast with Precision crits all the enemies it hits, or none of them', async () => {
+  const { createFight, step } = await import('../src/sim.js');
+  let mixed = 0;
+  let casts = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const F = createFight(set,
+      [{ id: 'DA_18_LeBlanc', star: 2, items: ['JeweledGauntlet'], hex: placeForTeam(0, 0, 3) }],
+      [{ id: 'DA_18_Leona', star: 1, items: [], hex: placeForTeam(1, 0, 3) }, { id: 'DA_18_Ornn', star: 1, items: [], hex: placeForTeam(1, 0, 2) }, { id: 'DA_18_Shen', star: 1, items: [], hex: placeForTeam(1, 0, 4) }], seed);
+    const lb = F.units[0];
+    let hits = [];
+    F.onDamage = (src, tgt, post, kind, crit) => { if (src === lb && kind === 'ability') hits.push(crit); };
+    let last = 0;
+    while (F.t < 20 && lb.alive) {
+      hits = [];
+      step(F);
+      if (lb.casts > last) {
+        last = lb.casts;
+        casts++;
+        if (hits.length > 1 && new Set(hits).size > 1) mixed++;
+      }
+    }
+  }
+  assert.ok(casts >= 20, `only ${casts} casts`);
+  assert.equal(mixed, 0);
+});

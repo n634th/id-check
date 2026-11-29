@@ -25,8 +25,8 @@ import { buildTeam, resolveAmount } from './units.js';
 // b is 0 for all of them: the methods are symmetric, so swapping the boards turns p into 1 - p.
 export const CALIBRATION = {
   quick: { k: 3.36, b: 0 },
-  event: { k: 8.44, b: 0 }, // one averaged run
-  ensemble: { k: 10.50, b: 0 }, // average of 7 runs with jittered timings (predictEvent)
+  event: { k: 9.39, b: 0 }, // one averaged run
+  ensemble: { k: 10.75, b: 0 }, // average of 7 runs with jittered timings (predictEvent)
 };
 const logistic = (x) => 1 / (1 + Math.exp(-x));
 
