@@ -238,7 +238,7 @@
       <div class="how-card">
         <h3>Event equations</h3>
         <p>The fight is worked out piece by piece. Between events, every unit deals an averaged damage rate, so the time to the next death or spell is a single division. At each event, targets switch, spells fire and shields pop.</p>
-        <span class="stat">≈10 ms · agrees 96% (98% on clear-cut fights)</span>
+        <span class="stat">≈10 ms · agrees 97% (98% on clear-cut fights)</span>
       </div>
       <div class="how-card">
         <h3>Simulator</h3>
@@ -255,17 +255,17 @@
       <div class="eq"><span class="name">Time to first spell</span><span><code>(max mana − starting mana) / (attack speed × mana per attack + mana per second)</code>. Tanks get 5 mana per attack, Fighters, Assassins and Marksmen 10, Casters 7 plus 2 per second.</span></div>
       <div class="eq"><span class="name">Effective HP</span><span><code>(HP + shields) × (1 + armor / 100) / (1 − damage reduction)</code></span></div>
       <div class="eq"><span class="name">Time to kill</span><span><code>effective HP / damage per second aimed at it</code>. The event equations use this at every step.</span></div>
-      <div class="eq"><span class="name">Win chance</span><span><code>1 / (1 + e^(−9.47 × margin))</code>, where the margin is the winner's share of HP left. The 9.47 was fitted so the win chances match the simulator.</span></div>
+      <div class="eq"><span class="name">Win chance</span><span><code>1 / (1 + e^(−8.55 × margin))</code>, where the margin is the winner's share of HP left. The 8.55 was fitted so the win chances match the simulator.</span></div>
     </div>
     <div class="table-scroll">
       <table>
         <caption class="eyebrow" style="text-align:left;padding-bottom:6px">Tested on 200 random, realistic board pairs against 200 simulated fights each</caption>
         <thead><tr><th>Method</th><th>Picks the same favourite</th><th>Clear-cut fights</th><th>Brier score</th></tr></thead>
         <tbody>
-          <tr><td>Event equations, 7 runs</td><td class="n">96.0%</td><td class="n">97.9%</td><td class="n">0.043</td></tr>
-          <tr><td>Event equations, 1 run</td><td class="n">95.0%</td><td class="n">97.4%</td><td class="n">0.048</td></tr>
-          <tr><td>Quick equation</td><td class="n">80.5%</td><td class="n">80.4%</td><td class="n">0.149</td></tr>
-          <tr><td>Gold on the board</td><td class="n">78.5%</td><td class="n">78.3%</td><td class="n">0.150</td></tr>
+          <tr><td>Event equations, 7 runs</td><td class="n">97.0%</td><td class="n">98.4%</td><td class="n">0.046</td></tr>
+          <tr><td>Event equations, 1 run</td><td class="n">95.0%</td><td class="n">96.3%</td><td class="n">0.055</td></tr>
+          <tr><td>Quick equation</td><td class="n">80.5%</td><td class="n">80.3%</td><td class="n">0.150</td></tr>
+          <tr><td>Gold on the board</td><td class="n">78.5%</td><td class="n">77.7%</td><td class="n">0.151</td></tr>
           <tr><td>Best possible (the dice)</td><td class="n">100%</td><td class="n">100%</td><td class="n">0.029</td></tr>
         </tbody>
       </table>
@@ -285,7 +285,7 @@
 <script type="module">
 import { predictEvent, quickScore, eventFight } from './src/model.js';
 import { simulate } from './src/sim.js';
-import { activeTraits } from './src/units.js';
+import { activeTraits, unitTraits } from './src/units.js';
 import { randomBoard } from './src/boards.js';
 import { ABILITIES } from './src/abilities18.js';
 
@@ -302,7 +302,13 @@ const mirror = (b) => b.map((u) => ({ ...u, hex: (7 - Math.floor(u.hex / 7)) * 7
 const unitName = (id) => set.units[id]?.name ?? id;
 const itemName = (id) => set.items[id]?.name ?? id;
 const COST_VAR = (c) => `var(--c${Math.max(1, Math.min(5, c))})`;
-const COMBAT_ITEMS = Object.values(set.items).filter((i) => !i.component && !i.id.startsWith('Tactician')).sort((a, b) => a.name.localeCompare(b.name));
+// Item menu groups: full items, single components (Spatula and Frying Pan do nothing on their own), emblems.
+const byName = (a, b) => a.name.localeCompare(b.name);
+const ITEM_GROUPS = [
+  ['Full items', Object.values(set.items).filter((i) => !i.component && !i.emblem && !i.id.startsWith('Tactician')).sort(byName)],
+  ['Components', Object.values(set.items).filter((i) => i.component && Object.keys(i.effects).length).sort(byName)],
+  ['Emblems (give the trait)', Object.values(set.items).filter((i) => i.emblem).sort(byName)],
+];
 
 const PRESETS = {
   small: [
@@ -355,7 +361,8 @@ function tokenSvg(u, team, hex, opts = {}) {
   s += `<text class="tok-text" x="${x}" y="${y + 4}" text-anchor="middle">${initials(def.name || u.name || '?')}</text>`;
   if (u.star) s += `<text class="tok-stars" x="${x}" y="${y + r + 9}" text-anchor="middle">${'★'.repeat(u.star)}</text>`;
   (u.items || []).forEach((it, k) => {
-    s += `<rect x="${x - 13 + k * 9}" y="${y - r - 7}" width="7" height="7" rx="1.5" fill="var(--gold)" style="pointer-events:none"><title>${itemName(it)}</title></rect>`;
+    const kind = set.items[it]?.emblem ? 'var(--c4)' : set.items[it]?.component ? 'var(--muted)' : 'var(--gold)';
+    s += `<rect x="${x - 13 + k * 9}" y="${y - r - 7}" width="7" height="7" rx="${set.items[it]?.emblem ? 3.5 : 1.5}" fill="${kind}" style="pointer-events:none"><title>${itemName(it)}</title></rect>`;
   });
   if (opts.hp != null) {
     const w = 38;
@@ -488,11 +495,11 @@ function renderEditor() {
   const u = boards[sel.team][sel.i];
   const def = set.units[u.id];
   const ab = ABILITIES[u.id] || {};
-  const opts = (cur) => '<option value="">No item</option>' + COMBAT_ITEMS.map((it) => `<option value="${it.id}"${it.id === cur ? ' selected' : ''}>${it.name}</option>`).join('');
+  const opts = (cur) => '<option value="">No item</option>' + ITEM_GROUPS.map(([label, list]) => `<optgroup label="${label}">${list.map((it) => `<option value="${it.id}"${it.id === cur ? ' selected' : ''}>${it.name}</option>`).join('')}</optgroup>`).join('');
   box.innerHTML = `
     <span class="eyebrow" style="color:${sel.team === 0 ? 'var(--you)' : 'var(--enemy)'}">${sel.team === 0 ? 'Your unit' : 'Enemy unit'}</span>
     <h2>${def.name}</h2>
-    <p class="status">${def.cost}-cost ${def.role} · ${def.traits.join(', ')}</p>
+    <p class="status">${def.cost}-cost ${def.role} · ${unitTraits(set, u).join(', ')}</p>
     <div class="row" role="group" aria-label="Star level">${[1, 2, 3].map((s) => `<button class="btn starbtn" data-star="${s}" aria-pressed="${u.star === s}">${'★'.repeat(s)}</button>`).join('')}</div>
     <div class="row">${[0, 1, 2].map((k) => `<select data-slot="${k}" aria-label="Item slot ${k + 1}">${opts(u.items[k])}</select>`).join('')}</div>
     <p class="abil"><strong>${def.abilityName}:</strong> ${def.abilityText.replace(/\[(\w+)\]/g, '').slice(0, 320)}${def.abilityText.length > 320 ? '…' : ''}</p>
@@ -509,7 +516,7 @@ function renderEditor() {
 
 function renderTraits() {
   [0, 1].forEach((team) => {
-    const t = activeTraits(boards[team].map((u) => ({ id: u.id, traits: set.units[u.id].traits })));
+    const t = activeTraits(boards[team].map((u) => ({ id: u.id, traits: unitTraits(set, u) })));
     const chips = Object.entries(t).sort((a, b) => b[1].count - a[1].count).map(([n, v]) => `<span class="chip">${n} ${v.count}</span>`);
     $('traits-' + team).innerHTML = chips.join('') || '<span class="chip" style="opacity:.6">none active</span>';
   });

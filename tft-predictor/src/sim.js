@@ -11,6 +11,8 @@ import { buildTeam, resolveAmount } from './units.js';
 export const SIM_RULES = {
   dt: 0.05, // seconds per tick
   hexMoveTime: 0.45, // seconds to walk one hex (assumption: not published)
+  followWait: 0.1, // a unit stuck behind a walking teammate checks again after this long
+  waitLimit: 0.6, // ...and walks around it if it is still stuck after this long
   maxTime: 45,
   overtimeStart: 30,
   ccImmuneAt: 38,
@@ -121,6 +123,8 @@ function initRuntime(F, u) {
   u.target = null;
   u.atkCd = null; // set when the unit first gets a target in range
   u.moveCd = 0;
+  u.walking = true; // at the start of a fight everyone is about to walk; updated every tick
+  u.waitStart = null;
   u.castLock = 0;
   u.stunUntil = 0;
   u.untargetableUntil = 0;
@@ -893,6 +897,37 @@ export function perSecond(F, u) {
   }
 }
 
+// ---------- walking ----------
+// One step toward the target. Returns how long until the unit tries to step again.
+// Enemies and teammates that are standing still (attacking, casting, stunned) are walls. Teammates that
+// are walking themselves are not: the unit plans its route through them and, if one is right in front,
+// waits a moment for it to move on, the way units follow each other in the game, instead of going
+// around. If it has waited longer than waitLimit, it gives up and walks around.
+export function walkStep(F, u) {
+  const range = effRange(F, u);
+  const patient = u.waitStart == null || F.t - u.waitStart < SIM_RULES.waitLimit;
+  const blocked = new Uint8Array(N_HEX);
+  for (let h = 0; h < N_HEX; h++) {
+    const k = F.occ[h];
+    if (k === -1 || k === u.uid) continue;
+    const o = F.units[k];
+    blocked[h] = patient && o.team === u.team && o.walking ? 0 : 1;
+  }
+  let nxt = firstStepToward(u.hex, u.target.hex, range, blocked);
+  if (nxt >= 0 && nxt !== u.hex && F.occ[nxt] !== -1) {
+    if (u.waitStart == null) u.waitStart = F.t;
+    return SIM_RULES.followWait;
+  }
+  if (nxt < 0 && patient) {
+    // no route even through walking teammates: plan around everyone
+    for (let h = 0; h < N_HEX; h++) blocked[h] = F.occ[h] !== -1 && F.occ[h] !== u.uid ? 1 : 0;
+    nxt = firstStepToward(u.hex, u.target.hex, range, blocked);
+  }
+  u.waitStart = null;
+  if (nxt >= 0 && nxt !== u.hex) moveTo(F, u, nxt);
+  return SIM_RULES.hexMoveTime;
+}
+
 // ---------- main loop ----------
 export function step(F) {
   const dt = SIM_RULES.dt;
@@ -959,6 +994,7 @@ export function step(F) {
       for (const s of ended) shieldEnded(F, u, s);
       if (!u.alive) continue;
     }
+    u.walking = false;
     if (isStunned(F, u)) continue;
     // mana regeneration (no mana while casting)
     if (u.castLock <= t) u.mana += (u.regen + u.manaPerSecond) * dt;
@@ -987,15 +1023,12 @@ export function step(F) {
       }
     } else {
       u.atkCd = null;
+      u.walking = true;
       u.moveCd -= dt;
       if (u.moveCd <= 0) {
         const re = pickTarget(F, u);
         if (re) setTarget(F, u, re);
-        const blocked = new Uint8Array(N_HEX);
-        for (let h = 0; h < N_HEX; h++) blocked[h] = F.occ[h] !== -1 ? 1 : 0;
-        const nxt = firstStepToward(u.hex, u.target.hex, effRange(F, u), blocked);
-        if (nxt >= 0 && nxt !== u.hex) moveTo(F, u, nxt);
-        u.moveCd = SIM_RULES.hexMoveTime;
+        u.moveCd = walkStep(F, u);
       }
     }
   }

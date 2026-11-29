@@ -119,3 +119,37 @@ test('equations agree with the simulator on lopsided fights', () => {
     assert.ok(ev > 0.8, `event ${ev}`);
   }
 });
+
+test('units walk straight behind a teammate who is also walking, instead of going around', async () => {
+  const { createFight, step } = await import('../src/sim.js');
+  // Rengar in the back-left corner, Ornn right in front of him, the enemy straight ahead in the same column
+  const mine = [
+    { id: 'DA_18_Rengar', star: 2, items: [], hex: placeForTeam(0, 0, 0) },
+    { id: 'DA_18_Ornn', star: 2, items: [], hex: placeForTeam(0, 1, 0) },
+  ];
+  const enemy = [{ id: 'DA_18_Leona', star: 2, items: [], hex: placeForTeam(1, 3, 6) }];
+  const F = createFight(set, mine, enemy, 3);
+  const start = F.units[0].hex;
+  let firstMove = null;
+  while (F.t < 2 && firstMove == null) {
+    step(F);
+    if (F.units[0].hex !== start) firstMove = F.units[0].hex;
+  }
+  // the first step is into the hex Ornn just left, straight ahead
+  assert.equal(firstMove, placeForTeam(0, 1, 0));
+});
+
+test('an emblem gives its holder the trait', () => {
+  const team = buildTeam(set, 0, [
+    { id: 'DA_18_Leona', star: 1, items: [], hex: 30 },
+    { id: 'DA_18_Xayah', star: 1, items: ['18_EmblemDefender'], hex: 50 },
+  ]);
+  assert.ok(team.traits.Defender);
+  assert.ok(team.units[1].traits.includes('Defender'));
+});
+
+test('components add their stats', () => {
+  const plain = buildTeam(set, 0, [{ id: 'DA_18_Leona', star: 1, items: [], hex: 30 }]).units[0];
+  const vest = buildTeam(set, 0, [{ id: 'DA_18_Leona', star: 1, items: ['Component_ChainVest'], hex: 30 }]).units[0];
+  assert.equal(vest.armor - plain.armor, 20);
+});

@@ -130,12 +130,19 @@ function addMods(target, mods) {
 }
 
 // ---------- Building a unit ----------
+// A unit's traits: its own, plus any trait an emblem it holds gives it.
+export function unitTraits(set, spec) {
+  const own = set.units[spec.id]?.traits ?? [];
+  const extra = (spec.items || []).map((i) => set.items[normalizeItemId(i)]?.emblem).filter((t) => t && !own.includes(t));
+  return [...own, ...new Set(extra)];
+}
+
 // spec: { id, star (1-3), items: [itemId], hex }
 export function buildTeam(set, team, specs) {
   const base = specs.map((s) => {
     const def = set.units[s.id];
     if (!def) throw new Error(`Unknown unit ${s.id}`);
-    return { spec: s, def };
+    return { spec: s, def: { ...def, traits: unitTraits(set, s) } };
   });
   const traitView = base.map((b) => ({ id: b.def.id, traits: b.def.traits }));
   const traits = activeTraits(traitView);

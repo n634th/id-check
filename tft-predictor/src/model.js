@@ -16,17 +16,17 @@
 // against the simulator (see bench/validate.mjs and docs/EQUATIONS.md).
 import {
   createFight, mitigate, effAD, effAP, effAS, effRange, isStunned, isTargetable, pickTarget, setTarget,
-  cast, perSecond, heal, dealDamage, execStep, moveTo, enemiesWithin, buffSum, SIM_RULES, shieldEndedPublic, mulberry32,
+  cast, perSecond, heal, dealDamage, execStep, enemiesWithin, buffSum, SIM_RULES, shieldEndedPublic, mulberry32, walkStep,
 } from './sim.js';
-import { DIST, N_HEX, firstStepToward, hexesOnLine } from './hex.js';
+import { DIST, hexesOnLine } from './hex.js';
 import { buildTeam, resolveAmount } from './units.js';
 
 // Logistic calibration constants (fitted in bench/validate.mjs; see docs/EQUATIONS.md).
 // b is 0 for all of them: the methods are symmetric, so swapping the boards turns p into 1 - p.
 export const CALIBRATION = {
-  quick: { k: 3.23, b: 0 },
-  event: { k: 9.47, b: 0 }, // one averaged run
-  ensemble: { k: 10.75, b: 0 }, // average of 7 runs with jittered timings (predictEvent)
+  quick: { k: 3.29, b: 0 },
+  event: { k: 8.55, b: 0 }, // one averaged run
+  ensemble: { k: 11, b: 0 }, // average of 7 runs with jittered timings (predictEvent)
 };
 const logistic = (x) => 1 / (1 + Math.exp(-x));
 
@@ -379,6 +379,7 @@ export function eventFight(set, boardA, boardB, opts = {}) {
     for (const u of order) {
       if (!u.alive) continue;
       u._moving = false;
+      u.walking = false;
       if (isStunned(F, u) || u.castLock > t0) continue;
       if (u.tauntBy && u.tauntUntil > t0 && u.tauntBy.alive) setTarget(F, u, u.tauntBy);
       else if (!u.target || !u.target.alive || !isTargetable(F, u.target)) {
@@ -402,14 +403,11 @@ export function eventFight(set, boardA, boardB, opts = {}) {
       } else {
         u.engageAt = null;
         u._moving = true;
+        u.walking = true;
         if (u.moveCd <= 1e-9) {
           const re = pickTarget(F, u);
           if (re) setTarget(F, u, re);
-          const blocked = new Uint8Array(N_HEX);
-          for (let h = 0; h < N_HEX; h++) blocked[h] = F.occ[h] !== -1 ? 1 : 0;
-          const nxt = firstStepToward(u.hex, u.target.hex, effRange(F, u), blocked);
-          if (nxt >= 0 && nxt !== u.hex) moveTo(F, u, nxt);
-          u.moveCd = SIM_RULES.hexMoveTime;
+          u.moveCd = walkStep(F, u);
         }
       }
     }

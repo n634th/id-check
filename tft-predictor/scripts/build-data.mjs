@@ -66,9 +66,14 @@ for (const u of Object.values(calc.units)) {
 const items = {};
 for (const [key, it] of Object.entries(calc.items)) {
   const tags = it.tags || [];
-  if (!tags.includes('Craftable') && !tags.includes('Component')) continue;
+  const emblem = tags.includes('CraftableEmblem') || tags.includes('Emblem');
+  if (!tags.includes('Craftable') && !tags.includes('Component') && !emblem) continue;
+  if (key.includes('Augment')) continue; // augment-only copies of an emblem
   const fx = Object.fromEntries(Object.entries(it.allEffects || {}).filter(([k]) => !k.startsWith('{')));
-  items[key] = { id: key, name: it.name, component: tags.includes('Component'), effects: fx };
+  const id = key.replace(/^DA_/, '');
+  items[id] = { id, name: it.name, component: tags.includes('Component'), effects: fx };
+  // an emblem gives its holder the trait (Set 18 emblems give no other stats)
+  if (emblem) items[id].emblem = it.name.replace(/ Emblem$/, '');
 }
 
 const traits = {};

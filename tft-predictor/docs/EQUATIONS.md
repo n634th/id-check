@@ -9,12 +9,12 @@ There are three ways the app can answer "who wins?". They trade speed for detail
 | Method | What it does | Time per answer | Picks the simulator's favourite |
 |---|---|---|---|
 | **Quick equation** | One formula per team: total damage per second against total effective HP | about 0.4 ms | 80% of fights |
-| **Event equations** | Works out the fight piece by piece with averages, from one event to the next (a unit reaches its target, a mana bar fills, someone dies) | about 10 ms (65 ms for the 7-run version) | **96% of fights** (98% of clear-cut ones) |
+| **Event equations** | Works out the fight piece by piece with averages, from one event to the next (a unit reaches its target, a mana bar fills, someone dies) | about 10 ms (65 ms for the 7-run version) | **97% of fights** (98% of clear-cut ones) |
 | **Simulator** | Plays the fight out every 0.05 s with real dice rolls, hundreds of times | about 800 ms for 200 replays | the reference |
 
 The event equations are your idea built out: turn every unit, item and spell into equations, then compute the fight event by event instead of frame by frame. They give the same answer as hundreds of simulated fights about 80 times faster, and they give it the same way every time.
 
-The equations can't say *exactly* who wins, because the game itself rolls dice (critical hits, ties in who-targets-whom). Even knowing the true odds perfectly, the favourite only wins **96%** of single fights in the test boards. The equations' favourite wins **93.9%**, so they're within about 2 points of perfect.
+The equations can't say *exactly* who wins, because the game itself rolls dice (critical hits, ties in who-targets-whom). Even knowing the true odds perfectly, the favourite only wins **96%** of single fights in the test boards. The equations' favourite wins **94.5%**, so they're within about 1.5 points of perfect.
 
 ---
 
@@ -94,9 +94,9 @@ This one division drives everything else.
 3. Work out how long each team needs to wipe the other: **time to wipe = enemy total EHP / own total DPS**.
 4. The faster team is favoured. The win chance comes from how lopsided the two times are:
 
-> **win chance = 1 / (1 + e^(−3.23 × ln(their wipe time / our wipe time)))**
+> **win chance = 1 / (1 + e^(−3.29 × ln(their wipe time / our wipe time)))**
 
-The 3.23 was fitted so the win chances match the simulator.
+The 3.29 was fitted so the win chances match the simulator.
 
 **Worked example:** Xayah + Shen (team A) against Leona + Varus (team B).
 
@@ -106,7 +106,7 @@ The 3.23 was fitted so the win chances match the simulator.
 | Total effective HP | 6,684 | 3,456 |
 | Time for the other team to wipe them | 6,684 / 188.6 = **35.4 s** | 3,456 / 126.7 = **27.3 s** |
 
-Team A wipes B faster (27.3 s vs 35.4 s): ln(35.4/27.3) = 0.262, and the win chance for A = 1 / (1 + e^(−3.23 × 0.262)) = **70%**.
+Team A wipes B faster (27.3 s vs 35.4 s): ln(35.4/27.3) = 0.262, and the win chance for A = 1 / (1 + e^(−3.29 × 0.262)) = **70%**.
 
 This is fast and easy to follow, but it doesn't know where anyone stands, who dies first, or when spells land. It picks the simulator's favourite about **80%** of the time, a bit better than just adding up the gold on each board (78%).
 
@@ -129,7 +129,7 @@ This is the main engine. It uses all the unit equations above, but applies them 
 
 The result is a **margin**: the winning team's share of HP left. It's turned into a win chance with the same kind of curve:
 
-> **win chance = 1 / (1 + e^(−9.47 × margin))**
+> **win chance = 1 / (1 + e^(−8.55 × margin))**
 
 **Worked example** (same boards). The event equations produced this timeline:
 
@@ -145,11 +145,11 @@ The result is a **margin**: the winning team's share of HP left. It's turned int
 | 13.29 s | Shen casts again |
 | 14.25 s | **Varus dies**, so team A wins |
 
-Team A ends with 23% more of its HP left: margin = 0.231, and the win chance = 1 / (1 + e^(−9.47 × 0.231)) = **90%**. Running it 7 times with slightly varied attack timings gives **92%**. The simulator, playing it 1,000 times with real dice, says team A wins **100%**, in about 15.2 s on average. The event equations' fight lasted 14.75 s.
+Team A ends with 23% more of its HP left: margin = 0.231, and the win chance = 1 / (1 + e^(−8.55 × 0.231)) = **88%**. Running it 7 times with slightly varied attack timings gives **93%**. The simulator, playing it 1,000 times with real dice, says team A wins **100%**, in about 15.2 s on average. The event equations' fight lasted 14.75 s.
 
 ### Why run it 7 times?
 
-Some fights are races decided by a fraction of a second: does the enemy carry finish her second spell before she dies? One averaged run lands on one side of the race, and a real fight could go either way. Running the event equations 7 times with slightly different first-attack timings and tie-breaks (crits stay averaged) shows how fragile the result is. It still takes only ~65 ms, and it improves agreement from 95% to 96%.
+Some fights are races decided by a fraction of a second: does the enemy carry finish her second spell before she dies? One averaged run lands on one side of the race, and a real fight could go either way. Running the event equations 7 times with slightly different first-attack timings and tie-breaks (crits stay averaged) shows how fragile the result is. It still takes only ~65 ms, and it improves agreement from 95% to 97%.
 
 ---
 
@@ -193,16 +193,16 @@ Boards were generated at levels 5–9 with shop odds by level, star levels by co
 
 | Method | Picks the simulator's favourite | On clear-cut fights | Its favourite wins a single fight | Brier score (lower is better) |
 |---|---|---|---|---|
-| Event equations, 7 runs | **96.0%** | **97.9%** | **93.9%** | **0.043** |
-| Event equations, 1 run | 95.0% | 97.4% | 93.6% | 0.048 |
-| Quick equation | 80.5% | 80.4% | 78.4% | 0.149 |
-| Gold on board | 78.5% | 78.3% | 78.4% | 0.150 |
-| Coin flip | none | none | 51.9% | 0.250 |
-| *Perfect knowledge of the odds* | *100%* | *100%* | *95.9%* | *0.029* |
+| Event equations, 7 runs | **97.0%** | **98.4%** | **94.5%** | **0.046** |
+| Event equations, 1 run | 95.0% | 96.3% | 92.7% | 0.055 |
+| Quick equation | 80.5% | 80.3% | 78.4% | 0.150 |
+| Gold on board | 78.5% | 77.7% | 78.3% | 0.151 |
+| Coin flip | none | none | 51.6% | 0.250 |
+| *Perfect knowledge of the odds* | *100%* | *100%* | *95.8%* | *0.029* |
 
 The Brier score measures how close the win chances are, not just whether the favourite is right. 0.25 is guessing 50% every time, and 0.029 is the best possible here, because the dice make some fights genuinely uncertain.
 
-When the event equations say 90–100%, team A won 98% of the simulated fights. When they say 0–10%, it won 0.5%. So the percentages can be trusted.
+When the event equations say 90–100%, team A won 98.7% of the simulated fights. When they say 0–10%, it won 1.8%. So the percentages can be trusted.
 
 Run the check yourself: `node bench/validate.mjs 400 200` (about 90 seconds on 4 cores).
 
@@ -240,13 +240,14 @@ Run it yourself: `node bench/realworld.mjs metatft 30` and `node bench/realworld
 ## What's modelled, and what's assumed
 
 **Modelled:**
-- The 8 × 7 hex board, closest-enemy targeting with tie-breaks, and walking around other units.
+- The 8 × 7 hex board and closest-enemy targeting with tie-breaks.
+- Walking: the shortest route, and among equally short routes the one heading most directly at the target. Teammates who are walking themselves don't block: a unit follows right behind them (waiting up to 0.6 s), the way units file forward in the game. Enemies and teammates who are standing still are walked around.
 - Role-based mana (Set 15+), tank mana from damage, mana lock while casting, and Mana Reave.
 - Armor / magic resist, durability, damage amp, crits (25% / 140%), and Precision (spell crits).
 - Shields, heals, omnivamp, Burn, Wound, Shred, Sunder, stuns, taunts, slows.
 - Overtime from 30 s (damage ×1.1 per second, healing down to −70%, crowd control off at 38 s) and a 45 s cap that counts as a loss for both.
 - **All 65 Set 18 champions' spells**, each translated from its tooltip numbers (`src/abilities18.js`): 39 fully, 22 approximately and 4 partly, with a note on each simplification.
-- **All 36 combat items** with their passives (the 3 Tactician items only matter between fights).
+- **All 36 combat items** with their passives (the 3 Tactician items only matter between fights), the **8 components** with stats on their own, and the **20 emblems** (each gives its holder the trait).
 - **23 traits** with combat effects: Adaptor, Attuned, Blackthorn, Blossom, Brawler, Caustic, Defender, Executioner, Fae, Flora Fatalis, Hunter, Inferno, Invoker, Juggernaut, Lunar, Monolith, Rapidfire, Ravager, Riftbeast (growth at 7), Solar, Spellweaver, Thornmaiden and Vanguard.
 
 **Assumed, because the numbers aren't published:**

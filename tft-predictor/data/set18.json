@@ -2194,6 +2194,146 @@
     "Omnivamp": 18,
     "ManaRegen": 1
    }
+  },
+  "18_EmblemVanguard": {
+   "id": "18_EmblemVanguard",
+   "name": "Vanguard Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Vanguard"
+  },
+  "18_EmblemBlackthorn": {
+   "id": "18_EmblemBlackthorn",
+   "name": "Blackthorn Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Blackthorn"
+  },
+  "18_EmblemHunter": {
+   "id": "18_EmblemHunter",
+   "name": "Hunter Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Hunter"
+  },
+  "18_EmblemPrimal": {
+   "id": "18_EmblemPrimal",
+   "name": "Primal Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Primal"
+  },
+  "18_EmblemSlayer": {
+   "id": "18_EmblemSlayer",
+   "name": "Ravager Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Ravager"
+  },
+  "18_EmblemDefender": {
+   "id": "18_EmblemDefender",
+   "name": "Defender Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Defender"
+  },
+  "18_EmblemFloraFatalis": {
+   "id": "18_EmblemFloraFatalis",
+   "name": "Flora Fatalis Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Flora Fatalis"
+  },
+  "18_EmblemFae": {
+   "id": "18_EmblemFae",
+   "name": "Fae Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Fae"
+  },
+  "18_EmblemSprykin": {
+   "id": "18_EmblemSprykin",
+   "name": "Sprykin Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Sprykin"
+  },
+  "18_EmblemInvoker": {
+   "id": "18_EmblemInvoker",
+   "name": "Invoker Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Invoker"
+  },
+  "18_EmblemBrawler": {
+   "id": "18_EmblemBrawler",
+   "name": "Brawler Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Brawler"
+  },
+  "18_EmblemExecutioner": {
+   "id": "18_EmblemExecutioner",
+   "name": "Executioner Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Executioner"
+  },
+  "18_EmblemLunar": {
+   "id": "18_EmblemLunar",
+   "name": "Lunar Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Lunar"
+  },
+  "18_EmblemRapidfire": {
+   "id": "18_EmblemRapidfire",
+   "name": "Rapidfire Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Rapidfire"
+  },
+  "18_EmblemElderwood": {
+   "id": "18_EmblemElderwood",
+   "name": "Elderwood Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Elderwood"
+  },
+  "18_EmblemSpellweaver": {
+   "id": "18_EmblemSpellweaver",
+   "name": "Spellweaver Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Spellweaver"
+  },
+  "18_EmblemCoven": {
+   "id": "18_EmblemCoven",
+   "name": "Coven Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Coven"
+  },
+  "18_EmblemBlossom": {
+   "id": "18_EmblemBlossom",
+   "name": "Blossom Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Blossom"
+  },
+  "18_EmblemInferno": {
+   "id": "18_EmblemInferno",
+   "name": "Inferno Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Inferno"
+  },
+  "18_EmblemJuggernaut": {
+   "id": "18_EmblemJuggernaut",
+   "name": "Juggernaut Emblem",
+   "component": false,
+   "effects": {},
+   "emblem": "Juggernaut"
   }
  },
  "traits": {

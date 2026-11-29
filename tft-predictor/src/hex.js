@@ -54,30 +54,38 @@ export const EUCLID = Array.from({ length: N_HEX }, (_, i) =>
   Array.from({ length: N_HEX }, (_, j) => euclid(hexOf(i), hexOf(j))),
 );
 
-// Breadth-first search from `start` to the nearest free hex within `range` of `goal`.
-// `blocked` is a Uint8Array over hex indices (1 = occupied). Returns the first step, or -1.
+// Next hex to step to, walking toward `goal` until it is within `range`.
+// `blocked` is a Uint8Array over hex indices (1 = can't walk there). Returns `start` if already in
+// range, or -1 if no route exists.
+// Among the routes that are equally short, it takes the step that heads most directly at the goal,
+// so a unit walks in a straight line when it can instead of drifting sideways.
 export function firstStepToward(start, goal, range, blocked) {
   if (DIST[start][goal] <= range) return start;
-  const prev = new Int16Array(N_HEX).fill(-1);
+  // steps from every hex to the nearest free hex within range of the goal (breadth-first, from the goal side)
+  const steps = new Int16Array(N_HEX).fill(-1);
   const queue = new Int16Array(N_HEX);
   let head = 0;
   let tail = 0;
-  queue[tail++] = start;
-  prev[start] = start;
+  for (let h = 0; h < N_HEX; h++) {
+    if (DIST[h][goal] <= range && !blocked[h]) {
+      steps[h] = 0;
+      queue[tail++] = h;
+    }
+  }
   while (head < tail) {
     const cur = queue[head++];
     for (const nb of NEIGHBORS[cur]) {
-      if (prev[nb] !== -1 || blocked[nb]) continue;
-      prev[nb] = cur;
-      if (DIST[nb][goal] <= range) {
-        let step = nb;
-        while (prev[step] !== start) step = prev[step];
-        return step;
-      }
+      if (steps[nb] !== -1 || blocked[nb]) continue;
+      steps[nb] = steps[cur] + 1;
       queue[tail++] = nb;
     }
   }
-  return -1;
+  let best = -1;
+  for (const nb of NEIGHBORS[start]) {
+    if (blocked[nb] || steps[nb] === -1) continue;
+    if (best === -1 || steps[nb] < steps[best] || (steps[nb] === steps[best] && EUCLID[nb][goal] < EUCLID[best][goal] - 1e-9)) best = nb;
+  }
+  return best;
 }
 
 // Number of steps a unit needs to walk before `goal` is in range (ignoring other units).
