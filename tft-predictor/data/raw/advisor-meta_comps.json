@@ -1,0 +1,503 @@
+{
+  "meta": {
+    "set": "TFTSet18",
+    "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+    "platform": "vn2",
+    "tiers": [
+      "challenger",
+      "grandmaster",
+      "master"
+    ],
+    "queue_id": 1100,
+    "generated_at": "2026-08-31T19:20:03+00:00",
+    "grouping": "trait bat o bac cao nhat - xem docstring cua script",
+    "note": "best_augments de rong: tft-match-v1 khong tra du lieu augment cho Set 18 (do 2026-09-01).",
+    "summary": {
+      "matches_seen": 250,
+      "matches_used": 249,
+      "participants": 1988,
+      "comps": 35,
+      "max_sample_n": 330,
+      "median_sample_n": 25
+    },
+    "n": 12
+  },
+  "comps": [
+    {
+      "name": "DA_18_Adaptor Core",
+      "tier": "S",
+      "core_units": [
+        "DA_18_MasterYi_AD",
+        "DA_KogMaw18_AD",
+        "DA_Nidalee18_AP",
+        "DA_Vi18"
+      ],
+      "flex_units": [
+        "DA_18_Yorick",
+        "DA_18_Sett",
+        "DA_Krug18",
+        "DA_Gromp18_AP"
+      ],
+      "core_items": [
+        "DA_GuinsoosRageblade",
+        "DA_GargoyleStoneplate",
+        "DA_EdgeOfNight"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Adaptor": 4,
+        "DA_18_Blossom": 5,
+        "DA_18_Brawler": 4,
+        "DA_18_Caustic": 1,
+        "DA_Juggernaut18": 3,
+        "DA_Primal18": 2
+      },
+      "avg_placement": 3.5,
+      "top4_rate": 0.6667,
+      "win_rate": 0.25,
+      "play_rate": 0.0121,
+      "level_timing": {
+        "8": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 24 van hang cao. Trait chinh: DA_18_Adaptor. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 24
+    },
+    {
+      "name": "DA_18_Executioner Core",
+      "tier": "S",
+      "core_units": [
+        "DA_18_Azir",
+        "DA_18_Malphite",
+        "DA_18_Soraka",
+        "DA_18_Kennen"
+      ],
+      "flex_units": [
+        "DA_18_Yorick",
+        "DA_18_Zyra",
+        "DA_Amumu18",
+        "DA_Fiddlesticks18"
+      ],
+      "core_items": [
+        "DA_GargoyleStoneplate",
+        "DA_VoidStaff",
+        "DA_SpearOfShojin"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Battlemage": 1,
+        "DA_18_Blackthorn": 4,
+        "DA_18_Executioner": 4,
+        "DA_18_Inferno": 3,
+        "DA_18_Summoner": 3,
+        "DA_18_ZyraUniqueTrait": 1,
+        "DA_FloraFatalis18": 2,
+        "DA_Juggernaut18": 4
+      },
+      "avg_placement": 3.736,
+      "top4_rate": 0.6389,
+      "win_rate": 0.1667,
+      "play_rate": 0.0362,
+      "level_timing": {
+        "8": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 72 van hang cao. Trait chinh: DA_18_Executioner. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 72
+    },
+    {
+      "name": "DA_18_Defender Core",
+      "tier": "A",
+      "core_units": [
+        "DA_18_Rammus",
+        "DA_Fiddlesticks18",
+        "DA_18_Lillia",
+        "DA_18_Shen"
+      ],
+      "flex_units": [
+        "DA_18_Cassiopeia",
+        "DA_18_Leona",
+        "DA_18_Ornn",
+        "DA_18_Soraka"
+      ],
+      "core_items": [
+        "DA_ArchangelsStaff",
+        "DA_HextechGunblade",
+        "DA_AdaptiveHelm"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 6,
+        "DA_18_Spellweaver": 4,
+        "DA_FloraFatalis18": 3
+      },
+      "avg_placement": 3.897,
+      "top4_rate": 0.5822,
+      "win_rate": 0.1918,
+      "play_rate": 0.0734,
+      "level_timing": {
+        "8": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 146 van hang cao. Trait chinh: DA_18_Defender. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 146
+    },
+    {
+      "name": "DA_Riftbeast18 Core",
+      "tier": "A",
+      "core_units": [
+        "DA_Krug18",
+        "DA_Scuttlecrab18",
+        "DA_18_Sentry",
+        "DA_Sentinel18"
+      ],
+      "flex_units": [
+        "DA_Cinderling18",
+        "DA_Brambleback18",
+        "DA_Murkwolf18",
+        "DA_18_ElderDragon"
+      ],
+      "core_items": [
+        "DA_GargoyleStoneplate",
+        "DA_WarmogsArmor",
+        "DA_InfinityEdge"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 3,
+        "DA_18_Invoker": 4,
+        "DA_18_Slayer": 4,
+        "DA_Riftbeast18": 10
+      },
+      "avg_placement": 4.099,
+      "top4_rate": 0.5946,
+      "win_rate": 0.1081,
+      "play_rate": 0.1117,
+      "level_timing": {
+        "8": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 222 van hang cao. Trait chinh: DA_Riftbeast18. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 222
+    },
+    {
+      "name": "DA_Primal18 Core",
+      "tier": "A",
+      "core_units": [
+        "DA_Vi18",
+        "DA_18_Sivir",
+        "DA_Nidalee18_AP",
+        "DA_18_Tristana"
+      ],
+      "flex_units": [
+        "DA_Amumu18",
+        "DA_18_Lillia",
+        "DA_Lux18_Base",
+        "DA_18_Ashe"
+      ],
+      "core_items": [
+        "DA_InfinityEdge",
+        "DA_18_EmblemPrimal",
+        "DA_GargoyleStoneplate"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Fae": 4,
+        "DA_18_Hunter": 4,
+        "DA_Juggernaut18": 4,
+        "DA_Primal18": 5
+      },
+      "avg_placement": 4.128,
+      "top4_rate": 0.5385,
+      "win_rate": 0.2051,
+      "play_rate": 0.0196,
+      "level_timing": {
+        "8": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 39 van hang cao. Trait chinh: DA_Primal18. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 39
+    },
+    {
+      "name": "DA_18_Elderwood Core",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Alistar",
+        "DA_18_Ezreal",
+        "DA_18_Xayah",
+        "DA_18_Hecarim"
+      ],
+      "flex_units": [
+        "DA_18_Ornn",
+        "DA_18_GnarSmall",
+        "DA_18_LeBlanc",
+        "DA_18_Aphelios"
+      ],
+      "core_items": [
+        "DA_18_EmblemElderwood",
+        "DA_Deathblade",
+        "DA_LastWhisper"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 3,
+        "DA_18_Defender": 4,
+        "DA_18_Elderwood": 11,
+        "DA_18_Rapidfire": 3,
+        "DA_18_Vanguard": 4
+      },
+      "avg_placement": 4.242,
+      "top4_rate": 0.5323,
+      "win_rate": 0.1774,
+      "play_rate": 0.0312,
+      "level_timing": {
+        "8": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 62 van hang cao. Trait chinh: DA_18_Elderwood. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 62
+    },
+    {
+      "name": "DA_Emerald18 Core",
+      "tier": "B",
+      "core_units": [
+        "DA_Taric18",
+        "DA_Sentinel18",
+        "DA_18_Morgana",
+        "DA_18_Diana"
+      ],
+      "flex_units": [
+        "DA_18_Hecarim",
+        "DA_18_Aphelios",
+        "DA_18_Sett",
+        "DA_Brambleback18"
+      ],
+      "core_items": [
+        "DA_ProtectorsVow",
+        "DA_GargoyleStoneplate",
+        "DA_GuinsoosRageblade"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Vanguard": 5,
+        "DA_Emerald18": 1,
+        "DA_Riftbeast18": 5
+      },
+      "avg_placement": 4.258,
+      "top4_rate": 0.5364,
+      "win_rate": 0.1303,
+      "play_rate": 0.166,
+      "level_timing": {
+        "9": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 330 van hang cao. Trait chinh: DA_Emerald18. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 330
+    },
+    {
+      "name": "DA_18_Fae Core",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Rakan",
+        "DA_18_Lillia",
+        "DA_18_Tristana",
+        "DA_18_Sivir"
+      ],
+      "flex_units": [
+        "DA_Vi18",
+        "DA_18_Rammus",
+        "DA_18_Rengar",
+        "DA_18_GnarSmall"
+      ],
+      "core_items": [
+        "DA_GuinsoosRageblade",
+        "DA_18_EmblemFae",
+        "DA_InfinityEdge"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 4,
+        "DA_18_Fae": 6,
+        "DA_18_Hunter": 4,
+        "DA_Juggernaut18": 4,
+        "DA_Primal18": 3
+      },
+      "avg_placement": 4.379,
+      "top4_rate": 0.5287,
+      "win_rate": 0.1609,
+      "play_rate": 0.0438,
+      "level_timing": {
+        "8": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 87 van hang cao. Trait chinh: DA_18_Fae. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 87
+    },
+    {
+      "name": "DA_18_Maokai_UniqueTrait Core",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Maokai",
+        "DA_Vi18",
+        "DA_18_Sivir",
+        "DA_Amumu18"
+      ],
+      "flex_units": [
+        "DA_18_GnarSmall",
+        "DA_18_Ashe",
+        "DA_18_Kennen",
+        "DA_18_Rakan"
+      ],
+      "core_items": [
+        "DA_InfinityEdge",
+        "DA_GuinsoosRageblade",
+        "DA_SpearOfShojin"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Hunter": 4,
+        "DA_18_Maokai_UniqueTrait": 1,
+        "DA_Juggernaut18": 4,
+        "DA_Primal18": 3
+      },
+      "avg_placement": 4.435,
+      "top4_rate": 0.5217,
+      "win_rate": 0.1304,
+      "play_rate": 0.0116,
+      "level_timing": {
+        "9": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 23 van hang cao. Trait chinh: DA_18_Maokai_UniqueTrait. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 23
+    },
+    {
+      "name": "DA_18_Solar Core",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Leona",
+        "DA_18_Ornn",
+        "DA_18_Sejuani",
+        "DA_18_Xayah"
+      ],
+      "flex_units": [
+        "DA_18_Kayle",
+        "DA_18_Rakan",
+        "DA_18_LeBlanc",
+        "DA_18_Hecarim"
+      ],
+      "core_items": [
+        "DA_GuinsoosRageblade",
+        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 4,
+        "DA_18_Elderwood": 5,
+        "DA_18_Fae": 3,
+        "DA_18_Rapidfire": 4,
+        "DA_18_Solar": 3,
+        "DA_Juggernaut18": 4
+      },
+      "avg_placement": 4.437,
+      "top4_rate": 0.5294,
+      "win_rate": 0.1849,
+      "play_rate": 0.0599,
+      "level_timing": {
+        "7": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 119 van hang cao. Trait chinh: DA_18_Solar. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 119
+    },
+    {
+      "name": "DA_18_Rival Core",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Rengar",
+        "DA_18_Diana",
+        "DA_18_KhaZix",
+        "DA_18_Hecarim"
+      ],
+      "flex_units": [
+        "DA_18_Aphelios",
+        "DA_18_LeBlanc",
+        "DA_18_Ezreal",
+        "DA_Vi18"
+      ],
+      "core_items": [
+        "DA_EdgeOfNight",
+        "DA_GuinsoosRageblade",
+        "DA_HandOfJustice"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Rival": 2,
+        "DA_18_Slayer": 4,
+        "DA_18_Vanguard": 4
+      },
+      "avg_placement": 4.472,
+      "top4_rate": 0.4959,
+      "win_rate": 0.1626,
+      "play_rate": 0.0619,
+      "level_timing": {
+        "8": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 123 van hang cao. Trait chinh: DA_18_Rival. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 123
+    },
+    {
+      "name": "DA_AluneUniqueTrait18 Core",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Alune",
+        "DA_18_Diana",
+        "DA_Sentinel18",
+        "DA_18_Ahri"
+      ],
+      "flex_units": [
+        "DA_18_Sett",
+        "DA_18_Morgana",
+        "DA_Krug18",
+        "DA_18_Aphelios"
+      ],
+      "core_items": [
+        "DA_GargoyleStoneplate",
+        "DA_WarmogsArmor",
+        "DA_VoidStaff"
+      ],
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 4,
+        "DA_18_Lunar": 4,
+        "DA_18_Spellweaver": 4,
+        "DA_18_Vanguard": 4,
+        "DA_AluneUniqueTrait18": 1
+      },
+      "avg_placement": 4.671,
+      "top4_rate": 0.4824,
+      "win_rate": 0.0824,
+      "play_rate": 0.0428,
+      "level_timing": {
+        "8": 5
+      },
+      "early_game": [],
+      "positioning_notes": "Do tu 85 van hang cao. Trait chinh: DA_AluneUniqueTrait18. Doi hinh nhom theo trait bat o bac cao nhat - mot xap xi, khong phai dinh nghia doi hinh cua nguoi choi.",
+      "source": "riot:tft-match-v1/vn2/ch+gr+ma/n=249",
+      "sample_n": 85
+    }
+  ]
+}

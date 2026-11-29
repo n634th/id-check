@@ -1,0 +1,14 @@
+{
+  "name": "tft-predictor",
+  "version": "0.1.0",
+  "description": "Predicts who wins a TFT fight between two boards, using equations checked against a fight simulator.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build-data": "node scripts/build-data.mjs",
+    "test": "node --test test/",
+    "validate": "node bench/validate.mjs",
+    "realworld": "node bench/realworld.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

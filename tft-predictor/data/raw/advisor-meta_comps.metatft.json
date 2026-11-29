@@ -1,0 +1,2905 @@
+{
+  "meta": {
+    "set": "TFTSet18",
+    "provider": "metatft.com",
+    "source": "metatft:META Spencer/patch=18.6",
+    "patch": "18.6",
+    "generated_at": "2026-11-10T04:28:57.431149+00:00",
+    "total_comps": 60,
+    "note": "Phân cụm máy học từ MetaTFT (META Spencer). Cung cấp cỡ mẫu thực và avg placement đo được."
+  },
+  "comps": [
+    {
+      "name": "MetaTFT: DA_18_Defender, DA_18_Rengar",
+      "tier": "S",
+      "core_units": [
+        "DA_18_Ornn",
+        "DA_18_Rammus",
+        "DA_18_Shen",
+        "DA_18_Leona",
+        "DA_Fiddlesticks18",
+        "DA_18_Rengar",
+        "DA_18_Cassiopeia",
+        "DA_18_Lillia",
+        "DA_18_Ivern"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_ArchangelsStaff",
+        "DA_HextechGunblade",
+        "DA_SpearOfShojin",
+        "DA_BlueBuff",
+        "DA_18_EmblemDefender",
+        "DA_GuinsoosRageblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 3,
+        "DA_18_Rival": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_FloraFatalis18": 2
+      },
+      "avg_placement": 4.1483,
+      "top4_rate": 0.5879,
+      "win_rate": 0.1531,
+      "play_rate": 0.008,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=8,009 trận). Avg: 4.15",
+      "source": "metatft:META Spencer/cluster=426000/patch=18.6",
+      "sample_n": 8009,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Rapidfire, DA_18_Aphelios",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Varus",
+        "DA_18_Xayah",
+        "DA_CrimsonRaptor18",
+        "DA_18_Aphelios",
+        "DA_Brambleback18",
+        "DA_Amumu18",
+        "DA_Sentinel18",
+        "DA_18_Diana",
+        "DA_18_Rakan"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Deathblade",
+        "DA_InfinityEdge",
+        "DA_KrakensFury",
+        "DA_StrikersFlail",
+        "DA_RedBuff",
+        "DA_18_EmblemRapidfire"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Fae": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Rapidfire": 4,
+        "DA_Riftbeast18": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Vanguard": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.787,
+      "top4_rate": 0.4283,
+      "win_rate": 0.102,
+      "play_rate": 0.0053,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=5,309 trận). Avg: 4.79",
+      "source": "metatft:META Spencer/cluster=426001/patch=18.6",
+      "sample_n": 5309,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Elderwood, DA_18_Aphelios",
+      "tier": "A",
+      "core_units": [
+        "DA_18_Ornn",
+        "DA_18_Xayah",
+        "DA_18_Hecarim",
+        "DA_18_Lillia",
+        "DA_18_Alistar",
+        "DA_18_Ezreal",
+        "DA_18_Aphelios",
+        "DA_18_Diana",
+        "DA_18_GnarSmall"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_InfinityEdge",
+        "DA_SpearOfShojin",
+        "DA_StrikersFlail",
+        "DA_Deathblade",
+        "DA_18_EmblemElderwood",
+        "DA_GuinsoosRageblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 1,
+        "DA_18_Defender": 1,
+        "DA_18_Elderwood": 3,
+        "DA_18_Fae": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Vanguard": 1
+      },
+      "avg_placement": 4.2823,
+      "top4_rate": 0.5544,
+      "win_rate": 0.1424,
+      "play_rate": 0.0457,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=45,729 trận). Avg: 4.28",
+      "source": "metatft:META Spencer/cluster=426002/patch=18.6",
+      "sample_n": 45729,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Sprykin, DA_18_Azir",
+      "tier": "A",
+      "core_units": [
+        "DA_18_Rammus",
+        "DA_18_Teemo",
+        "DA_18_Veigar",
+        "DA_Fiddlesticks18",
+        "DA_18_Zyra",
+        "DA_18_Azir",
+        "DA_18_Soraka",
+        "DA_18_Rammus"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GuinsoosRageblade",
+        "DA_HextechGunblade",
+        "DA_RabadonsDeathcap",
+        "DA_Crownguard",
+        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 1,
+        "DA_18_Defender": 1,
+        "DA_18_Executioner": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Sprykin": 1,
+        "DA_18_Summoner": 1,
+        "DA_FloraFatalis18": 2
+      },
+      "avg_placement": 4.3365,
+      "top4_rate": 0.5409,
+      "win_rate": 0.1381,
+      "play_rate": 0.0258,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=25,804 trận). Avg: 4.34",
+      "source": "metatft:META Spencer/cluster=426003/patch=18.6",
+      "sample_n": 25804,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Lunar, DA_18_Aphelios, DA_Nidalee18_AP",
+      "tier": "B",
+      "core_units": [
+        "DA_KogMaw18_AD",
+        "DA_18_Varus",
+        "DA_Amumu18",
+        "DA_Sentinel18",
+        "DA_18_Aphelios",
+        "DA_18_Diana",
+        "DA_Vi18",
+        "DA_Nidalee18_AP",
+        "DA_18_Alune"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Bloodthirster",
+        "DA_EdgeOfNight",
+        "DA_SteraksGage",
+        "DA_18_EmblemHunter",
+        "DA_InfinityEdge",
+        "DA_SpearOfShojin"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Adaptor": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Invoker": 1,
+        "DA_18_Lunar": 2,
+        "DA_Primal18": 1,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Vanguard": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.5133,
+      "top4_rate": 0.4967,
+      "win_rate": 0.1239,
+      "play_rate": 0.0472,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=47,224 trận). Avg: 4.51",
+      "source": "metatft:META Spencer/cluster=426004/patch=18.6",
+      "sample_n": 47224,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Executioner, DA_18_Sett",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Ornn",
+        "DA_18_Alistar",
+        "DA_18_Yunara",
+        "DA_18_Sett",
+        "DA_18_Soraka",
+        "DA_18_Ezreal",
+        "DA_Fiddlesticks18",
+        "DA_18_Ahri",
+        "DA_18_Kennen"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage",
+        "DA_WarmogsArmor",
+        "DA_BrambleVest",
+        "DA_Deathblade",
+        "DA_SpearOfShojin"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blossom": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Defender": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Executioner": 3,
+        "DA_18_Spellweaver": 1,
+        "DA_FloraFatalis18": 2
+      },
+      "avg_placement": 4.5187,
+      "top4_rate": 0.4953,
+      "win_rate": 0.1235,
+      "play_rate": 0.0166,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=16,645 trận). Avg: 4.52",
+      "source": "metatft:META Spencer/cluster=426005/patch=18.6",
+      "sample_n": 16645,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Sprykin, DA_18_Teemo",
+      "tier": "A",
+      "core_units": [
+        "DA_18_LeBlanc",
+        "DA_18_Veigar",
+        "DA_18_Kobuko",
+        "DA_18_Alistar",
+        "DA_18_Hecarim",
+        "DA_18_Teemo",
+        "DA_18_Morgana",
+        "DA_Sentinel18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_JeweledGauntlet",
+        "DA_SpearOfShojin",
+        "DA_StrikersFlail",
+        "DA_BlueBuff",
+        "DA_RabadonsDeathcap"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Invoker": 2,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Sprykin": 1,
+        "DA_18_Vanguard": 1
+      },
+      "avg_placement": 4.3055,
+      "top4_rate": 0.5486,
+      "win_rate": 0.1406,
+      "play_rate": 0.0307,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=30,691 trận). Avg: 4.31",
+      "source": "metatft:META Spencer/cluster=426006/patch=18.6",
+      "sample_n": 30691,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_Riftbeast18, DA_18_Sentry",
+      "tier": "A",
+      "core_units": [
+        "DA_Cinderling18",
+        "DA_18_Sentry",
+        "DA_Murkwolf18",
+        "DA_Scuttlecrab18",
+        "DA_Brambleback18",
+        "DA_Krug18",
+        "DA_Sentinel18",
+        "DA_18_GnarSmall",
+        "DA_Brambleback18",
+        "DA_Scuttlecrab18",
+        "DA_Gromp18_AP"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_EdgeOfNight",
+        "DA_GuinsoosRageblade",
+        "DA_Quicksilver",
+        "DA_InfinityEdge",
+        "DA_LastWhisper",
+        "DA_StrikersFlail"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 1,
+        "DA_18_Invoker": 1,
+        "DA_Riftbeast18": 3,
+        "DA_18_Slayer": 1
+      },
+      "avg_placement": 4.1724,
+      "top4_rate": 0.5819,
+      "win_rate": 0.1512,
+      "play_rate": 0.088,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=87,984 trận). Avg: 4.17",
+      "source": "metatft:META Spencer/cluster=426007/patch=18.6",
+      "sample_n": 87984,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Vanguard, DA_18_Morgana",
+      "tier": "A",
+      "core_units": [
+        "DA_KogMaw18_AD",
+        "DA_18_Diana",
+        "DA_18_Morgana",
+        "DA_18_Hecarim",
+        "DA_18_Sentry",
+        "DA_Brambleback18",
+        "DA_Sentinel18",
+        "DA_18_Alune",
+        "DA_Taric18",
+        "DA_18_Ivern"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_JeweledGauntlet",
+        "DA_SpearOfShojin",
+        "DA_StrikersFlail",
+        "DA_HextechGunblade",
+        "DA_Morellonomicon",
+        "DA_VoidStaff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Invoker": 4,
+        "DA_18_Lunar": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Vanguard": 2
+      },
+      "avg_placement": 4.2588,
+      "top4_rate": 0.5603,
+      "win_rate": 0.1443,
+      "play_rate": 0.0527,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=52,676 trận). Avg: 4.26",
+      "source": "metatft:META Spencer/cluster=426008/patch=18.6",
+      "sample_n": 52676,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Invoker, DA_18_Morgana",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Sentry",
+        "DA_Brambleback18",
+        "DA_18_Diana",
+        "DA_18_Hecarim",
+        "DA_18_Morgana",
+        "DA_Taric18",
+        "DA_KogMaw18_AD",
+        "DA_18_Alune",
+        "DA_Sentinel18",
+        "DA_Murkwolf18",
+        "DA_18_Sentry",
+        "DA_Krug18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_EdgeOfNight",
+        "DA_Morellonomicon",
+        "DA_VoidStaff",
+        "DA_18_EmblemSlayer",
+        "DA_AdaptiveHelm",
+        "DA_Crownguard"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Invoker": 4,
+        "DA_18_Lunar": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Vanguard": 2
+      },
+      "avg_placement": 4.5373,
+      "top4_rate": 0.4907,
+      "win_rate": 0.122,
+      "play_rate": 0.0047,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=4,657 trận). Avg: 4.54",
+      "source": "metatft:META Spencer/cluster=426009/patch=18.6",
+      "sample_n": 4657,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Invoker, DA_18_Ahri",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Sentry",
+        "DA_Karma18",
+        "DA_18_Ahri",
+        "DA_18_Morgana",
+        "DA_Sentinel18",
+        "DA_18_Sett",
+        "DA_Krug18",
+        "DA_18_Alune",
+        "DA_Taric18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemInvoker",
+        "DA_JeweledGauntlet",
+        "DA_RabadonsDeathcap",
+        "DA_Morellonomicon",
+        "DA_VoidStaff",
+        "DA_StrikersFlail"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blossom": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Invoker": 2,
+        "DA_Riftbeast18": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Vanguard": 1
+      },
+      "avg_placement": 4.4125,
+      "top4_rate": 0.5219,
+      "win_rate": 0.132,
+      "play_rate": 0.0525,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=52,456 trận). Avg: 4.41",
+      "source": "metatft:META Spencer/cluster=426010/patch=18.6",
+      "sample_n": 52456,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Elderwood, DA_18_Ezreal, DA_Draven18",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Alistar",
+        "DA_18_Ezreal",
+        "DA_18_GnarSmall",
+        "DA_Amumu18",
+        "DA_18_Kennen",
+        "DA_18_Ivern",
+        "DA_18_Maokai",
+        "DA_Draven18",
+        "DA_Taric18",
+        "DA_18_Ezreal"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Deathblade",
+        "DA_GuinsoosRageblade",
+        "DA_KrakensFury",
+        "DA_18_EmblemExecutioner",
+        "DA_InfinityEdge"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Executioner": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.4384,
+      "top4_rate": 0.5154,
+      "win_rate": 0.1299,
+      "play_rate": 0.0627,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=62,734 trận). Avg: 4.44",
+      "source": "metatft:META Spencer/cluster=426011/patch=18.6",
+      "sample_n": 62734,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Elderwood, DA_18_KhaZix",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Diana",
+        "DA_18_Hecarim",
+        "DA_18_Ornn",
+        "DA_18_KhaZix",
+        "DA_Fiddlesticks18",
+        "DA_18_Ezreal",
+        "DA_18_Soraka",
+        "DA_18_Aphelios",
+        "DA_18_Kennen"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_HandOfJustice",
+        "DA_NashorsTooth",
+        "DA_RabadonsDeathcap",
+        "DA_GargoyleStoneplate",
+        "DA_ProtectorsVow",
+        "DA_SunfireCape"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Rival": 1,
+        "DA_18_Executioner": 2,
+        "DA_18_Slayer": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Vanguard": 1,
+        "DA_FloraFatalis18": 2
+      },
+      "avg_placement": 4.9498,
+      "top4_rate": 0.3876,
+      "win_rate": 0.089,
+      "play_rate": 0.0082,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=8,181 trận). Avg: 4.95",
+      "source": "metatft:META Spencer/cluster=426012/patch=18.6",
+      "sample_n": 8181,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Invoker, DA_18_Teemo",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Veigar",
+        "DA_18_Sentry",
+        "DA_18_Teemo",
+        "DA_Krug18",
+        "DA_18_Rammus",
+        "DA_Sentinel18",
+        "DA_Fiddlesticks18",
+        "DA_18_Morgana",
+        "DA_Cinderling18",
+        "DA_Murkwolf18",
+        "DA_Krug18",
+        "DA_Gromp18_AP"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_JeweledGauntlet",
+        "DA_RabadonsDeathcap",
+        "DA_SpearOfShojin",
+        "DA_NashorsTooth",
+        "DA_StrikersFlail",
+        "DA_ArchangelsStaff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Invoker": 3,
+        "DA_Riftbeast18": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Sprykin": 1,
+        "DA_FloraFatalis18": 1
+      },
+      "avg_placement": 4.4908,
+      "top4_rate": 0.5023,
+      "win_rate": 0.1257,
+      "play_rate": 0.0027,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=2,714 trận). Avg: 4.49",
+      "source": "metatft:META Spencer/cluster=426013/patch=18.6",
+      "sample_n": 2714,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Spellweaver, DA_18_Veigar",
+      "tier": "A",
+      "core_units": [
+        "DA_18_RekSai",
+        "DA_18_Veigar",
+        "DA_18_Ornn",
+        "DA_18_LeBlanc",
+        "DA_18_Alistar",
+        "DA_Fiddlesticks18",
+        "DA_18_Cassiopeia",
+        "DA_18_Alistar",
+        "DA_18_Ivern"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage",
+        "DA_WarmogsArmor",
+        "DA_Crownguard",
+        "DA_BrambleVest"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Defender": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Spellweaver": 2,
+        "DA_FloraFatalis18": 1
+      },
+      "avg_placement": 4.3489,
+      "top4_rate": 0.5378,
+      "win_rate": 0.1371,
+      "play_rate": 0.0496,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=49,595 trận). Avg: 4.35",
+      "source": "metatft:META Spencer/cluster=426014/patch=18.6",
+      "sample_n": 49595,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_Juggernaut18, DA_18_Zyra, DA_Nidalee18_AP",
+      "tier": "B",
+      "core_units": [
+        "DA_Scuttlecrab18",
+        "DA_Vi18",
+        "DA_18_Yorick",
+        "DA_Nidalee18_AP",
+        "DA_18_Sejuani",
+        "DA_18_Zyra",
+        "DA_18_Ivern",
+        "DA_18_Maokai",
+        "DA_Amumu18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_ArchangelsStaff",
+        "DA_HextechGunblade",
+        "DA_SpearOfShojin",
+        "DA_BlueBuff",
+        "DA_GuinsoosRageblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_Primal18": 1,
+        "DA_18_Summoner": 1,
+        "DA_Juggernaut18": 3
+      },
+      "avg_placement": 4.492,
+      "top4_rate": 0.502,
+      "win_rate": 0.1256,
+      "play_rate": 0.0129,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=12,873 trận). Avg: 4.49",
+      "source": "metatft:META Spencer/cluster=426015/patch=18.6",
+      "sample_n": 12873,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Hunter, DA_18_Malphite",
+      "tier": "B",
+      "core_units": [
+        "DA_Cinderling18",
+        "DA_18_Sivir",
+        "DA_18_RekSai",
+        "DA_Krug18",
+        "DA_KogMaw18_AD",
+        "DA_18_Malphite",
+        "DA_Nidalee18_AP",
+        "DA_Sentinel18",
+        "DA_18_Ashe"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Bloodthirster",
+        "DA_EdgeOfNight",
+        "DA_SteraksGage",
+        "DA_BlueBuff",
+        "DA_Deathblade",
+        "DA_InfinityEdge"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Hunter": 2,
+        "DA_18_Invoker": 1,
+        "DA_Primal18": 1,
+        "DA_Riftbeast18": 1
+      },
+      "avg_placement": 4.495,
+      "top4_rate": 0.5012,
+      "win_rate": 0.1254,
+      "play_rate": 0.0159,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=15,928 trận). Avg: 4.50",
+      "source": "metatft:META Spencer/cluster=426016/patch=18.6",
+      "sample_n": 15928,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Vanguard, DA_18_Aphelios",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Diana",
+        "DA_18_Hecarim",
+        "DA_18_Zyra",
+        "DA_Sentinel18",
+        "DA_CrimsonRaptor18",
+        "DA_Brambleback18",
+        "DA_18_Aphelios",
+        "DA_Taric18",
+        "DA_18_Alune",
+        "DA_Gromp18_AP",
+        "DA_Cinderling18",
+        "DA_18_Sentry"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GiantSlayer",
+        "DA_InfinityEdge",
+        "DA_LastWhisper",
+        "DA_Deathblade",
+        "DA_RedBuff",
+        "DA_KrakensFury"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Lunar": 2,
+        "DA_18_Rapidfire": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Vanguard": 2
+      },
+      "avg_placement": 4.6769,
+      "top4_rate": 0.4558,
+      "win_rate": 0.1108,
+      "play_rate": 0.0077,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=7,683 trận). Avg: 4.68",
+      "source": "metatft:META Spencer/cluster=426017/patch=18.6",
+      "sample_n": 7683,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Defender, DA_18_Cassiopeia",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Soraka",
+        "DA_18_Cassiopeia",
+        "DA_18_Leona",
+        "DA_18_Rammus",
+        "DA_18_Shen",
+        "DA_18_Lillia",
+        "DA_18_Ornn",
+        "DA_Fiddlesticks18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_ArchangelsStaff",
+        "DA_BlueBuff",
+        "DA_HextechGunblade",
+        "DA_SpearOfShojin",
+        "DA_IonicSpark",
+        "DA_SpiritVisage"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 3,
+        "DA_18_Spellweaver": 1,
+        "DA_FloraFatalis18": 2
+      },
+      "avg_placement": 4.7881,
+      "top4_rate": 0.428,
+      "win_rate": 0.102,
+      "play_rate": 0.0115,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=11,450 trận). Avg: 4.79",
+      "source": "metatft:META Spencer/cluster=426018/patch=18.6",
+      "sample_n": 11450,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Blackthorn, DA_18_Yunara",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Yunara",
+        "DA_Murkwolf18",
+        "DA_18_Warwick",
+        "DA_18_Alistar",
+        "DA_18_Azir",
+        "DA_18_RekSai",
+        "DA_18_Ezreal",
+        "DA_18_Soraka"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemBlackthorn",
+        "DA_LastWhisper",
+        "DA_SpearOfShojin",
+        "DA_18_EmblemExecutioner",
+        "DA_SteraksGage",
+        "DA_TitansResolve"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 2,
+        "DA_18_Brawler": 1,
+        "DA_18_Executioner": 3,
+        "DA_18_Slayer": 1,
+        "DA_FloraFatalis18": 1
+      },
+      "avg_placement": 4.7998,
+      "top4_rate": 0.425,
+      "win_rate": 0.101,
+      "play_rate": 0.0017,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=1,683 trận). Avg: 4.80",
+      "source": "metatft:META Spencer/cluster=426019/patch=18.6",
+      "sample_n": 1683,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Blossom, DA_18_Zyra",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Yorick",
+        "DA_Amumu18",
+        "DA_18_Shen",
+        "DA_Fiddlesticks18",
+        "DA_18_Ahri",
+        "DA_18_Zyra",
+        "DA_18_Sett",
+        "DA_18_Ivern",
+        "DA_18_GnarSmall"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Morellonomicon",
+        "DA_SpearOfShojin",
+        "DA_VoidStaff",
+        "DA_JeweledGauntlet",
+        "DA_StrikersFlail",
+        "DA_RedBuff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blossom": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Defender": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Summoner": 1,
+        "DA_FloraFatalis18": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.6075,
+      "top4_rate": 0.4731,
+      "win_rate": 0.1164,
+      "play_rate": 0.0431,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=43,077 trận). Avg: 4.61",
+      "source": "metatft:META Spencer/cluster=426020/patch=18.6",
+      "sample_n": 43077,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Rapidfire, DA_18_Kayle",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Varus",
+        "DA_18_Leona",
+        "DA_18_Diana",
+        "DA_Amumu18",
+        "DA_18_Sejuani",
+        "DA_18_Kayle",
+        "DA_18_Shen",
+        "DA_18_Aphelios",
+        "DA_18_Alune",
+        "DA_Taric18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GuinsoosRageblade",
+        "DA_JeweledGauntlet",
+        "DA_RabadonsDeathcap",
+        "DA_RedBuff",
+        "DA_HextechGunblade",
+        "DA_18_EmblemLunar"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Inferno": 2,
+        "DA_18_Lunar": 3,
+        "DA_18_Rapidfire": 2,
+        "DA_18_Vanguard": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.5116,
+      "top4_rate": 0.4971,
+      "win_rate": 0.1241,
+      "play_rate": 0.0094,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=9,375 trận). Avg: 4.51",
+      "source": "metatft:META Spencer/cluster=426021/patch=18.6",
+      "sample_n": 9375,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Blossom, DA_18_Rengar",
+      "tier": "A",
+      "core_units": [
+        "DA_18_Yorick",
+        "DA_Krug18",
+        "DA_Nidalee18_AP",
+        "DA_18_MasterYi_AD",
+        "DA_18_Rengar",
+        "DA_KogMaw18_AD",
+        "DA_Vi18",
+        "DA_18_Sett"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_EdgeOfNight",
+        "DA_GuinsoosRageblade",
+        "DA_TitansResolve",
+        "DA_Evenshroud",
+        "DA_SunfireCape",
+        "DA_WarmogsArmor"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blossom": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Adaptor": 2,
+        "DA_Primal18": 1,
+        "DA_18_Rival": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.2976,
+      "top4_rate": 0.5506,
+      "win_rate": 0.1412,
+      "play_rate": 0.0337,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=33,678 trận). Avg: 4.30",
+      "source": "metatft:META Spencer/cluster=426022/patch=18.6",
+      "sample_n": 33678,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Slayer, DA_18_Warwick",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Warwick",
+        "DA_18_RekSai",
+        "DA_Murkwolf18",
+        "DA_Krug18",
+        "DA_18_Azir",
+        "DA_Krug18",
+        "DA_18_Diana",
+        "DA_18_Malphite",
+        "DA_Brambleback18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_SpearOfShojin",
+        "DA_SteraksGage",
+        "DA_TitansResolve",
+        "DA_18_EmblemSlayer",
+        "DA_EdgeOfNight",
+        "DA_GuinsoosRageblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 2,
+        "DA_18_Brawler": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Slayer": 2
+      },
+      "avg_placement": 4.4045,
+      "top4_rate": 0.5239,
+      "win_rate": 0.1326,
+      "play_rate": 0.0088,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=8,755 trận). Avg: 4.40",
+      "source": "metatft:META Spencer/cluster=426023/patch=18.6",
+      "sample_n": 8755,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Elderwood, DA_18_Rengar",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Rengar",
+        "DA_18_KhaZix",
+        "DA_18_LeBlanc",
+        "DA_18_Hecarim",
+        "DA_18_Ivern",
+        "DA_18_Diana",
+        "DA_18_Aphelios",
+        "DA_18_Ezreal"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Bloodthirster",
+        "DA_GuinsoosRageblade",
+        "DA_SteraksGage",
+        "DA_HandOfJustice",
+        "DA_RabadonsDeathcap",
+        "DA_StrikersFlail"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Elderwood": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Rival": 3,
+        "DA_18_Executioner": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Vanguard": 1
+      },
+      "avg_placement": 5.2332,
+      "top4_rate": 0.3167,
+      "win_rate": 0.0663,
+      "play_rate": 0.005,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=5,017 trận). Avg: 5.23",
+      "source": "metatft:META Spencer/cluster=426024/patch=18.6",
+      "sample_n": 5017,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Inferno, DA_18_Akali_AD",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Akali_AD",
+        "DA_18_Varus",
+        "DA_18_Ornn",
+        "DA_18_Leona",
+        "DA_18_Camille",
+        "DA_18_Leona",
+        "DA_18_Kayle",
+        "DA_18_Sejuani",
+        "DA_18_GnarSmall",
+        "DA_18_Kennen"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Crownguard",
+        "DA_GargoyleStoneplate",
+        "DA_WarmogsArmor",
+        "DA_SpiritVisage",
+        "DA_Bloodthirster",
+        "DA_EdgeOfNight"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Inferno": 2,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Slayer": 1
+      },
+      "avg_placement": 4.6488,
+      "top4_rate": 0.4628,
+      "win_rate": 0.1131,
+      "play_rate": 0.0247,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=24,725 trận). Avg: 4.65",
+      "source": "metatft:META Spencer/cluster=426025/patch=18.6",
+      "sample_n": 24725,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Elderwood, DA_18_Lillia",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Xayah",
+        "DA_18_Ornn",
+        "DA_18_Ornn",
+        "DA_18_Diana",
+        "DA_18_Alistar",
+        "DA_18_Hecarim",
+        "DA_18_Alistar",
+        "DA_18_Aphelios",
+        "DA_Nidalee18_AP",
+        "DA_18_Lillia"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_ProtectorsVow",
+        "DA_WarmogsArmor",
+        "DA_18_EmblemVanguard",
+        "DA_18_EmblemFae",
+        "DA_InfinityEdge",
+        "DA_KrakensFury"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Vanguard": 1
+      },
+      "avg_placement": 4.7385,
+      "top4_rate": 0.4404,
+      "win_rate": 0.1059,
+      "play_rate": 0.0075,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=7,549 trận). Avg: 4.74",
+      "source": "metatft:META Spencer/cluster=426026/patch=18.6",
+      "sample_n": 7549,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Vanguard, DA_18_Ahri",
+      "tier": "A",
+      "core_units": [
+        "DA_18_Elise",
+        "DA_Sentinel18",
+        "DA_18_Cassiopeia",
+        "DA_18_Diana",
+        "DA_Fiddlesticks18",
+        "DA_Taric18",
+        "DA_18_Morgana",
+        "DA_18_Ahri",
+        "DA_Gromp18_AP",
+        "DA_Krug18",
+        "DA_Cinderling18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_JeweledGauntlet",
+        "DA_NashorsTooth",
+        "DA_SpearOfShojin",
+        "DA_RabadonsDeathcap",
+        "DA_AdaptiveHelm",
+        "DA_Morellonomicon"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Coven": 1,
+        "DA_18_Invoker": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Vanguard": 2,
+        "DA_FloraFatalis18": 1
+      },
+      "avg_placement": 4.3352,
+      "top4_rate": 0.5412,
+      "win_rate": 0.1382,
+      "play_rate": 0.0251,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=25,059 trận). Avg: 4.34",
+      "source": "metatft:META Spencer/cluster=426027/patch=18.6",
+      "sample_n": 25059,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Executioner, DA_18_Malphite",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Soraka",
+        "DA_Fiddlesticks18",
+        "DA_18_Azir",
+        "DA_18_Yorick",
+        "DA_18_Malphite",
+        "DA_18_Zyra",
+        "DA_Amumu18",
+        "DA_18_Alune",
+        "DA_18_Kennen"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Crownguard",
+        "DA_GargoyleStoneplate",
+        "DA_WarmogsArmor",
+        "DA_18_EmblemExecutioner",
+        "DA_SpearOfShojin",
+        "DA_VoidStaff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Executioner": 2,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Summoner": 2,
+        "DA_FloraFatalis18": 2,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.5691,
+      "top4_rate": 0.4827,
+      "win_rate": 0.1195,
+      "play_rate": 0.0314,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=31,356 trận). Avg: 4.57",
+      "source": "metatft:META Spencer/cluster=426028/patch=18.6",
+      "sample_n": 31356,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Adaptor, DA_18_MasterYi_AD",
+      "tier": "A",
+      "core_units": [
+        "DA_18_Yorick",
+        "DA_Krug18",
+        "DA_KogMaw18_AD",
+        "DA_18_MasterYi_AD",
+        "DA_Vi18",
+        "DA_18_GnarSmall",
+        "DA_18_Rengar",
+        "DA_18_Sett",
+        "DA_Nidalee18_AP"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemBrawler",
+        "DA_EdgeOfNight",
+        "DA_GuinsoosRageblade",
+        "DA_GiantSlayer",
+        "DA_RedBuff",
+        "DA_SpearOfShojin"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blossom": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Adaptor": 2,
+        "DA_Primal18": 1,
+        "DA_18_Rival": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.1809,
+      "top4_rate": 0.5798,
+      "win_rate": 0.1505,
+      "play_rate": 0.0181,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=18,117 trận). Avg: 4.18",
+      "source": "metatft:META Spencer/cluster=426029/patch=18.6",
+      "sample_n": 18117,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_Juggernaut18, DA_Amumu18",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Alistar",
+        "DA_18_Ivern",
+        "DA_18_Ezreal",
+        "DA_Amumu18",
+        "DA_18_GnarSmall",
+        "DA_Draven18",
+        "DA_18_Maokai",
+        "DA_18_Kennen",
+        "DA_Taric18",
+        "DA_Krug18",
+        "DA_Murkwolf18",
+        "DA_18_Sentry",
+        "DA_Gromp18_AP"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_InfinityEdge",
+        "DA_LastWhisper",
+        "DA_StrikersFlail",
+        "DA_Deathblade",
+        "DA_GuinsoosRageblade",
+        "DA_KrakensFury"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Executioner": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.4085,
+      "top4_rate": 0.5229,
+      "win_rate": 0.1323,
+      "play_rate": 0.1473,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=147,302 trận). Avg: 4.41",
+      "source": "metatft:META Spencer/cluster=426030/patch=18.6",
+      "sample_n": 147302,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Elderwood, DA_18_Kayle",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Xayah",
+        "DA_18_Leona",
+        "DA_18_Ornn",
+        "DA_18_LeBlanc",
+        "DA_18_Rakan",
+        "DA_18_Kayle",
+        "DA_18_Sejuani",
+        "DA_18_Hecarim"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemFae",
+        "DA_GuinsoosRageblade",
+        "DA_RabadonsDeathcap",
+        "DA_JeweledGauntlet",
+        "DA_RedBuff",
+        "DA_HextechGunblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Vanguard": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.8025,
+      "top4_rate": 0.4244,
+      "win_rate": 0.1008,
+      "play_rate": 0.0194,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=19,450 trận). Avg: 4.80",
+      "source": "metatft:META Spencer/cluster=426031/patch=18.6",
+      "sample_n": 19450,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_Juggernaut18, DA_18_Zyra, DA_18_Sejuani",
+      "tier": "B",
+      "core_units": [
+        "DA_Vi18",
+        "DA_18_Yorick",
+        "DA_18_Rakan",
+        "DA_18_Sivir",
+        "DA_18_Zyra",
+        "DA_18_Sejuani",
+        "DA_Scuttlecrab18",
+        "DA_Amumu18",
+        "DA_18_Ivern"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_ArchangelsStaff",
+        "DA_HextechGunblade",
+        "DA_BlueBuff",
+        "DA_SpearOfShojin",
+        "DA_VoidStaff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_Primal18": 1,
+        "DA_18_Summoner": 1,
+        "DA_Juggernaut18": 3
+      },
+      "avg_placement": 4.6204,
+      "top4_rate": 0.4699,
+      "win_rate": 0.1154,
+      "play_rate": 0.0117,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=11,682 trận). Avg: 4.62",
+      "source": "metatft:META Spencer/cluster=426032/patch=18.6",
+      "sample_n": 11682,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Vanguard, DA_18_Hecarim",
+      "tier": "A",
+      "core_units": [
+        "DA_18_Rengar",
+        "DA_CrimsonRaptor18",
+        "DA_18_Diana",
+        "DA_18_Hecarim",
+        "DA_18_Aphelios",
+        "DA_Sentinel18",
+        "DA_Brambleback18",
+        "DA_18_Zyra",
+        "DA_Taric18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GuinsoosRageblade",
+        "DA_HextechGunblade",
+        "DA_TitansResolve",
+        "DA_KrakensFury",
+        "DA_ProtectorsVow",
+        "DA_SteadfastHeart"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Lunar": 1,
+        "DA_18_Rapidfire": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Rival": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Vanguard": 2
+      },
+      "avg_placement": 4.3699,
+      "top4_rate": 0.5325,
+      "win_rate": 0.1354,
+      "play_rate": 0.0124,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=12,400 trận). Avg: 4.37",
+      "source": "metatft:META Spencer/cluster=426033/patch=18.6",
+      "sample_n": 12400,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Executioner, DA_18_Azir",
+      "tier": "C",
+      "core_units": [
+        "DA_18_RekSai",
+        "DA_18_Yunara",
+        "DA_18_Yorick",
+        "DA_18_KhaZix",
+        "DA_18_Azir",
+        "DA_Vi18",
+        "DA_18_Sett",
+        "DA_18_Zyra"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GuinsoosRageblade",
+        "DA_HextechGunblade",
+        "DA_RabadonsDeathcap",
+        "DA_VoidStaff",
+        "DA_JeweledGauntlet"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 1,
+        "DA_18_Blossom": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Rival": 1,
+        "DA_18_Executioner": 2,
+        "DA_18_Summoner": 2,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 5.0428,
+      "top4_rate": 0.3643,
+      "win_rate": 0.0816,
+      "play_rate": 0.0016,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=1,634 trận). Avg: 5.04",
+      "source": "metatft:META Spencer/cluster=426034/patch=18.6",
+      "sample_n": 1634,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Blossom, DA_18_Yunara",
+      "tier": "A",
+      "core_units": [
+        "DA_Karma18",
+        "DA_18_Yunara",
+        "DA_18_Yorick",
+        "DA_18_Sejuani",
+        "DA_18_Leona",
+        "DA_18_Kayle",
+        "DA_18_LeBlanc",
+        "DA_18_Azir"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_BlueBuff",
+        "DA_JeweledGauntlet",
+        "DA_RabadonsDeathcap",
+        "DA_18_EmblemExecutioner",
+        "DA_Crownguard",
+        "DA_GargoyleStoneplate"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blossom": 1,
+        "DA_18_Executioner": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Summoner": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.3967,
+      "top4_rate": 0.5258,
+      "win_rate": 0.1333,
+      "play_rate": 0.0713,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=71,318 trận). Avg: 4.40",
+      "source": "metatft:META Spencer/cluster=426035/patch=18.6",
+      "sample_n": 71318,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Elderwood, DA_18_Ezreal, DA_18_Alistar",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Hecarim",
+        "DA_18_Alistar",
+        "DA_18_Ezreal",
+        "DA_Draven18",
+        "DA_18_Kennen",
+        "DA_18_Maokai",
+        "DA_18_Kennen",
+        "DA_18_Ivern",
+        "DA_18_GnarSmall",
+        "DA_Amumu18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Deathblade",
+        "DA_InfinityEdge",
+        "DA_SpearOfShojin",
+        "DA_BlueBuff",
+        "DA_StrikersFlail",
+        "DA_GiantSlayer"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Executioner": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.5045,
+      "top4_rate": 0.4989,
+      "win_rate": 0.1246,
+      "play_rate": 0.029,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=28,977 trận). Avg: 4.50",
+      "source": "metatft:META Spencer/cluster=426036/patch=18.6",
+      "sample_n": 28977,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Slayer, DA_Brambleback18",
+      "tier": "C",
+      "core_units": [
+        "DA_Brambleback18",
+        "DA_CrimsonRaptor18",
+        "DA_18_Ivern",
+        "DA_Draven18",
+        "DA_18_Ashe",
+        "DA_Taric18",
+        "DA_Sentinel18",
+        "DA_18_Kennen",
+        "DA_18_Maokai"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemSlayer",
+        "DA_GuinsoosRageblade",
+        "DA_TitansResolve",
+        "DA_HandOfJustice",
+        "DA_Quicksilver",
+        "DA_Deathblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_Riftbeast18": 1,
+        "DA_18_Vanguard": 1
+      },
+      "avg_placement": 4.679,
+      "top4_rate": 0.4552,
+      "win_rate": 0.1107,
+      "play_rate": 0.0015,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=1,536 trận). Avg: 4.68",
+      "source": "metatft:META Spencer/cluster=426037/patch=18.6",
+      "sample_n": 1536,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Blossom, DA_18_Ahri",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Yorick",
+        "DA_18_Yunara",
+        "DA_18_MasterYi_AD",
+        "DA_18_Sett",
+        "DA_Karma18",
+        "DA_18_Maokai",
+        "DA_18_Ahri",
+        "DA_18_GnarSmall",
+        "DA_18_Ashe",
+        "DA_CrimsonRaptor18",
+        "DA_Cinderling18",
+        "DA_Scuttlecrab18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage",
+        "DA_WarmogsArmor",
+        "DA_18_EmblemJuggernaut",
+        "DA_LastWhisper",
+        "DA_RedBuff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blossom": 3,
+        "DA_18_Brawler": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.4901,
+      "top4_rate": 0.5025,
+      "win_rate": 0.1258,
+      "play_rate": 0.0121,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=12,084 trận). Avg: 4.49",
+      "source": "metatft:META Spencer/cluster=426038/patch=18.6",
+      "sample_n": 12084,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_Juggernaut18, DA_18_Caitlyn",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Sejuani",
+        "DA_18_Caitlyn",
+        "DA_Scuttlecrab18",
+        "DA_Vi18",
+        "DA_18_Rakan",
+        "DA_18_Sivir",
+        "DA_18_Tristana",
+        "DA_18_Ashe"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GuinsoosRageblade",
+        "DA_HextechGunblade",
+        "DA_KrakensFury",
+        "DA_InfinityEdge",
+        "DA_LastWhisper",
+        "DA_RedBuff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Fae": 1,
+        "DA_18_Hunter": 4,
+        "DA_Primal18": 1,
+        "DA_Juggernaut18": 2
+      },
+      "avg_placement": 4.5958,
+      "top4_rate": 0.4761,
+      "win_rate": 0.1173,
+      "play_rate": 0.0089,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=8,867 trận). Avg: 4.60",
+      "source": "metatft:META Spencer/cluster=426039/patch=18.6",
+      "sample_n": 8867,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_Juggernaut18, DA_18_Sivir",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Sivir",
+        "DA_18_Ivern",
+        "DA_Vi18",
+        "DA_Amumu18",
+        "DA_18_Maokai",
+        "DA_18_Rakan",
+        "DA_18_Kennen",
+        "DA_Taric18",
+        "DA_18_Ashe",
+        "DA_18_Maokai",
+        "DA_18_Maokai",
+        "DA_18_Maokai",
+        "DA_18_Maokai",
+        "DA_18_Maokai",
+        "DA_18_Maokai"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_LastWhisper",
+        "DA_RedBuff",
+        "DA_SpearOfShojin",
+        "DA_InfinityEdge",
+        "DA_StrikersFlail",
+        "DA_18_EmblemFae"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Hunter": 1,
+        "DA_18_Inferno": 1,
+        "DA_Primal18": 1,
+        "DA_18_Vanguard": 1,
+        "DA_Juggernaut18": 2
+      },
+      "avg_placement": 4.6293,
+      "top4_rate": 0.4677,
+      "win_rate": 0.1147,
+      "play_rate": 0.0306,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=30,625 trận). Avg: 4.63",
+      "source": "metatft:META Spencer/cluster=426040/patch=18.6",
+      "sample_n": 30625,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Invoker, DA_Nidalee18_AP",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Rakan",
+        "DA_Vi18",
+        "DA_KogMaw18_AD",
+        "DA_18_Diana",
+        "DA_Taric18",
+        "DA_18_Morgana",
+        "DA_Nidalee18_AP",
+        "DA_Sentinel18",
+        "DA_Scuttlecrab18",
+        "DA_Krug18",
+        "DA_Gromp18_AP"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Bloodthirster",
+        "DA_EdgeOfNight",
+        "DA_SteraksGage",
+        "DA_18_EmblemHunter",
+        "DA_GuinsoosRageblade",
+        "DA_HextechGunblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Adaptor": 1,
+        "DA_18_Invoker": 2,
+        "DA_Primal18": 1,
+        "DA_18_Vanguard": 2,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.7557,
+      "top4_rate": 0.4361,
+      "win_rate": 0.1045,
+      "play_rate": 0.009,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=8,988 trận). Avg: 4.76",
+      "source": "metatft:META Spencer/cluster=426041/patch=18.6",
+      "sample_n": 8988,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Fae, DA_18_Rengar",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Kobuko",
+        "DA_18_Rammus",
+        "DA_18_Rengar",
+        "DA_18_Rakan",
+        "DA_18_Tristana",
+        "DA_Vi18",
+        "DA_18_Lillia",
+        "DA_18_Sivir"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemFae",
+        "DA_18_EmblemHunter",
+        "DA_18_EmblemSprykin",
+        "DA_Quicksilver",
+        "DA_SteraksGage",
+        "DA_GuinsoosRageblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Fae": 2,
+        "DA_18_Hunter": 1,
+        "DA_Primal18": 1,
+        "DA_18_Rival": 1,
+        "DA_18_Sprykin": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.8361,
+      "top4_rate": 0.416,
+      "win_rate": 0.0981,
+      "play_rate": 0.0109,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=10,877 trận). Avg: 4.84",
+      "source": "metatft:META Spencer/cluster=426042/patch=18.6",
+      "sample_n": 10877,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_Juggernaut18, DA_18_Azir",
+      "tier": "C",
+      "core_units": [
+        "DA_Vi18",
+        "DA_Fiddlesticks18",
+        "DA_18_Soraka",
+        "DA_18_Zyra",
+        "DA_18_Yorick",
+        "DA_18_Azir",
+        "DA_Amumu18",
+        "DA_18_Kennen",
+        "DA_18_Maokai",
+        "DA_Gromp18_AP",
+        "DA_Scuttlecrab18",
+        "DA_18_Sentry"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_ArchangelsStaff",
+        "DA_HextechGunblade",
+        "DA_18_EmblemExecutioner",
+        "DA_SpearOfShojin",
+        "DA_VoidStaff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Inferno": 1,
+        "DA_18_Executioner": 3,
+        "DA_18_Summoner": 2,
+        "DA_FloraFatalis18": 2,
+        "DA_Juggernaut18": 2
+      },
+      "avg_placement": 5.2696,
+      "top4_rate": 0.3076,
+      "win_rate": 0.0634,
+      "play_rate": 0.0018,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=1,795 trận). Avg: 5.27",
+      "source": "metatft:META Spencer/cluster=426043/patch=18.6",
+      "sample_n": 1795,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Sprykin, DA_18_Veigar",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Veigar",
+        "DA_18_RekSai",
+        "DA_18_Kobuko",
+        "DA_18_Rammus",
+        "DA_18_Teemo",
+        "DA_18_Tristana",
+        "DA_Fiddlesticks18",
+        "DA_18_Sett",
+        "DA_18_Ahri"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemFloraFatalisAugment",
+        "DA_GiantSlayer",
+        "DA_JeweledGauntlet",
+        "DA_BlueBuff",
+        "DA_RabadonsDeathcap",
+        "DA_18_EmblemInvoker"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Defender": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Sprykin": 2,
+        "DA_FloraFatalis18": 2
+      },
+      "avg_placement": 5.0319,
+      "top4_rate": 0.367,
+      "win_rate": 0.0824,
+      "play_rate": 0.0044,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=4,421 trận). Avg: 5.03",
+      "source": "metatft:META Spencer/cluster=426044/patch=18.6",
+      "sample_n": 4421,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_Juggernaut18, DA_Nidalee18_AP",
+      "tier": "B",
+      "core_units": [
+        "DA_Scuttlecrab18",
+        "DA_18_Rakan",
+        "DA_18_Yorick",
+        "DA_Vi18",
+        "DA_Nidalee18_AP",
+        "DA_18_Ivern",
+        "DA_18_Zyra",
+        "DA_18_Maokai",
+        "DA_18_Sejuani"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_Bloodthirster",
+        "DA_EdgeOfNight",
+        "DA_SteraksGage",
+        "DA_BlueBuff",
+        "DA_Deathblade",
+        "DA_InfinityEdge"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_Primal18": 1,
+        "DA_18_Summoner": 1,
+        "DA_Juggernaut18": 3
+      },
+      "avg_placement": 4.5832,
+      "top4_rate": 0.4792,
+      "win_rate": 0.1183,
+      "play_rate": 0.0197,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=19,697 trận). Avg: 4.58",
+      "source": "metatft:META Spencer/cluster=426045/patch=18.6",
+      "sample_n": 19697,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Blossom, DA_18_Sett",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Yorick",
+        "DA_Vi18",
+        "DA_18_Ivern",
+        "DA_18_Sett",
+        "DA_18_Maokai",
+        "DA_Amumu18",
+        "DA_18_Sivir",
+        "DA_18_GnarSmall",
+        "DA_18_Ashe",
+        "DA_Scuttlecrab18",
+        "DA_Cinderling18",
+        "DA_Gromp18_AP"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemVanguard",
+        "DA_GargoyleStoneplate",
+        "DA_WarmogsArmor",
+        "DA_InfinityEdge",
+        "DA_LastWhisper",
+        "DA_RedBuff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blossom": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Hunter": 1,
+        "DA_Primal18": 1,
+        "DA_Juggernaut18": 2
+      },
+      "avg_placement": 4.7763,
+      "top4_rate": 0.4309,
+      "win_rate": 0.1029,
+      "play_rate": 0.0039,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=3,925 trận). Avg: 4.78",
+      "source": "metatft:META Spencer/cluster=426046/patch=18.6",
+      "sample_n": 3925,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Sprykin, DA_18_Tristana",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Rammus",
+        "DA_18_Veigar",
+        "DA_18_Tristana",
+        "DA_18_Teemo",
+        "DA_18_Kobuko",
+        "DA_18_Ivern",
+        "DA_Fiddlesticks18",
+        "DA_18_GnarSmall",
+        "DA_18_Ashe",
+        "DA_18_Maokai"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage",
+        "DA_18_EmblemSprykin",
+        "DA_GuinsoosRageblade",
+        "DA_InfinityEdge",
+        "DA_SunfireCape"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 1,
+        "DA_18_Defender": 1,
+        "DA_18_Hunter": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Sprykin": 3,
+        "DA_FloraFatalis18": 1
+      },
+      "avg_placement": 5.2399,
+      "top4_rate": 0.315,
+      "win_rate": 0.0658,
+      "play_rate": 0.0016,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=1,634 trận). Avg: 5.24",
+      "source": "metatft:META Spencer/cluster=426047/patch=18.6",
+      "sample_n": 1634,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Fae, DA_18_Tristana",
+      "tier": "B",
+      "core_units": [
+        "DA_18_Tristana",
+        "DA_18_Rakan",
+        "DA_Vi18",
+        "DA_18_Sivir",
+        "DA_18_Rammus",
+        "DA_18_GnarSmall",
+        "DA_18_Lillia",
+        "DA_18_Xayah",
+        "DA_Taric18",
+        "DA_Brambleback18",
+        "DA_Scuttlecrab18",
+        "DA_Cinderling18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemFae",
+        "DA_LastWhisper",
+        "DA_RedBuff",
+        "DA_GiantSlayer",
+        "DA_GuinsoosRageblade",
+        "DA_HextechGunblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Fae": 2,
+        "DA_18_Hunter": 1,
+        "DA_Primal18": 1,
+        "DA_18_Sprykin": 1,
+        "DA_18_Vanguard": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 4.5617,
+      "top4_rate": 0.4846,
+      "win_rate": 0.1201,
+      "play_rate": 0.0199,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=19,864 trận). Avg: 4.56",
+      "source": "metatft:META Spencer/cluster=426048/patch=18.6",
+      "sample_n": 19864,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Blackthorn, DA_18_Veigar",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Veigar",
+        "DA_18_RekSai",
+        "DA_18_Azir",
+        "DA_18_Warwick",
+        "DA_18_Rammus",
+        "DA_Fiddlesticks18",
+        "DA_18_Kobuko",
+        "DA_18_Malphite"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemFloraFatalisAugment",
+        "DA_BlueBuff",
+        "DA_JeweledGauntlet",
+        "DA_Morellonomicon",
+        "DA_SpearOfShojin",
+        "DA_VoidStaff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 3,
+        "DA_18_Brawler": 1,
+        "DA_18_Defender": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Sprykin": 1,
+        "DA_FloraFatalis18": 1
+      },
+      "avg_placement": 4.928,
+      "top4_rate": 0.393,
+      "win_rate": 0.0908,
+      "play_rate": 0.0013,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=1,250 trận). Avg: 4.93",
+      "source": "metatft:META Spencer/cluster=426049/patch=18.6",
+      "sample_n": 1250,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Executioner, DA_18_Soraka",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Alistar",
+        "DA_18_GnarSmall",
+        "DA_18_Ezreal",
+        "DA_Amumu18",
+        "DA_18_Ivern",
+        "DA_18_Kennen",
+        "DA_Taric18",
+        "DA_18_Soraka",
+        "DA_18_Maokai"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_RabadonsDeathcap",
+        "DA_SpearOfShojin",
+        "DA_ArchangelsStaff",
+        "DA_StrikersFlail",
+        "DA_NashorsTooth",
+        "DA_GiantSlayer"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Executioner": 2,
+        "DA_FloraFatalis18": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 5.1698,
+      "top4_rate": 0.3325,
+      "win_rate": 0.0714,
+      "play_rate": 0.0038,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=3,829 trận). Avg: 5.17",
+      "source": "metatft:META Spencer/cluster=426050/patch=18.6",
+      "sample_n": 3829,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_Riftbeast18, DA_Gromp18_AP",
+      "tier": "C",
+      "core_units": [
+        "DA_Gromp18_AP",
+        "DA_Murkwolf18",
+        "DA_Cinderling18",
+        "DA_18_Sentry",
+        "DA_Scuttlecrab18",
+        "DA_Krug18",
+        "DA_Brambleback18",
+        "DA_18_ElderDragon",
+        "DA_Taric18",
+        "DA_Sentinel18",
+        "DA_18_GnarSmall",
+        "DA_Murkwolf18",
+        "DA_Scuttlecrab18",
+        "DA_CrimsonRaptor18",
+        "DA_Cinderling18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_BlueBuff",
+        "DA_JeweledGauntlet",
+        "DA_RabadonsDeathcap",
+        "DA_VoidStaff",
+        "DA_GargoyleStoneplate",
+        "DA_SunfireCape"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Brawler": 1,
+        "DA_18_Invoker": 1,
+        "DA_Riftbeast18": 4,
+        "DA_18_Slayer": 1,
+        "DA_18_Vanguard": 1
+      },
+      "avg_placement": 5.5042,
+      "top4_rate": 0.249,
+      "win_rate": 0.0447,
+      "play_rate": 0.0028,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=2,824 trận). Avg: 5.50",
+      "source": "metatft:META Spencer/cluster=426051/patch=18.6",
+      "sample_n": 2824,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Spellweaver, DA_18_Ahri",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Shen",
+        "DA_18_Leona",
+        "DA_18_Ornn",
+        "DA_18_Rammus",
+        "DA_18_Lillia",
+        "DA_18_Cassiopeia",
+        "DA_Fiddlesticks18",
+        "DA_18_Ahri",
+        "DA_18_Alune"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_BlueBuff",
+        "DA_JeweledGauntlet",
+        "DA_StrikersFlail",
+        "DA_18_EmblemFloraFatalisAugment",
+        "DA_SpearOfShojin",
+        "DA_NashorsTooth"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 3,
+        "DA_18_Spellweaver": 2,
+        "DA_FloraFatalis18": 1
+      },
+      "avg_placement": 5.1445,
+      "top4_rate": 0.3389,
+      "win_rate": 0.0734,
+      "play_rate": 0.0049,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=4,926 trận). Avg: 5.14",
+      "source": "metatft:META Spencer/cluster=426052/patch=18.6",
+      "sample_n": 4926,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Lunar, DA_18_Aphelios, DA_18_Vanguard",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Hecarim",
+        "DA_18_Diana",
+        "DA_Sentinel18",
+        "DA_CrimsonRaptor18",
+        "DA_18_Aphelios",
+        "DA_18_Zyra",
+        "DA_Brambleback18",
+        "DA_Taric18",
+        "DA_18_Alune"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_InfinityEdge",
+        "DA_KrakensFury",
+        "DA_LastWhisper",
+        "DA_Deathblade",
+        "DA_GuinsoosRageblade",
+        "DA_RedBuff"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Lunar": 2,
+        "DA_18_Rapidfire": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Vanguard": 2
+      },
+      "avg_placement": 4.9321,
+      "top4_rate": 0.392,
+      "win_rate": 0.0904,
+      "play_rate": 0.0061,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=6,068 trận). Avg: 4.93",
+      "source": "metatft:META Spencer/cluster=426053/patch=18.6",
+      "sample_n": 6068,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Coven, DA_18_Elise",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Camille",
+        "DA_18_Caitlyn",
+        "DA_18_Elise",
+        "DA_18_Diana",
+        "DA_18_Cassiopeia",
+        "DA_Sentinel18",
+        "DA_Lux18_Base",
+        "DA_18_Morgana",
+        "DA_18_Kennen",
+        "DA_Lux18_Base",
+        "DA_18_Kennen",
+        "DA_18_GnarSmall"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GargoyleStoneplate",
+        "DA_GuinsoosRageblade",
+        "DA_TitansResolve",
+        "DA_ArchangelsStaff",
+        "DA_HextechGunblade",
+        "DA_SpearOfShojin"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Coven": 4,
+        "DA_18_Invoker": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Vanguard": 1
+      },
+      "avg_placement": 5.7967,
+      "top4_rate": 0.1758,
+      "win_rate": 0.0213,
+      "play_rate": 0.0289,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=28,885 trận). Avg: 5.80",
+      "source": "metatft:META Spencer/cluster=426054/patch=18.6",
+      "sample_n": 28885,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Inferno, DA_Amumu18",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Diana",
+        "DA_Vi18",
+        "DA_18_Varus",
+        "DA_Nidalee18_AP",
+        "DA_KogMaw18_AD",
+        "DA_Amumu18",
+        "DA_Sentinel18",
+        "DA_18_Aphelios"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemInferno",
+        "DA_LastWhisper",
+        "DA_SpearOfShojin",
+        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage",
+        "DA_SunfireCape"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Adaptor": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Invoker": 1,
+        "DA_18_Lunar": 1,
+        "DA_Primal18": 1,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Vanguard": 1,
+        "DA_Juggernaut18": 1
+      },
+      "avg_placement": 5.6381,
+      "top4_rate": 0.2155,
+      "win_rate": 0.034,
+      "play_rate": 0.002,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=1,959 trận). Avg: 5.64",
+      "source": "metatft:META Spencer/cluster=426055/patch=18.6",
+      "sample_n": 1959,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Blackthorn, DA_18_Azir",
+      "tier": "C",
+      "core_units": [
+        "DA_18_RekSai",
+        "DA_18_Azir",
+        "DA_18_Warwick",
+        "DA_18_KhaZix",
+        "DA_18_Malphite",
+        "DA_18_Zyra",
+        "DA_18_Soraka",
+        "DA_18_Yorick",
+        "DA_Karma18",
+        "DA_Cinderling18",
+        "DA_Murkwolf18",
+        "DA_Scuttlecrab18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GargoyleStoneplate",
+        "DA_SpiritVisage",
+        "DA_WarmogsArmor",
+        "DA_SunfireCape",
+        "DA_Crownguard",
+        "DA_GuinsoosRageblade"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Blackthorn": 2,
+        "DA_18_Rival": 1,
+        "DA_18_Executioner": 2,
+        "DA_18_Summoner": 2,
+        "DA_FloraFatalis18": 1
+      },
+      "avg_placement": 5.4921,
+      "top4_rate": 0.252,
+      "win_rate": 0.0456,
+      "play_rate": 0.0016,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=1,642 trận). Avg: 5.49",
+      "source": "metatft:META Spencer/cluster=426056/patch=18.6",
+      "sample_n": 1642,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Executioner, DA_18_KhaZix",
+      "tier": "C",
+      "core_units": [
+        "DA_Fiddlesticks18",
+        "DA_18_KhaZix",
+        "DA_18_Diana",
+        "DA_18_Hecarim",
+        "DA_18_Ornn",
+        "DA_18_Aphelios",
+        "DA_18_Ezreal",
+        "DA_18_Soraka"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_EdgeOfNight",
+        "DA_HandOfJustice",
+        "DA_JeweledGauntlet",
+        "DA_RabadonsDeathcap",
+        "DA_18_EmblemLunar",
+        "DA_NashorsTooth"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Rival": 1,
+        "DA_18_Executioner": 2,
+        "DA_18_Slayer": 1,
+        "DA_18_Vanguard": 1,
+        "DA_FloraFatalis18": 2
+      },
+      "avg_placement": 6.4067,
+      "top4_rate": 0.0233,
+      "win_rate": 0.0,
+      "play_rate": 0.0006,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=600 trận). Avg: 6.41",
+      "source": "metatft:META Spencer/cluster=426057/patch=18.6",
+      "sample_n": 600,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Fae, DA_18_Xayah",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Rakan",
+        "DA_18_Ornn",
+        "DA_18_Xayah",
+        "DA_18_Varus",
+        "DA_18_Kayle",
+        "DA_18_Lillia",
+        "DA_18_Hecarim",
+        "DA_18_Tristana",
+        "DA_Gromp18_AP",
+        "DA_CrimsonRaptor18",
+        "DA_Brambleback18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_GuinsoosRageblade",
+        "DA_HextechGunblade",
+        "DA_KrakensFury",
+        "DA_InfinityEdge",
+        "DA_LastWhisper",
+        "DA_StrikersFlail"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Defender": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Fae": 2,
+        "DA_18_Rapidfire": 2,
+        "DA_18_Vanguard": 1
+      },
+      "avg_placement": 5.6528,
+      "top4_rate": 0.2118,
+      "win_rate": 0.0328,
+      "play_rate": 0.0036,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=3,592 trận). Avg: 5.65",
+      "source": "metatft:META Spencer/cluster=426058/patch=18.6",
+      "sample_n": 3592,
+      "archetype": ""
+    },
+    {
+      "name": "MetaTFT: DA_18_Vanguard, DA_18_Elise",
+      "tier": "C",
+      "core_units": [
+        "DA_18_Rakan",
+        "DA_18_Elise",
+        "DA_18_Hecarim",
+        "DA_18_Diana",
+        "DA_Brambleback18",
+        "DA_18_Alune",
+        "DA_Sentinel18",
+        "DA_Taric18",
+        "DA_18_Aphelios",
+        "DA_18_Sentry",
+        "DA_CrimsonRaptor18",
+        "DA_Brambleback18"
+      ],
+      "flex_units": [],
+      "core_items": [
+        "DA_18_EmblemSlayer",
+        "DA_GuinsoosRageblade",
+        "DA_TitansResolve",
+        "DA_GargoyleStoneplate",
+        "DA_ArchangelsStaff",
+        "DA_18_EmblemFae"
+      ],
+      "carry_items": {},
+      "unit_stars": {},
+      "avg_last_round": 0.0,
+      "best_augments": [],
+      "traits": {
+        "DA_18_Lunar": 2,
+        "DA_18_Slayer": 1,
+        "DA_18_Vanguard": 3
+      },
+      "avg_placement": 6.5797,
+      "top4_rate": 0.0,
+      "win_rate": 0.0,
+      "play_rate": 0.0032,
+      "level_timing": {
+        "8": 4
+      },
+      "early_game": [],
+      "positioning_notes": "Cụm thống kê K-means MetaTFT (n=3,205 trận). Avg: 6.58",
+      "source": "metatft:META Spencer/cluster=426059/patch=18.6",
+      "sample_n": 3205,
+      "archetype": ""
+    }
+  ]
+}

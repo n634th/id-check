@@ -1,0 +1,67 @@
+[
+  {
+    "ability": {
+      "desc": "Gain @AttackSpeed@ Attack Speed for the next @NumAttacks@ attacks. These attacks are replaced with feathers that deal @PhysicalDamageCalc1@ %i:scaleAD% physical damage and reduce Armor by @GenericCalc1@ %i:scaleAP%.",
+      "icon": "None",
+      "name": "Deadly Plumage",
+      "variables": []
+    },
+    "apiName": "DA_18_Xayah",
+    "characterName": "DA_18_Xayah",
+    "cost": 1,
+    "icon": "assets/characters/tft18_xayah/skins/base/images/tft18_xayah_splash_centered_8.tex",
+    "name": "Xayah",
+    "role": null,
+    "squareIcon": "assets/characters/tft18_xayah/skins/base/images/tft18_xayah_splash_tile_8.tex",
+    "stats": {
+      "armor": 25.0,
+      "attackSpeed": 0.699999988079071,
+      "critChance": 0.25,
+      "critMultiplier": 1.399999976158142,
+      "damage": 45.0,
+      "hp": 450.0,
+      "initialMana": 0,
+      "magicResist": 25.0,
+      "mana": 50.0,
+      "range": 4.0
+    },
+    "tileIcon": "assets/characters/tft18_xayah/tft18_xayah_square.tex",
+    "traits": [
+      "Elderwood",
+      "Fae",
+      "Rapidfire"
+    ]
+  },
+  {
+    "ability": {
+      "desc": "<Bright>Passive:</Bright> Every third attack is replaced with a Headshot that deals @PhysicalDamageCalc1@ %i:scaleAD%%i:scaleAP% physical damage.",
+      "icon": "None",
+      "name": "Headshot",
+      "variables": []
+    },
+    "apiName": "DA_18_Caitlyn",
+    "characterName": "DA_18_Caitlyn",
+    "cost": 2,
+    "icon": "assets/characters/tft18_caitlyn/skins/base/images/tft18_caitlyn_splash_centered_30.tex",
+    "name": "Caitlyn",
+    "role": null,
+    "squareIcon": "assets/characters/tft18_caitlyn/skins/base/images/tft18_caitlyn_splash_tile_30.tex",
+    "stats": {
+      "armor": 30.0,
+      "attackSpeed": 0.699999988079071,
+      "critChance": 0.25,
+      "critMultiplier": 1.399999976158142,
+      "damage": 50.0,
+      "hp": 550.0,
+      "initialMana": 0,
+      "magicResist": 30.0,
+      "mana": 3.0,
+      "range": 4.0
+    },
+    "tileIcon": "assets/characters/tft18_caitlyn/tft18_caitlyn_square.tex",
+    "traits": [
+      "Coven",
+      "Hunter"
+    ]
+  }
+]
