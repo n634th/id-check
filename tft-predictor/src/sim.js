@@ -46,13 +46,18 @@ export function buffSum(F, u, stat) {
 const statusActive = (st, F) => st && st.until > F.t;
 
 export function countTargeters(F, u) {
-  let n = 0;
-  for (const o of F.units) if (o.alive && o.team !== u.team && o.target === u) n++;
-  return n;
+  // cached until any unit changes target (targetVersion) or the unit list grows
+  if (F.tcVersion !== F.targetVersion || !F.tc || F.tc.length !== F.units.length) {
+    F.tc = new Int16Array(F.units.length);
+    for (const o of F.units) if (o.alive && o.target) F.tc[o.target.uid]++;
+    F.tcVersion = F.targetVersion;
+  }
+  return F.tc[u.uid];
 }
 
 function auraFrom(F, u, key) {
   // Strongest aura of `key` from an enemy holding it within its radius of u.
+  if (!F.auras) return 0;
   let best = 0;
   for (const o of F.units) {
     if (!o.alive || o.team === u.team || !o.flags[key]) continue;
@@ -149,11 +154,13 @@ export function createFight(set, boardA, boardB, seed = 1, opts = {}) {
     traits: [A.traits, B.traits],
     occ: new Int16Array(N_HEX).fill(-1),
     scheduled: [],
+    targetVersion: 0,
     record: !!opts.record,
     expected: !!opts.expected,
     frames: [],
     events: [],
   };
+  F.auras = F.units.some((u) => u.flags.auraShred || u.flags.auraSunder);
   F.units.forEach((u, i) => {
     u.uid = i;
     initRuntime(F, u);
@@ -238,14 +245,20 @@ export function dealDamage(F, src, tgt, raw, type, kind, hits = 1) {
   const { pre, post, crit } = mitigate(F, src, tgt, raw, type, kind);
   // shields absorb first
   let rest = post;
-  for (const s of tgt.shields) {
-    if (s.until <= F.t || s.val <= 0 || rest <= 0) continue;
-    const take = Math.min(s.val, rest);
-    s.val -= take;
-    rest -= take;
-    if (s.val <= 0 && s.onEnd) shieldEnded(F, tgt, s);
+  if (tgt.shields.length) {
+    let broke = false;
+    for (const s of tgt.shields) {
+      if (s.until <= F.t || s.val <= 0 || rest <= 0) continue;
+      const take = Math.min(s.val, rest);
+      s.val -= take;
+      rest -= take;
+      if (s.val <= 0) {
+        broke = true;
+        if (s.onEnd) shieldEnded(F, tgt, s);
+      }
+    }
+    if (broke) tgt.shields = tgt.shields.filter((s) => s.val > 0 && s.until > F.t);
   }
-  tgt.shields = tgt.shields.filter((s) => s.val > 0 && s.until > F.t);
   tgt.hp -= rest;
   if (kind !== 'burn') src.dmgDealt += post;
   tgt.dmgTaken += post;
@@ -279,13 +292,23 @@ export function dealDamage(F, src, tgt, raw, type, kind, hits = 1) {
     const critShare = F.expected ? (kind === 'attack' || (kind === 'ability' && src.precision) ? src.critChance : 0) : crit ? 1 : 0;
     if (critShare && fl.critBleed) tgt.dots.push({ src, rate: (fl.critBleed * post * critShare * (F.expected ? 1 / (1 + src.critChance * (src.critMult - 1)) * src.critMult : 1)) / 3, until: F.t + 3, type: 'true', kind: 'dot' });
     if (critShare && fl.ampOnCrit) {
-      const n = Math.max(1, Math.round(critShare * hits));
-      for (let i = 0; i < n; i++) src.stacks.flail.push(F.t + fl.ampOnCrit.dur);
+      // expected mode: count fractional crits and add a stack each time a whole crit has built up
+      src.critAcc = (src.critAcc || 0) + critShare * hits;
+      while (src.critAcc >= 1 - 1e-9) {
+        src.critAcc -= 1;
+        src.stacks.flail.push(F.t + fl.ampOnCrit.dur);
+      }
       while (src.stacks.flail.length > fl.ampOnCrit.max) src.stacks.flail.shift();
     }
     if (critShare && fl.manaOnCrit) src.mana += fl.manaOnCrit * critShare * hits;
   }
-  if (kind === 'attack' && tgt.flags.titanStacks) for (let i = 0; i < Math.max(1, Math.round(hits)) && tgt.stacks.titan < tgt.flags.titanStacks.max; i++) addTitan(tgt);
+  if (kind === 'attack' && tgt.flags.titanStacks && tgt.stacks.titan < tgt.flags.titanStacks.max) {
+    tgt.titanAcc = (tgt.titanAcc || 0) + hits;
+    while (tgt.titanAcc >= 1 - 1e-9 && tgt.stacks.titan < tgt.flags.titanStacks.max) {
+      tgt.titanAcc -= 1;
+      addTitan(tgt);
+    }
+  }
   if (kind === 'attack' && tgt.flags.thorns && (tgt.thornsReady ?? 0) <= F.t) {
     tgt.thornsReady = F.t + tgt.flags.thorns.every;
     for (const e of enemiesWithin(F, tgt, tgt.hex, 1)) dealDamage(F, tgt, e, tgt.flags.thorns.amt, 'magic', 'ability');
@@ -332,6 +355,7 @@ export function checkLowHp(F, u) {
     u.untargetableUntil = F.t + 1;
     u.stunUntil = 0;
     for (const o of F.units) if (o.target === u) o.target = null;
+    F.targetVersion++;
   }
   const lh = u.ability.lowHp;
   if (lh && frac < lh.pct && !u.lowHpDone.ability) {
@@ -346,6 +370,7 @@ export function killUnit(F, u, killer) {
   u.hp = 0;
   F.occ[u.hex] = -1;
   if (F.record) F.events.push({ t: F.t, type: 'death', uid: u.uid });
+  F.targetVersion++;
   for (const o of F.units) {
     if (o.target === u) o.target = null;
     if (o.tauntBy === u) o.tauntBy = null;
@@ -376,7 +401,7 @@ export function killUnit(F, u, killer) {
     if (o.alive && o.ability.onTargetDeath && o.lastHit === u) {
       const next = pickTarget(F, o);
       if (next) {
-        o.target = next;
+        setTarget(F, o, next);
         for (const s of o.ability.onTargetDeath) execStep(F, o, s);
       }
     }
@@ -452,6 +477,7 @@ function taunt(F, src, e, dur) {
   e.tauntBy = src;
   e.tauntUntil = F.t + dur;
   e.target = src;
+  F.targetVersion++;
 }
 
 // ---------- target selection ----------
@@ -467,25 +493,39 @@ function nearestEnemies(F, u, n, from = u.hex, exclude = null) {
 }
 
 export function pickTarget(F, u) {
+  // Closest enemy: fewest steps until in range, then hex distance, then straight-line distance,
+  // then role priority (tanks first), then a random pick.
   let best = null;
-  let bk = null;
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, ties = 0;
   const range = effRange(F, u);
+  const row = DIST[u.hex];
+  const erow = EUCLID[u.hex];
   for (const o of F.units) {
-    if (!o.alive || o.team === u.team || !isTargetable(F, o)) continue;
-    const d = DIST[u.hex][o.hex];
-    const k = [Math.max(0, d - range), d, EUCLID[u.hex][o.hex], o.priority, F.rand()];
-    if (!bk || lexLess(k, bk)) {
-      bk = k;
+    if (!o.alive || o.team === u.team || o.untargetableUntil > F.t) continue;
+    const d = row[o.hex];
+    const k0 = d > range ? d - range : 0;
+    const k2 = erow[o.hex];
+    const k3 = o.priority;
+    let better = false;
+    if (!best) better = true;
+    else if (k0 !== b0) better = k0 < b0;
+    else if (d !== b1) better = d < b1;
+    else if (Math.abs(k2 - b2) > 1e-9) better = k2 < b2;
+    else if (k3 !== b3) better = k3 < b3;
+    else {
+      ties++;
+      better = F.rand() * (ties + 1) < 1; // uniform choice among exact ties
+    }
+    if (better) {
+      if (!best || k0 !== b0 || d !== b1 || Math.abs(k2 - b2) > 1e-9 || k3 !== b3) ties = 0;
       best = o;
+      b0 = k0;
+      b1 = d;
+      b2 = k2;
+      b3 = k3;
     }
   }
   return best;
-}
-function lexLess(a, b) {
-  for (let i = 0; i < a.length; i++) {
-    if (Math.abs(a[i] - b[i]) > 1e-9) return a[i] < b[i];
-  }
-  return false;
 }
 
 // ---------- ability targets ----------
@@ -731,7 +771,10 @@ export function moveTo(F, u, hex) {
 }
 
 export function setTarget(F, u, t) {
-  if (u.target !== t) u.lockTargetSince = F.t;
+  if (u.target !== t) {
+    u.lockTargetSince = F.t;
+    F.targetVersion++;
+  }
   u.target = t;
 }
 
@@ -866,7 +909,9 @@ export function step(F) {
     }
   }
   // order of acting is shuffled each tick so neither side always goes first
-  const order = F.units.filter((u) => u.alive);
+  const order = F.order || (F.order = []);
+  order.length = 0;
+  for (const u of F.units) if (u.alive) order.push(u);
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(F.rand() * (i + 1));
     [order[i], order[j]] = [order[j], order[i]];
@@ -886,11 +931,13 @@ export function step(F) {
         }
         if (!u.alive) break;
       }
-      u.dots = u.dots.filter((d) => d.until > t);
+      let w = 0;
+      for (let r = 0; r < u.dots.length; r++) if (u.dots[r].until > t) u.dots[w++] = u.dots[r];
+      u.dots.length = w;
       if (!u.alive) continue;
     }
     let burnPct = 0;
-    for (const b of Object.values(u.burns)) if (b.until > t) burnPct += b.pct;
+    for (const key in u.burns) if (u.burns[key].until > t) burnPct += u.burns[key].pct;
     if (burnPct > 0) {
       dealDamage(F, u, u, burnPct * u.maxHp * dt, 'true', 'burn');
       if (!u.alive) continue;
@@ -901,8 +948,12 @@ export function step(F) {
       if (!u.alive) continue;
     }
     if (u.shields.length) {
-      for (const s of u.shields) if (s.until <= t && s.onEnd) shieldEnded(F, u, s);
-      u.shields = u.shields.filter((s) => s.until > t && s.val > 0);
+      let w = 0;
+      for (const s of u.shields) {
+        if (s.until <= t && s.onEnd) shieldEnded(F, u, s);
+        if (s.until > t && s.val > 0) u.shields[w++] = s;
+      }
+      u.shields.length = w;
     }
     if (isStunned(F, u)) continue;
     // mana regeneration (no mana while casting)
@@ -987,6 +1038,7 @@ export function simulateMany(set, boardA, boardB, runs = 500, seed = 12345) {
   let time = 0;
   const nA = boardA.length;
   const dmg = new Float64Array(nA + boardB.length);
+  const casts = new Float64Array(nA + boardB.length);
   const alive = new Float64Array(nA + boardB.length);
   for (let i = 0; i < runs; i++) {
     const r = simulate(set, boardA, boardB, seed + i * 7919);
@@ -999,6 +1051,7 @@ export function simulateMany(set, boardA, boardB, runs = 500, seed = 12345) {
     for (const u of r.units) {
       if (u.summon) continue;
       dmg[u.uid] += u.dmgDealt;
+      casts[u.uid] += u.casts;
       alive[u.uid] += u.alive ? 1 : 0;
     }
   }
@@ -1012,5 +1065,8 @@ export function simulateMany(set, boardA, boardB, runs = 500, seed = 12345) {
     avgTime: time / runs,
     unitDamage: Array.from(dmg, (d) => d / runs),
     unitSurvival: Array.from(alive, (a) => a / runs),
+    unitCasts: Array.from(casts, (c) => c / runs),
   };
 }
+
+export const shieldEndedPublic = (F, u, s) => shieldEnded(F, u, s);

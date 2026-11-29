@@ -1,0 +1,14 @@
+import { readFileSync } from 'node:fs';
+import { simulate, createFight } from '../src/sim.js';
+import { eventFight } from '../src/model.js';
+const set = JSON.parse(readFileSync(new URL('../data/set18.json', import.meta.url)));
+const { results } = JSON.parse(readFileSync(new URL('../bench/out/validation.json', import.meta.url)));
+const seed = Number(process.argv[2]);
+const r = results.find((x) => x.seed === seed);
+const [A, B] = r.boards;
+const names = [...A, ...B].map((u, i) => (i < A.length ? 'A:' : 'B:') + set.units[u.id].name);
+console.log([...A, ...B].map((u, i) => names[i] + '@' + Math.floor(u.hex / 7) + ',' + (u.hex % 7)).join('  '));
+const s = simulate(set, A, B, 3, { record: true });
+console.log('SIM', s.winner, s.time.toFixed(1), s.events.map((e) => `${e.t.toFixed(1)} ${e.type} ${names[e.uid] || 'summon'}`).join(' | '));
+const e = eventFight(set, A, B, { record: true });
+console.log('EVT', e.winner, e.time.toFixed(1), e.events.map((x) => `${x.t.toFixed(1)} ${x.type} ${names[x.uid] || 'summon'}`).join(' | '));
